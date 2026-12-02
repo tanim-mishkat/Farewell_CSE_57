@@ -7,7 +7,6 @@
   --color-sky: #eaf2fc;
   --color-ink: #16164a;
   --color-blue: #014eb8;
-  --color-blue-deep: #003a8c;
   --color-yellow: #fecd06;
   --color-slate: #55566c;
 
@@ -118,7 +117,7 @@
     color: var(--color-white);
   }
   .btn-primary:hover {
-    background: var(--color-blue-deep);
+    background: var(--color-ink);
   }
   .btn-secondary {
     border-color: var(--color-ink);
@@ -269,12 +268,13 @@
   animation: ticker 60s linear infinite;
 }
 .ticker:hover .ticker-track,
-.ticker:focus-within .ticker-track {
+.ticker-track[data-paused='true'] {
   animation-play-state: paused;
 }
+/* Three copies, so the band stays full on very wide screens. */
 @keyframes ticker {
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc(-100% / 3));
   }
 }
 
@@ -385,7 +385,8 @@
     flex-wrap: wrap;
     justify-content: center;
   }
-  .ticker-track > ul[aria-hidden='true'] {
+  .ticker-track > ul[aria-hidden='true'],
+  .ticker-toggle {
     display: none;
   }
 }

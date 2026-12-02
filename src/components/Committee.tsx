@@ -4,7 +4,7 @@ import { Value } from './Value'
 
 export function Committee() {
   return (
-    <section aria-labelledby="committee-title" className="border-t border-ink/10 py-20 md:py-28">
+    <section id="committee" aria-labelledby="committee-title" className="border-t border-ink/10 py-20 md:py-28">
       <div className="shell grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionHeading id="committee-title">Organising committee</SectionHeading>

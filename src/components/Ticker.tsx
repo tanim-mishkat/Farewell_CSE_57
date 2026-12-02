@@ -1,7 +1,11 @@
+import { useState } from 'react'
 import { site } from '../data/site'
 import { formatDate, formatDeadline, formatFee, formatTime } from '../lib/format'
+import { PauseIcon, PlayIcon } from './icons'
 
-function List({ items, hidden = false }: { items: string[]; hidden?: boolean }) {
+const COPIES = 3
+
+function List({ items, hidden }: { items: string[]; hidden: boolean }) {
   return (
     <ul aria-hidden={hidden || undefined} className="flex flex-none items-center">
       {items.map((item) => (
@@ -15,6 +19,7 @@ function List({ items, hidden = false }: { items: string[]; hidden?: boolean }) 
 }
 
 export function Ticker({ open }: { open: boolean }) {
+  const [paused, setPaused] = useState(false)
   const { event, registration, buses, sections } = site
   const items = [
     formatDate(event.startsAt),
@@ -27,11 +32,21 @@ export function Ticker({ open }: { open: boolean }) {
   ]
 
   return (
-    <section aria-label="Key facts" className="ticker on-ink bg-ink font-display text-white [font-stretch:108%]">
-      <div className="ticker-track">
-        <List items={items} />
-        <List items={items} hidden />
+    <section aria-label="Key facts" className="ticker on-ink relative bg-ink font-display text-white [font-stretch:108%]">
+      <div className="ticker-track" data-paused={paused}>
+        {Array.from({ length: COPIES }, (_, i) => (
+          <List key={i} items={items} hidden={i > 0} />
+        ))}
       </div>
+      <button
+        type="button"
+        aria-pressed={paused}
+        onClick={() => setPaused((p) => !p)}
+        className="ticker-toggle absolute inset-y-0 right-0 flex w-14 items-center justify-center border-l border-white/15 bg-ink text-yellow transition-colors hover:text-white"
+      >
+        {paused ? <PlayIcon /> : <PauseIcon />}
+        <span className="sr-only">Pause moving text</span>
+      </button>
     </section>
   )
 }

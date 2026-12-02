@@ -11,6 +11,12 @@ const opensAt = '2026-11-21T00:00:00+06:00'
 const closesAt = '2026-12-15T23:59:59+06:00'
 const fee = 1750
 const formUrl = 'https://forms.gle/USXEQChahqJgLHnk7'
+const sections = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+// Payment reference for bKash and Nagad: prefix + last 3 ID digits + section.
+const reference = { prefix: 'farewell', exampleDigits: '190', exampleSection: 'E' }
+
+const sectionRange = `${sections[0]} to ${sections.at(-1)}`
+const exampleReference = `${reference.prefix}${reference.exampleDigits}${reference.exampleSection}`
 
 const img = (name: string, widths: number[], width: number, height: number, alt: string): Image => ({
   src: `/images/${name}`,
@@ -24,8 +30,7 @@ const poster = (n: number, alt: string, square = false) => img(`poster-${n}`, [6
 export const site = {
   meta: {
     title: 'The Last Commit | CSE 57 Farewell',
-    description:
-      'The farewell programme of CSE Batch 57, Metropolitan University, Sylhet. 9 January 2027 on campus. Fee, payment and registration details.',
+    description: `The farewell programme of CSE Batch 57, Metropolitan University, Sylhet. ${formatDate(startsAt)} on campus. Fee, payment and registration details.`,
     url: 'https://the-last-commit-cse57.netlify.app',
     siteName: 'The Last Commit',
     locale: 'en_GB',
@@ -50,7 +55,7 @@ export const site = {
 
   about: [
     'We finished our BSc in CSE. Now the university is giving us a farewell.',
-    'One day for all of Batch 57, Sections A to G.',
+    `One day for all of Batch 57, Sections ${sectionRange}.`,
   ],
 
   registration: {
@@ -58,10 +63,19 @@ export const site = {
     opensAt,
     closesAt,
     formUrl,
-    reference: { prefix: 'farewell', exampleDigits: '190', exampleSection: 'E' },
+    reference,
+    steps: [
+      { title: 'Pay the fee', text: `Send ${formatFee(fee)} by bKash, Nagad, bank transfer, or in cash to your section CR.` },
+      {
+        title: 'Write your reference',
+        text: `For bKash and Nagad, write ${reference.prefix} + the last 3 digits of your ID + your section.`,
+      },
+      { title: 'Submit the form', text: 'Fill in our Google Form with your transaction details before the deadline.' },
+    ],
+    cashNote: 'Pay cash to your section CR.',
   },
 
-  sections: ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+  sections,
 
   wallets: [
     { provider: 'bKash', accountType: 'Personal', number: '01314728637', holder: 'Ahmed, 57E' },
@@ -156,7 +170,7 @@ export const site = {
   ],
 
   // Section CRs take cash payments.
-  crs: ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((section) => ({
+  crs: sections.map((section) => ({
     section,
     name: '{CR name}',
     phone: '{CR phone}',
@@ -168,13 +182,13 @@ export const site = {
   ],
 
   faq: [
-    { question: 'Who can join?', answer: 'Graduating students of CSE Batch 57, Sections A to G.' },
+    { question: 'Who can join?', answer: `Graduating students of CSE Batch 57, Sections ${sectionRange}.` },
     { question: 'How much is the registration fee?', answer: `${formatFee(fee)}.` },
     { question: 'What is the last date to pay?', answer: `${formatDeadline(closesAt)}, Bangladesh time.` },
     { question: 'How can I pay?', answer: 'By bKash, Nagad, bank transfer, or in cash through your section CR.' },
     {
       question: 'What do I write as the payment reference?',
-      answer: 'For bKash and Nagad, write farewell, then the last 3 digits of your ID, then your section. Example: farewell190E.',
+      answer: `For bKash and Nagad, write ${reference.prefix}, then the last 3 digits of your ID, then your section. Example: ${exampleReference}.`,
     },
     { question: 'What do I do after I pay?', answer: 'Submit your transaction details in our Google Form before the deadline.' },
     { question: 'How will I know my registration is confirmed?', answer: '{answer}' },

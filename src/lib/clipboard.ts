@@ -4,15 +4,26 @@ export async function copyText(text: string) {
     await navigator.clipboard.writeText(text)
     return true
   } catch {
-    const area = document.createElement('textarea')
-    area.value = text
-    area.setAttribute('readonly', '')
-    area.style.position = 'fixed'
-    area.style.opacity = '0'
-    document.body.appendChild(area)
+    return legacyCopy(text)
+  }
+}
+
+function legacyCopy(text: string) {
+  const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  const area = document.createElement('textarea')
+  area.value = text
+  area.setAttribute('readonly', '')
+  area.style.position = 'fixed'
+  area.style.opacity = '0'
+  document.body.appendChild(area)
+  try {
     area.select()
-    const ok = document.execCommand('copy')
+    area.setSelectionRange(0, text.length) // iOS needs an explicit range
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
     area.remove()
-    return ok
+    previous?.focus()
   }
 }

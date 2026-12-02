@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { site } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { cx } from '../lib/cx'
@@ -13,15 +13,21 @@ const LINKS = [
   { id: 'faq', label: 'FAQ' },
 ] as const
 
-const WATCHED = ['top', ...LINKS.map((l) => l.id)]
+// Every section, so the indicator clears when none of the linked ones is in view.
+const WATCHED = ['top', 'about', 'included', 'register', 'schedule', 'gallery', 'venue', 'committee', 'faq', 'footer']
 
 export function Header({ open }: { open: boolean }) {
   const active = useActiveSection(WATCHED)
   const [menuOpen, setMenuOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!menuOpen) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      toggleRef.current?.focus()
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
@@ -57,6 +63,7 @@ export function Header({ open }: { open: boolean }) {
             </a>
           )}
           <button
+            ref={toggleRef}
             type="button"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"

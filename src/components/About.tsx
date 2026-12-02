@@ -4,7 +4,7 @@ import { SectionHeading } from './SectionHeading'
 
 export function About() {
   return (
-    <section aria-labelledby="about-title" className="shell grid items-center gap-10 py-20 md:py-28 lg:grid-cols-12">
+    <section id="about" aria-labelledby="about-title" className="shell grid items-center gap-10 py-20 md:py-28 lg:grid-cols-12">
       <div className="lg:col-span-7">
         <SectionHeading id="about-title">About</SectionHeading>
         <div className="mt-6 space-y-2 font-display text-[clamp(1.375rem,1rem+1.5vw,2.125rem)] leading-snug font-medium [font-stretch:104%]">

@@ -2,11 +2,17 @@ import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { site } from './src/data/site.ts'
+import { formatDate } from './src/lib/format.ts'
+
+// Must match the sizes on the hero image in src/components/Hero.tsx.
+const HERO_SIZES = '(min-width: 76rem) 70rem, 100vw'
 
 // Writes title, description and link-preview tags into index.html from site.ts.
 // Crawlers (Facebook, Google) read the static HTML, so these cannot be added by React.
 function siteMeta(): Plugin {
   const { title, description, url, siteName, locale, ogImage } = site.meta
+  const { event, images } = site
+  const hero = images.campus
   const image = new URL(ogImage.path, url).href
   const meta = (key: 'name' | 'property', value: string, content: string): HtmlTagDescriptor => ({
     tag: 'meta',
@@ -34,6 +40,24 @@ function siteMeta(): Plugin {
       meta('name', 'twitter:title', title),
       meta('name', 'twitter:description', description),
       meta('name', 'twitter:image', image),
+      {
+        tag: 'link',
+        attrs: {
+          rel: 'preload',
+          as: 'image',
+          type: 'image/webp',
+          href: `${hero.src}-${hero.widths[0]}.webp`,
+          imagesrcset: hero.widths.map((w) => `${hero.src}-${w}.webp ${w}w`).join(', '),
+          imagesizes: HERO_SIZES,
+          fetchpriority: 'high',
+        },
+        injectTo: 'head',
+      },
+      {
+        tag: 'noscript',
+        children: `${event.name}, ${event.tagline}, ${formatDate(event.startsAt)}. Please turn on JavaScript to see this page.`,
+        injectTo: 'body',
+      },
     ],
   }
 }

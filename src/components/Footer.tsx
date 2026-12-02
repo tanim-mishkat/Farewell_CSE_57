@@ -11,7 +11,7 @@ export function Footer({ open }: { open: boolean }) {
   const { event, registration, crs, socials, credit } = site
 
   return (
-    <footer className="on-ink bg-ink text-white">
+    <footer id="footer" className="on-ink bg-ink text-white">
       <div className="shell py-20 md:py-24">
         <p className="font-display text-[clamp(2.25rem,1rem+5vw,5rem)] leading-none font-extrabold [font-stretch:120%]">
           See you on {formatDate(event.startsAt, { year: false })}.
@@ -67,7 +67,7 @@ export function Footer({ open }: { open: boolean }) {
 
           <div id="contacts" className="md:col-span-7 md:col-start-6">
             <h2 className={heading}>Section CRs</h2>
-            <p className="mt-3 text-white/75">Pay cash to your section CR.</p>
+            {open && <p className="mt-3 text-white/75">{registration.cashNote}</p>}
             <table className="mt-4 w-full text-left">
               <caption className="sr-only">Section CR names and phone numbers</caption>
               <thead className="sr-only">

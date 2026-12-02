@@ -58,6 +58,8 @@ export interface Site {
     closesAt: string
     formUrl: string
     reference: { prefix: string; exampleDigits: string; exampleSection: string }
+    steps: readonly { title: string; text: string }[]
+    cashNote: string
   }
   sections: readonly string[]
   wallets: readonly Wallet[]

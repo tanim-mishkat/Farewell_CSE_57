@@ -10,7 +10,7 @@ export function isRegistrationOpen(now: number, closesAt: string) {
 }
 
 export function splitDuration(ms: number) {
-  const total = Math.max(0, Math.floor(ms / 1000))
+  const total = Math.max(0, Math.ceil(ms / 1000))
   return {
     days: Math.floor(total / 86400),
     hours: Math.floor((total % 86400) / 3600),

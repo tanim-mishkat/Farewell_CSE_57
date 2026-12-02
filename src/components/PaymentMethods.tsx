@@ -5,7 +5,7 @@ import { CopyButton } from './CopyButton'
 const groupPhone = (n: string) => (n.length === 11 ? `${n.slice(0, 5)} ${n.slice(5)}` : n)
 
 export function PaymentMethods() {
-  const { wallets, bank } = site
+  const { wallets, bank, registration } = site
   const bankRows: [string, string][] = [
     ['Bank', bank.bank],
     ['Account title', bank.accountTitle],
@@ -52,7 +52,7 @@ export function PaymentMethods() {
       <div>
         <h3 className="h3">Cash</h3>
         <p className="mt-2">
-          Pay your section CR. See the{' '}
+          {registration.cashNote} See the{' '}
           <a href="#contacts" className="font-semibold text-blue underline underline-offset-4 hover:text-ink">
             CR contacts
           </a>

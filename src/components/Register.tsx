@@ -6,7 +6,7 @@ import { ReferenceBuilder } from './ReferenceBuilder'
 import { SectionHeading } from './SectionHeading'
 
 export function Register({ open }: { open: boolean }) {
-  const { fee, opensAt, closesAt, formUrl, reference } = site.registration
+  const { fee, opensAt, closesAt, formUrl, steps } = site.registration
   const deadline = formatDeadline(closesAt)
 
   if (!open) {
@@ -19,15 +19,6 @@ export function Register({ open }: { open: boolean }) {
       </section>
     )
   }
-
-  const steps = [
-    { title: 'Pay the fee', text: `Send ${formatFee(fee)} by bKash, Nagad, bank transfer, or in cash to your section CR.` },
-    {
-      title: 'Write your reference',
-      text: `For bKash and Nagad, write ${reference.prefix} + the last 3 digits of your ID + your section.`,
-    },
-    { title: 'Submit the form', text: 'Fill in our Google Form with your transaction details before the deadline.' },
-  ]
 
   return (
     <section id="register" aria-labelledby="register-title" className="on-yellow bg-yellow py-20 md:py-28">
