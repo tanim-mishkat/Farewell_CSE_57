@@ -1,0 +1,171 @@
+# The Last Commit
+
+The Last Commit is the farewell programme website for CSE Batch 57, Sections A to G, Department of CSE, Metropolitan University, Sylhet.
+
+It is a static site with no backend. Organisers handle registration and payment through the payment numbers and the Google Form.
+
+## Run it on your computer
+
+You need Node.js 22 or newer and npm.
+
+1. Open a terminal in VS Code. Go to Terminal, then New Terminal.
+2. Run `git clone https://github.com/tanim-mishkat/Farewell_CSE_57.git`
+3. Run `cd Farewell_CSE_57`
+4. Run `npm install`
+5. Run `npm run dev`
+6. Open the address it prints. It is usually http://localhost:5173
+
+These are the npm scripts in `package.json`.
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Starts the site on your computer for testing. |
+| `npm run build` | Checks types and builds the site into `dist/`. |
+| `npm run preview` | Serves the built `dist/` folder, to check the build. |
+| `npm run lint` | Runs ESLint. Warnings count as errors. |
+| `npm run images` | Rebuilds `public/images/` from `assets/`. Run by hand. |
+
+## Edit the content
+
+All content is in `src/data/site.ts`. You do not need to change any other file for text, dates or links.
+
+### Key facts
+
+The top of the file has the key facts.
+
+- `startsAt` and `endsAt`: start and end of the programme.
+- `opensAt`: when registration opens.
+- `closesAt`: when registration closes. See the next section.
+- `fee`: the registration fee.
+- `formUrl`: the Google Form link.
+
+Dates are ISO strings, for example `'2027-01-09T12:00:00+06:00'`. The `+06:00` part means Bangladesh time. The site always shows Dhaka time.
+
+### Placeholders
+
+A value written as `{Like this}` is a placeholder. Examples: `{CR name}`, `{time}`, `{Facebook page link}`.
+
+- The page shows it in a dashed "to fill" style.
+- Copy buttons and links are hidden for it.
+- To fill it, replace the whole string, braces included.
+
+These values are still placeholder or draft:
+
+1. CR names and phones: `crs`
+2. Bus pickup times: `buses.stops`
+3. Committee names and roles: `committee`
+4. Facebook links: `socials`
+5. One FAQ answer: "How will I know my registration is confirmed?"
+6. Schedule: `schedule` is a labelled draft. Its note says so.
+
+After you edit, run these checks.
+
+1. Run `npm run lint`
+2. Run `npm run build`
+
+## Extend or close registration
+
+Change one line: `closesAt` near the top of `src/data/site.ts`.
+
+To extend registration to 20 December 2026, 11:59 PM, use this line:
+
+```ts
+const closesAt = '2026-12-20T23:59:59+06:00'
+```
+
+To close registration now, set `closesAt` to a time that has already passed.
+
+After the closing time:
+
+- The register section shows "Registration is closed".
+- All register buttons and form links hide automatically.
+- The ticker shows "Registration closed".
+- The deadline in the FAQ changes too, because it reads the same value.
+
+Then rebuild and redeploy. See Deploy to Netlify below.
+
+## Add or replace images
+
+Original images are in `assets/`. Never edit them.
+
+Optimised WebP copies are in `public/images/`. The `npm run images` command makes them. It is not part of `npm run build`, so run it by hand.
+
+### Replace an image
+
+1. Put the new file in `assets/`.
+2. In `scripts/optimize-images.mjs`, update the matching line. Change the file name, and the crop if needed.
+3. Run `npm run images`.
+4. If the size changed, update `width`, `height` and `alt` in `src/data/site.ts`.
+5. Run `npm run dev` and check the page.
+
+The photo frame image is a placeholder drawn by the script (`frameMockup`). To use a real photo, replace that line in the script with the new file.
+
+### Add a gallery poster
+
+1. Add the poster number to the poster loop in `scripts/optimize-images.mjs`.
+2. Add a `poster(...)` line to `site.gallery.posters` in `src/data/site.ts`. The alt text must say what the poster reads.
+3. Run `npm run images`, then check the page with `npm run dev`.
+
+## Deploy to Netlify
+
+Netlify has a free tier. There are two ways to deploy.
+
+### Option A: command line
+
+1. Run `npm run build`.
+2. Run `npx netlify-cli login`. This opens the browser. You only need to do this once.
+3. For the first deploy, run:
+
+```
+npx netlify-cli deploy --prod --no-build --dir dist --site-name the-last-commit-cse57
+```
+
+4. For later deploys, run `npm run build`, then run:
+
+```
+npx netlify-cli deploy --prod --no-build --dir dist
+```
+
+If Netlify gives a different name, it may add numbers. Do this:
+
+1. Put the real address in `site.meta.url` in `src/data/site.ts`.
+2. Run `npm run build` and deploy again. This makes link previews use the right address.
+
+### Option B: from GitHub
+
+1. In Netlify, choose "Add new project", then "Import an existing project".
+2. Choose GitHub, then this repo.
+3. Netlify detects Vite. Set the build command to `npm run build` and the publish directory to `dist`.
+4. Every push to `main` deploys.
+
+### Custom domain (later)
+
+1. In Netlify, add the domain under Domain management.
+2. Follow the DNS steps that Netlify shows.
+3. Set `site.meta.url` to the new address.
+4. Run `npm run build` and deploy again.
+
+### Facebook preview
+
+After you change the link or the image, paste the URL in the Facebook Sharing Debugger at https://developers.facebook.com/tools/debug/. Click "Scrape Again".
+
+## Project structure
+
+```
+assets/                       Original images. Never edit.
+public/images/                Optimised WebP images, made by npm run images.
+scripts/optimize-images.mjs   Image pipeline.
+src/data/site.ts              All content.
+src/data/types.ts             Content types.
+src/components/               One component per section.
+src/lib/                      Helpers: formatting, event phase, placeholders.
+src/hooks/                    React hooks.
+src/index.css                 Style tokens and animations.
+vite.config.ts                Build config. Adds SEO and link-preview tags.
+HANDOVER.md                   Current status and next steps.
+CLAUDE.md                     Project rules.
+```
+
+## For the next developer
+
+Read `HANDOVER.md` for the current status and next steps. Read `CLAUDE.md` for the project rules.
