@@ -5,25 +5,25 @@ Static one-page website for "The Last Commit", the CSE Batch 57 farewell program
 It shows the facts and links to the Google Form. No backend.
 
 ## Last updated
-2026-12-03, commit: first commit (this one)
+2026-12-03, last commit: 856edb0
 
 ## Current status
-Handover docs in place. No site code yet.
+Scaffold and optimised images done. Next: site content and sections.
 
 ## Done
 - [x] Asset inventory and reference study (mucsefest.com)
 - [x] Questions answered by the owner, plan approved
 - [x] Git repo initialised on `main`, remote `origin` set
 - [x] HANDOVER.md and CLAUDE.md
+- [x] Original assets committed
+- [x] Hand-written scaffold (Vite 8, React 19, TS 6.0, Tailwind 4.3, ESLint 10); lint and build pass
+- [x] scripts/optimize-images.mjs: WebP copies, kit crops, SVG photo frame mockup, favicons, og-image.jpg
 
 ## Next steps
-1. **Resume here:** commit the original `assets/` folder (`chore: add original assets`).
-2. Hand-write the scaffold: package.json, vite.config.ts, tsconfig files, eslint.config.js, index.html, src/main.tsx. Do not run `create-vite --overwrite` (it deletes `assets/`).
-3. Write `scripts/optimize-images.mjs` and generate `public/images/`, favicons and `og-image.jpg`.
-4. Write `src/data/site.ts` and the design tokens in `src/index.css`.
-5. Build the sections: Hero, Countdown, Ticker, About, Included, Register, Schedule, Gallery, Venue, Committee, FAQ, Footer.
-6. SEO meta via the `transformIndexHtml` plugin, robots.txt.
-7. Lint and build, browser checks, reviewer pass, README, push, Netlify deploy.
+1. **Resume here:** write src/data/types.ts, src/data/site.ts, src/lib/format.ts, src/lib/event.ts, src/lib/placeholder.ts and the design tokens in src/index.css.
+2. Build the sections: Header, Hero, Countdown, Ticker, About, Included, Register, Schedule, Gallery, Venue, Committee, FAQ, Footer.
+3. SEO meta via the transformIndexHtml plugin in vite.config.ts, robots.txt, favicon links.
+4. Lint and build, browser checks, reviewer pass, README, push, Netlify deploy.
 
 ## Decisions
 | Topic | Decision | Reason |
