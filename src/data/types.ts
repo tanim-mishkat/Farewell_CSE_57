@@ -74,5 +74,6 @@ export interface Site {
   socials: readonly { label: string; url: string }[]
   faq: readonly { question: string; answer: string }[]
   credit: string
-  images: { logo: Image; campus: Image; bus: Image; sticker: Image }
+  /** campus.sizes is shared by the hero image and its preload tag. */
+  images: { logo: Image; campus: Image & { sizes: string }; bus: Image; sticker: Image }
 }

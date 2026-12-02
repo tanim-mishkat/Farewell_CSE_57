@@ -80,7 +80,7 @@ export function Hero({ open }: { open: boolean }) {
 
       <Picture
         image={images.campus}
-        sizes="(min-width: 76rem) 70rem, 100vw" // also in vite.config.ts (preload)
+        sizes={images.campus.sizes}
         eager
         className="mt-10 ml-auto block w-full max-w-[70rem] md:mt-14"
       />

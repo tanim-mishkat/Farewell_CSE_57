@@ -5,10 +5,10 @@ Static one-page website for "The Last Commit", the CSE Batch 57 farewell program
 It shows the facts and links to the Google Form. No backend.
 
 ## Last updated
-2026-12-03, last commit: c400caa
+2026-12-03, last commit: 99fde05 (pushed to origin/main)
 
 ## Current status
-Site built and checked in Chrome (desktop, tablet, 360px phone). Next: reviewer pass, README, push, Netlify deploy.
+Site complete, reviewed and pushed. Waiting for the owner to log in to Netlify so the preview can be deployed.
 
 ## Done
 - [x] Asset inventory and reference study (mucsefest.com)
@@ -21,13 +21,18 @@ Site built and checked in Chrome (desktop, tablet, 360px phone). Next: reviewer 
 - [x] Content model: src/data/site.ts (+ types.ts), helpers in src/lib, hooks in src/hooks, tokens in src/index.css
 - [x] All sections built: Header, Hero, Countdown, Ticker, About, Included, Register (reference builder, copy buttons, closed state), Schedule, Gallery, Venue, Committee, FAQ, Footer
 - [x] SEO: meta and OG tags injected from site.ts by a plugin in vite.config.ts; favicons; robots.txt
+- [x] Reviewer pass: 6 bugs fixed (footer cash note, scrollspy, ticker gap, Escape focus, countdown rounding, clipboard fallback) plus nits; re-review clean after a focus-ring fix
+- [x] Ticker pause button (WCAG 2.2.2); hero image preload; noscript from site.ts
+- [x] README.md (run, edit content, images, extend or close registration, Netlify deploy)
+- [x] Lighthouse mobile: performance 94, accessibility 100, best practices 100, SEO 100 (before the preload was added)
+- [x] Pushed to origin/main
 - [x] Checked: lint and build clean; 1280 / 767 / 532 / 360 px layouts; copy to clipboard; reference builder; FAQ by keyboard; mobile menu; form links open new tab with rel; closed state (date faked, then reverted); no console errors
 
 ## Next steps
-1. **Resume here:** run the reviewer on the diff since a29e78a, fix findings, re-review once.
-2. Write README.md (run locally, edit content, replace images, extend or close registration, deploy to Netlify).
-3. Push to origin/main.
-4. Deploy: owner runs `npx netlify-cli login` once, then `npx netlify-cli deploy --prod --no-build --dir dist --site-name the-last-commit-cse57`. If Netlify adds a suffix, update site.meta.url, rebuild, redeploy.
+1. **Resume here:** owner runs `npx netlify-cli login` once. Then `npm run build` and `npx netlify-cli deploy --prod --no-build --dir dist --site-name the-last-commit-cse57`. Read the printed URL; if it differs, set `site.meta.url`, rebuild, redeploy, commit.
+2. After deploy: test the link in the Facebook Sharing Debugger and on a phone.
+3. Fill placeholders in src/data/site.ts as organisers send them (see Waiting on organisers).
+4. When the custom domain is ready: add it in Netlify, set `site.meta.url`, rebuild, redeploy.
 
 ## Decisions
 | Topic | Decision | Reason |
@@ -52,6 +57,9 @@ Site built and checked in Chrome (desktop, tablet, 360px phone). Next: reviewer 
 | Unknown content | `{curly}` placeholders, visibly styled | Owner wants to see what's missing |
 | Credit | "Built by CSE 57" | Owner said "CSCV27", read as a dictation slip for CSE 57 |
 | Hero | "The Last Commit" and "CSE 57 Farewell Programme" both large | Owner |
+| Reviewer findings 7 to 12 | Kept as written | All stated in the owner's brief: wallets are "(Personal)", audience is graduating Batch 57 A to G, the reference is for bKash and Nagad, the form is due before the deadline, cash goes through CRs, the university gives the farewell |
+| site.ts imports formatters | Kept | The FAQ deadline and description date follow the key dates automatically |
+| Hero image sizes | Stored on `site.images.campus.sizes` | Shared by the img tag and the preload tag, so they cannot drift |
 | Animations | Word reveal on H1, yellow sweep on "Commit", rolling countdown digits, heading reveal on scroll | Short, purposeful, off under reduced motion |
 
 ## Waiting on organisers
@@ -84,3 +92,4 @@ Site built and checked in Chrome (desktop, tablet, 360px phone). Next: reviewer 
 
 ## Session log
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
+- 2026-12-03: Built the full site, image pipeline, SEO; browser checks at 4 widths; Lighthouse; reviewer pass and fixes; README; pushed to main.

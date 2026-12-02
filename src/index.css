@@ -271,6 +271,9 @@
 .ticker-track[data-paused='true'] {
   animation-play-state: paused;
 }
+.ticker-toggle:focus-visible {
+  outline-offset: -4px;
+}
 /* Three copies, so the band stays full on very wide screens. */
 @keyframes ticker {
   to {

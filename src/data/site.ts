@@ -206,7 +206,10 @@ export const site = {
 
   images: {
     logo: img('logo', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
-    campus: img('campus', [1280, 2560], 2560, 814, 'Drawing of the Metropolitan University building with a university bus in front.'),
+    campus: {
+      ...img('campus', [1280, 2560], 2560, 814, 'Drawing of the Metropolitan University building with a university bus in front.'),
+      sizes: '(min-width: 76rem) 70rem, 100vw',
+    },
     bus: img('bus', [640, 1280], 1280, 471, 'Drawing of a Metropolitan University bus.'),
     sticker: img('sticker', [360, 720], 720, 635, 'Farewell Party sticker: The Last Commit, 2022-26, Metropolitan University CSE 57.'),
   },

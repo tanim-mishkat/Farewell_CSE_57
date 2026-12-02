@@ -4,9 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 import { site } from './src/data/site.ts'
 import { formatDate } from './src/lib/format.ts'
 
-// Must match the sizes on the hero image in src/components/Hero.tsx.
-const HERO_SIZES = '(min-width: 76rem) 70rem, 100vw'
-
 // Writes title, description and link-preview tags into index.html from site.ts.
 // Crawlers (Facebook, Google) read the static HTML, so these cannot be added by React.
 function siteMeta(): Plugin {
@@ -48,7 +45,7 @@ function siteMeta(): Plugin {
           type: 'image/webp',
           href: `${hero.src}-${hero.widths[0]}.webp`,
           imagesrcset: hero.widths.map((w) => `${hero.src}-${w}.webp ${w}w`).join(', '),
-          imagesizes: HERO_SIZES,
+          imagesizes: hero.sizes,
           fetchpriority: 'high',
         },
         injectTo: 'head',
