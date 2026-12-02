@@ -15,7 +15,6 @@ export function SectionHeading({ id, kicker, children, className }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const near = useNearView(ref)
 
-
   // Lines rise into place the first time the heading scrolls in. The text is split only
   // then, and put back to plain text when the animation ends.
   useGSAP(

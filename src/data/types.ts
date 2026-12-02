@@ -44,7 +44,6 @@ export interface Site {
   event: {
     name: string
     tagline: string
-    batch: number
     commitLine: string
     startsAt: string
     endsAt: string
@@ -65,12 +64,13 @@ export interface Site {
   sections: readonly string[]
   wallets: readonly Wallet[]
   bank: Bank
-  kit: { items: readonly KitItem[]; extras: string }
+  kit: { items: readonly KitItem[]; extras: string; lead: string }
+  numbers: readonly { value: number; label: string; note: string }[]
   /** highlight: one item shown large on the card. */
   included: readonly { title: string; highlight?: string; items: readonly string[] }[]
   schedule: { note: string; items: readonly { time: string; title: string }[] }
   buses: { note: string; stops: readonly { name: string; time: string }[] }
-  gallery: { banners: readonly Image[]; posters: readonly Image[] }
+  gallery: { lead: string; banners: readonly Image[]; posters: readonly Image[] }
   committee: readonly { name: string; role: string }[]
   crs: readonly { section: string; name: string; phone: string }[]
   socials: readonly { label: string; url: string }[]

@@ -17,7 +17,6 @@ export function Footer({ open }: { open: boolean }) {
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
-
   useGSAP(
     () => {
       if (!near) return
@@ -25,7 +24,7 @@ export function Footer({ open }: { open: boolean }) {
       mm.add(MOTION, () => {
         gsap.set('.footer-title', { autoAlpha: 0 })
         gsap.timeline({ scrollTrigger: { trigger: '.footer-title', start: 'top 88%', once: true } }).add(() => {
-          const split = SplitText.create('.footer-title', { type: 'words', mask: 'words', aria: 'none' })
+          const split = SplitText.create('.footer-title', { type: 'words', mask: 'words', wordsClass: 'word', aria: 'none' })
           gsap.set('.footer-title', { autoAlpha: 1 })
           gsap.from(split.words, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.06, onComplete: () => split.revert() })
         })

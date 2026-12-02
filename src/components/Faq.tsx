@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { site } from '../data/site'
+import { ScrollTrigger } from '../lib/gsap'
 import { SectionHeading } from './SectionHeading'
 import { Value } from './Value'
 
@@ -63,7 +64,10 @@ export function Faq() {
               question={item.question}
               answer={item.answer}
               open={openIndex === i}
-              onToggle={() => setOpenIndex(openIndex === i ? null : i)}
+              onToggle={() => {
+                setOpenIndex(openIndex === i ? null : i)
+                window.setTimeout(() => ScrollTrigger.refresh(), 500)
+              }}
             />
           ))}
         </div>

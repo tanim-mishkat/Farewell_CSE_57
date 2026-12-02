@@ -40,11 +40,11 @@ export function Included() {
 
   const track = useRef<HTMLDivElement>(null)
 
+  // Desktop: the kit slides sideways while the section is pinned. Created at once (not lazily)
+  // because the pin adds page height, and anchor jumps need the final height.
   useGSAP(
     () => {
-      if (!near) return
       const mm = gsap.matchMedia()
-      // Desktop: the kit slides sideways while the section is pinned.
       mm.add(DESKTOP_MOTION, () => {
         const el = track.current
         if (!el) return
@@ -53,6 +53,14 @@ export function Included() {
         gsap.to(el, { x: () => -distance(), ease: 'none', scrollTrigger: { ...scrollTrigger, pin: true } })
         gsap.fromTo('.kit-progress', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger })
       })
+    },
+    { scope: root },
+  )
+
+  useGSAP(
+    () => {
+      if (!near) return
+      const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
         gsap.from('.bento-card', {
           y: 70,
@@ -74,19 +82,19 @@ export function Included() {
           <SectionHeading id="included-title" kicker="ls ./kit">
             What's included
           </SectionHeading>
-          <p className="lead max-w-sm text-slate">Every registration comes with this farewell kit, plus {kit.extras.toLowerCase()}.</p>
+          <p className="lead max-w-sm text-slate">{kit.lead}</p>
         </div>
 
         <div
           ref={track}
-          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mt-14 md:gap-6 md:px-10 lg:snap-none lg:overflow-visible lg:px-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))]"
+          className="kit-track mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mt-14 md:gap-6 md:px-10 lg:snap-none lg:overflow-visible lg:px-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))]"
         >
           {kit.items.map((item, i) => (
             <KitCard key={item.name} item={item} index={i} />
           ))}
           <div className={cx(CARD, 'flex w-[72vw] flex-col justify-between bg-yellow p-7 sm:w-[22rem] lg:w-[26rem]')}>
             <span className="font-mono text-xs">Also in the kit</span>
-            <p className="font-display text-[2.5rem] leading-[0.95] font-bold [font-stretch:80%] md:text-5xl">{kit.extras}</p>
+            <p className="font-display text-[2.125rem] leading-[0.95] font-bold [font-stretch:80%] md:text-5xl">{kit.extras}</p>
           </div>
         </div>
 

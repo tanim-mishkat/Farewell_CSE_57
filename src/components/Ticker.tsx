@@ -48,18 +48,13 @@ export function Ticker({ open }: { open: boolean }) {
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
         loop.current = gsap.to(track.current, { xPercent: -100 / COPIES, duration: 55, ease: 'none', repeat: -1 })
+        applySpeed()
+        const speedTo = gsap.quickTo(motion.current, 'speed', { duration: 0.3, ease: 'power2.out', onUpdate: applySpeed })
+        const settle = gsap.delayedCall(0.15, () => speedTo(1)).pause()
         ScrollTrigger.create({
           onUpdate: (self) => {
-            const target = 1 + Math.min(Math.abs(self.getVelocity()) / 600, 4)
-            gsap.to(motion.current, {
-              speed: target,
-              duration: 0.25,
-              overwrite: true,
-              onUpdate: applySpeed,
-              onComplete: () => {
-                gsap.to(motion.current, { speed: 1, duration: 1.4, ease: 'power2.out', onUpdate: applySpeed })
-              },
-            })
+            speedTo(1 + Math.min(Math.abs(self.getVelocity()) / 600, 4))
+            settle.restart(true)
           },
         })
         return () => {
@@ -98,7 +93,7 @@ export function Ticker({ open }: { open: boolean }) {
         type="button"
         aria-pressed={paused}
         onClick={toggle}
-        className="ticker-toggle absolute inset-y-0 right-0 flex w-16 items-center justify-center border-l border-white/15 bg-night text-yellow transition-colors hover:text-white"
+        className="motion-toggle absolute inset-y-0 right-0 flex w-16 items-center justify-center border-l border-white/15 bg-night text-yellow transition-colors hover:text-white"
       >
         {paused ? <PlayIcon /> : <PauseIcon />}
         <span className="sr-only">Pause moving text</span>

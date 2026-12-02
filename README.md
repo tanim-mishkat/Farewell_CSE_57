@@ -158,6 +158,7 @@ scripts/optimize-images.mjs   Image pipeline.
 src/data/site.ts              All content.
 src/data/types.ts             Content types.
 src/components/               One component per section.
+src/components/fx/            The hero WebGL shader.
 src/lib/                      Helpers: formatting, event phase, placeholders.
 src/hooks/                    React hooks.
 src/index.css                 Style tokens and animations.

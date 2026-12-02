@@ -399,8 +399,8 @@
   transform: scale(1.15);
 }
 
-/* Ticker toggle focus stays inside the band */
-.ticker-toggle:focus-visible {
+/* Pause buttons: focus ring stays inside the button */
+.motion-toggle:focus-visible {
   outline-offset: -4px;
 }
 
@@ -413,12 +413,18 @@
     display: none;
   }
   .ticker-track {
+    width: auto;
     flex-wrap: wrap;
     justify-content: center;
     transform: none !important;
   }
+  /* Without the pinned scroll, the kit row scrolls sideways by hand. */
+  .kit-track {
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+  }
   .ticker-track > ul[aria-hidden='true'],
-  .ticker-toggle,
+  .motion-toggle,
   .loop-copy {
     display: none;
   }

@@ -15,7 +15,6 @@ export function Register({ open }: { open: boolean }) {
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
-
   useGSAP(
     () => {
       if (!near) return
@@ -26,7 +25,7 @@ export function Register({ open }: { open: boolean }) {
         gsap.from('.pay-panel', { y: 90, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.pay-panel', start: 'top 90%', once: true } })
       })
     },
-    { scope: root, dependencies: [open, near] },
+    { scope: root, dependencies: [open, near], revertOnUpdate: true },
   )
 
   if (!open) {

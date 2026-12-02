@@ -5,10 +5,10 @@ Static one-page website for "The Last Commit", the CSE Batch 57 farewell program
 It shows the facts and links to the Google Form. No backend.
 
 ## Last updated
-2026-12-03, last commit: 99fde05 (pushed to origin/main)
+2026-12-03, last commit: a099bee (fix round on top, pushed to origin/main)
 
 ## Current status
-Site complete, reviewed and pushed. Waiting for the owner to log in to Netlify so the preview can be deployed.
+Premium redesign done, reviewed and fixed, pushed. Waiting for the owner to log in to Netlify for the preview deploy.
 
 ## Done
 - [x] Asset inventory and reference study (mucsefest.com)
@@ -26,13 +26,19 @@ Site complete, reviewed and pushed. Waiting for the owner to log in to Netlify s
 - [x] README.md (run, edit content, images, extend or close registration, Netlify deploy)
 - [x] Lighthouse mobile: performance 94, accessibility 100, best practices 100, SEO 100 (before the preload was added)
 - [x] Pushed to origin/main
+- [x] Premium redesign (owner request): Lenis smooth scroll, GSAP ScrollTrigger and SplitText, WebGL2 wave-line hero shader, intro once per visit, coloured stacked sections, new fonts
+- [x] New sections: numbers band, pinned horizontal kit gallery (desktop) / swipe carousel (phone), bento inclusions, scroll-drawn schedule graph, velocity poster wall, bus route line, giant footer
+- [x] About rewritten in the third person as a quick introduction; "our" removed from all copy
+- [x] Hero shows "Registration open until 15 December 2026, 11:59 PM"
+- [x] Performance work: lazy animation setup near the viewport, shader at idle with parallel compile, consolidated scroll triggers, smaller font file
+- [x] Reviewer pass on the redesign: kit pin now created at mount (anchor jumps land correctly), poster wall gets a pause button and stops off screen, Lenis uses scroll-margin only (anchors land 80px down), scroll-velocity tweens no longer pile up, hero survives reduced-motion toggles, header state after closing the menu, footer descenders, reduced-motion fallbacks for the ticker and kit row
+- [x] Checked in Chrome: all nav and hero anchor jumps land at 80px with the pin present; poster pause and off-screen pause; Lighthouse mobile median: performance about 65, accessibility 100, best practices 100, SEO 100
 - [x] Checked: lint and build clean; 1280 / 767 / 532 / 360 px layouts; copy to clipboard; reference builder; FAQ by keyboard; mobile menu; form links open new tab with rel; closed state (date faked, then reverted); no console errors
 
 ## Next steps
-1. **Resume here:** owner runs `npx netlify-cli login` once. Then `npm run build` and `npx netlify-cli deploy --prod --no-build --dir dist --site-name the-last-commit-cse57`. Read the printed URL; if it differs, set `site.meta.url`, rebuild, redeploy, commit.
-2. After deploy: test the link in the Facebook Sharing Debugger and on a phone.
-3. Fill placeholders in src/data/site.ts as organisers send them (see Waiting on organisers).
-4. When the custom domain is ready: add it in Netlify, set `site.meta.url`, rebuild, redeploy.
+1. **Resume here:** deploy. Owner runs `npx netlify-cli login` once; then `npm run build` and `npx netlify-cli deploy --prod --no-build --dir dist --site-name the-last-commit-cse57`.
+3. Test the live link in the Facebook Sharing Debugger and on a real phone.
+4. Fill placeholders in src/data/site.ts as organisers send them.
 
 ## Decisions
 | Topic | Decision | Reason |
@@ -44,9 +50,13 @@ Site complete, reviewed and pushed. Waiting for the owner to log in to Netlify s
 | T-shirt image | Asset (24), logo with cap | Owner confirmed it's the final print |
 | Photo frame image | SVG frame mockup drawn by the image script, holding the CSE57 lockup | No real photo yet; swap later |
 | Gallery | Every poster except (7) chicken (looks like a Disney character) and (9) duplicate of (8) | Owner's choice |
-| Palette | Poster set: yellow `#FECD06` + royal blue `#014EB8`, navy `#16164A` ink, sky `#EAF2FC`, slate `#55566C` | Owner chose the poster palette; navy from the logo keeps text readable |
-| Fonts | Saira (display, wide), Atkinson Hyperlegible Next (body), system mono for git lines | Saira matches the CSE57 wordmark; Atkinson is very legible for non-native readers |
-| Stack | Vite + React + TS ~6.0.3 + Tailwind v4, no animation library | Owner's default; TS pinned because typescript-eslint needs <6.1 |
+| Palette | Expanded poster palette: ink, night, blue, periwinkle, yellow, butter, sky, mist, lilac, slate (hex in CLAUDE.md) | Owner wanted more colour and no plain white background; every colour is sampled from the posters or logo |
+| Fonts | Bricolage Grotesque (display, `wdth.css` file), Instrument Serif italic (accents), Geist (body), Geist Mono (labels) | Owner asked for more premium fonts; `wdth.css` keeps the display font 53 KB lighter than `standard.css` |
+| Stack | Vite + React + TS ~6.0.3 + Tailwind v4 + GSAP 3.15 (ScrollTrigger, SplitText) + Lenis 1.3 | Owner asked for GSAP-style motion and smooth scroll; TS pinned because typescript-eslint needs <6.1 |
+| WebGL | One raw WebGL2 fragment shader, no Three.js | Same visual for about 150 KB less JavaScript; matters for phones opening from Facebook |
+| Kit pin | Created at mount, not lazily | The pin adds page height; anchor jumps computed before it existed landed about 1,400px short |
+| Poster wall | Pause button, pauses on hover and off screen | WCAG 2.2.2: moving content needs a pause control |
+| Intro | Short "git commit" intro, once per browser session, skipped under reduced motion | Premium entrance without repeating on every visit |
 | Host | Netlify, platform subdomain for now | Free, auto-detects Vite, drag-and-drop fallback |
 | Domain | `the-last-commit-cse57.netlify.app` (or nearest free name), custom domain later | Owner will buy a domain later |
 | Raw assets | Committed to git | Small (~9.6 MB); lets anyone re-run the image script |
@@ -60,7 +70,8 @@ Site complete, reviewed and pushed. Waiting for the owner to log in to Netlify s
 | Reviewer findings 7 to 12 | Kept as written | All stated in the owner's brief: wallets are "(Personal)", audience is graduating Batch 57 A to G, the reference is for bKash and Nagad, the form is due before the deadline, cash goes through CRs, the university gives the farewell |
 | site.ts imports formatters | Kept | The FAQ deadline and description date follow the key dates automatically |
 | Hero image sizes | Stored on `site.images.campus.sizes` | Shared by the img tag and the preload tag, so they cannot drift |
-| Animations | Word reveal on H1, yellow sweep on "Commit", rolling countdown digits, heading reveal on scroll | Short, purposeful, off under reduced motion |
+| Animations | Hero char reveal and marker sweep, heading line reveals, About words darken on scroll, count-up numbers, pinned kit scroll, schedule and route lines draw with scroll, velocity marquees, magnetic buttons | Award-site feel; all inside gsap.matchMedia so reduced motion turns them off |
+| About copy | Third person quick introduction: name, who can join, when, where | Owner: no "we" or "our" |
 
 ## Waiting on organisers
 - Real schedule (times and items)
@@ -74,8 +85,10 @@ Site complete, reviewed and pushed. Waiting for the owner to log in to Netlify s
 - Custom domain
 
 ## Known issues
-- Chrome cannot shrink below ~532px, so 360px was tested in a same-origin iframe.
-- Reduced motion was checked by CSS review only; owner should test with Windows animation effects off.
+- Lighthouse mobile performance median is about 65 (94 before the redesign). The cost is the motion system: first render, hero split, pinned kit section, intro. Options if a higher score matters: skip the intro on phones, or drop the pin on tablets. Accessibility, best practices and SEO are 100.
+- Headless Chrome uses a software GPU, so the shader shows one still frame there; real phones animate it.
+- Chrome cannot shrink below about 532 px, so phone widths are tested in a same-origin iframe.
+- Reduced motion was checked by code review; owner should test with Windows animation effects off.
 
 ## Key files
 - `src/data/site.ts`: all content (key dates and fee at the top)
@@ -84,6 +97,10 @@ Site complete, reviewed and pushed. Waiting for the owner to log in to Netlify s
 - `src/lib/event.ts`: event phase, registration open check, countdown split
 - `src/lib/placeholder.ts`: {placeholder} detection
 - `vite.config.ts`: SEO and link-preview tags from site.ts
+- `src/lib/gsap.ts`: GSAP plugin registration and media queries
+- `src/hooks/useSmoothScroll.ts`, `useNearView.ts`, `useMagnetic.ts`: Lenis, lazy animation setup, magnetic buttons
+- `src/components/fx/WaveField.tsx`: hero WebGL shader
+- `src/components/Intro.tsx`: once-per-visit intro
 - `src/components/`: one component per section
 - `src/index.css`: tokens, keyframes, reduced motion
 - `scripts/optimize-images.mjs`: image pipeline
@@ -93,3 +110,4 @@ Site complete, reviewed and pushed. Waiting for the owner to log in to Netlify s
 ## Session log
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
 - 2026-12-03: Built the full site, image pipeline, SEO; browser checks at 4 widths; Lighthouse; reviewer pass and fixes; README; pushed to main.
+- 2026-12-03: Premium redesign on owner request (GSAP, Lenis, WebGL, colours, fonts, new sections); third-person About; performance pass.

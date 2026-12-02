@@ -10,7 +10,7 @@ import { Picture } from './Picture'
 
 function Status({ open }: { open: boolean }) {
   return (
-    <p className="inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white/70 py-1.5 pr-4 pl-3 text-sm font-medium">
+    <p className="inline-flex items-center gap-2.5 rounded-2xl border sm:rounded-full border-ink/15 bg-white/70 py-1.5 pr-4 pl-3 text-sm font-medium">
       <span aria-hidden="true" className={cx('size-2 rounded-full', open ? 'bg-green' : 'bg-slate')} />
       {open ? `Registration open until ${formatDeadline(site.registration.closesAt)}` : 'Registration is closed'}
     </p>
@@ -21,6 +21,7 @@ export function Hero({ open, ready }: { open: boolean; ready: boolean }) {
   const { event, images } = site
   const root = useRef<HTMLElement>(null)
   const intro = useRef<gsap.core.Timeline | null>(null)
+  const readyRef = useRef(ready)
 
   useGSAP(
     () => {
@@ -33,6 +34,7 @@ export function Hero({ open, ready }: { open: boolean; ready: boolean }) {
           .from('.sweep-bar', { scaleX: 0, duration: 1, ease: 'expo.inOut' }, '-=0.8')
           .from('.hero-fade', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 }, '<-0.4')
           .from('.hero-art', { y: 90, opacity: 0, duration: 1.6, ease: 'expo.out' }, '<0.1')
+        if (readyRef.current) intro.current.play()
         const scroll = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true }
         gsap.to('.hero-title', { yPercent: -25, ease: 'none', scrollTrigger: scroll })
         gsap.to('.hero-art', { yPercent: -12, ease: 'none', scrollTrigger: scroll })
@@ -46,6 +48,7 @@ export function Hero({ open, ready }: { open: boolean; ready: boolean }) {
   )
 
   useEffect(() => {
+    readyRef.current = ready
     if (ready) intro.current?.play()
   }, [ready])
 

@@ -14,7 +14,6 @@ export function Venue() {
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
-
   // The route line fills as the list scrolls; stops light up as the line reaches them.
   useGSAP(
     () => {

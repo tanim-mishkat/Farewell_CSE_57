@@ -1,9 +1,10 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { site } from '../data/site'
 import type { Image } from '../data/types'
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { cx } from '../lib/cx'
+import { PauseIcon, PlayIcon } from './icons'
 import { Picture } from './Picture'
 
 // Row heights in rem, phone and desktop. Used to pick image sizes.
@@ -28,47 +29,68 @@ function Row({ images, copy }: { images: readonly Image[]; copy: boolean }) {
 }
 
 export function Gallery() {
-  const { banners, posters } = site.gallery
+  const { banners, posters, lead } = site.gallery
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
-
+  const loops = useRef<gsap.core.Tween[]>([])
+  const motion = useRef({ speed: 1, paused: false, hovered: false, onScreen: false })
+  const [paused, setPaused] = useState(false)
   const half = Math.ceil(posters.length / 2)
   const rows = [
     [banners[0], ...posters.slice(0, half)],
     [...posters.slice(half), banners[1]],
   ]
 
-  // Two rows drift in opposite directions and speed up while the page scrolls.
+  const applySpeed = () => {
+    const m = motion.current
+    const speed = m.paused || m.hovered || !m.onScreen ? 0 : m.speed
+    loops.current.forEach((loop) => loop.timeScale(speed))
+  }
+
+  // Two rows drift in opposite directions, speed up while the page scrolls,
+  // and stop when paused, hovered or off screen.
   useGSAP(
     () => {
       if (!near) return
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
-        const loops = gsap.utils.toArray<HTMLElement>('.loop-track').map((track, i) =>
-          gsap.fromTo(track, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: 70, ease: 'none', repeat: -1 }),
-        )
-        const speed = { v: 1 }
-        const apply = () => loops.forEach((loop) => loop.timeScale(speed.v))
+        loops.current = gsap.utils
+          .toArray<HTMLElement>('.loop-track')
+          .map((track, i) => gsap.fromTo(track, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: 70, ease: 'none', repeat: -1 }))
+        applySpeed()
+        const speedTo = gsap.quickTo(motion.current, 'speed', { duration: 0.3, ease: 'power2.out', onUpdate: applySpeed })
+        const settle = gsap.delayedCall(0.15, () => speedTo(1)).pause()
         ScrollTrigger.create({
           trigger: root.current,
           start: 'top bottom',
           end: 'bottom top',
+          onToggle: (self) => {
+            motion.current.onScreen = self.isActive
+            applySpeed()
+          },
           onUpdate: (self) => {
-            gsap.to(speed, {
-              v: 1 + Math.min(Math.abs(self.getVelocity()) / 400, 6),
-              duration: 0.25,
-              overwrite: true,
-              onUpdate: apply,
-              onComplete: () => {
-                gsap.to(speed, { v: 1, duration: 1.4, ease: 'power2.out', onUpdate: apply })
-              },
-            })
+            speedTo(1 + Math.min(Math.abs(self.getVelocity()) / 400, 6))
+            settle.restart(true)
           },
         })
+        return () => {
+          loops.current = []
+        }
       })
     },
     { scope: root, dependencies: [near] },
   )
+
+  const setHovered = (hovered: boolean) => {
+    motion.current.hovered = hovered
+    applySpeed()
+  }
+
+  const toggle = () => {
+    motion.current.paused = !paused
+    setPaused(!paused)
+    applySpeed()
+  }
 
   return (
     <section id="gallery" ref={root} aria-labelledby="gallery-title" className="card-top overflow-hidden bg-sky py-24 md:py-36">
@@ -81,10 +103,25 @@ export function Gallery() {
             The poster <span className="serif font-normal">wall</span>
           </h2>
         </div>
-        <p className="lead max-w-sm text-slate">Posters from the farewell campaign.</p>
+        <div className="flex items-end gap-6">
+          <p className="lead max-w-sm text-slate">{lead}</p>
+          <button
+            type="button"
+            aria-pressed={paused}
+            onClick={toggle}
+            className="motion-toggle flex size-12 flex-none items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-ink hover:bg-white"
+          >
+            {paused ? <PlayIcon /> : <PauseIcon />}
+            <span className="sr-only">Pause moving posters</span>
+          </button>
+        </div>
       </div>
 
-      <div className="mt-14 space-y-4 md:mt-20 md:space-y-6">
+      <div
+        className="mt-14 space-y-4 md:mt-20 md:space-y-6"
+        onPointerEnter={() => setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+      >
         {rows.map((images, r) => (
           <div key={r} className="loop-row overflow-hidden">
             <div className="loop-track flex w-max">

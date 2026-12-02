@@ -45,7 +45,6 @@ export const site = {
   event: {
     name: 'The Last Commit',
     tagline: 'CSE 57 Farewell Programme',
-    batch: 57,
     commitLine: 'git commit -m "farewell, batch 57"',
     startsAt,
     endsAt,
@@ -109,7 +108,15 @@ export const site = {
       { name: 'Photo frame', image: img('kit-frame', [400, 800], 800, 1000, 'Photo frame with the CSE 57 logo inside.'), note: 'Sample image' },
     ],
     extras: 'Chocolates and other souvenirs',
+    lead: 'Every registration comes with this farewell kit, plus chocolates and other souvenirs.',
   },
+
+  numbers: [
+    { value: 57, label: 'Batch', note: 'CSE, Metropolitan University' },
+    { value: sections.length, label: 'Sections', note: `${sectionRange}` },
+    { value: Math.round((Date.parse(endsAt) - Date.parse(startsAt)) / 3_600_000), label: 'Hours', note: `${formatTime(startsAt)} to ${formatTime(endsAt)}` },
+    { value: fee, label: 'BDT fee', note: 'Kit, food, photos and transport' },
+  ],
 
   included: [
     { title: 'Food', highlight: 'A special 5-pound farewell cake', items: ['Lunch', 'Snacks and refreshments'] },
@@ -145,6 +152,7 @@ export const site = {
   },
 
   gallery: {
+    lead: 'Posters from the farewell campaign.',
     banners: [
       img('banner-2', [800, 1600], 1600, 600, 'Banner: Farewell Party, The Last Commit, 2022-26, CSE 57, with the campus and a university bus.'),
       img('banner-15', [800, 1600], 1600, 600, 'Banner: Farewell Party 2027, CSE 57, with the campus and a university bus.'),

@@ -9,7 +9,6 @@ export function About() {
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
-
   useGSAP(
     () => {
       if (!near) return

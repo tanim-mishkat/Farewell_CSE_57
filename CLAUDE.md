@@ -11,7 +11,7 @@ Standing rules for every session in this repo. Read `HANDOVER.md` first. Update 
 - Not commercial. No sales or urgency tactics.
 
 ## Stack and commands
-Vite + React + TypeScript (pinned ~6.0) + Tailwind CSS v4. Hosted on Netlify (free tier).
+Vite + React + TypeScript (pinned ~6.0) + Tailwind CSS v4. Motion: GSAP (ScrollTrigger, SplitText) with `@gsap/react`, Lenis smooth scroll, and one raw WebGL2 shader (no Three.js). Hosted on Netlify (free tier).
 
 | Command | What it does |
 |---|---|
@@ -28,6 +28,7 @@ All scripts must stay cross-platform (the owner uses Windows). Use plain Node, n
 - **Placeholders**: unknown values are written as `{Like this}`. `isPlaceholder()` in `src/lib/placeholder.ts` hides copy buttons and links for them. Replace the string to fill a gap.
 - **Images**: originals in `assets/`, optimised WebP copies in `public/images/` (made by `scripts/optimize-images.mjs`).
 - **Styles**: Tailwind tokens and keyframes in `src/index.css`.
+- **Motion**: plugins registered once in `src/lib/gsap.ts`; smooth scroll in `src/hooks/useSmoothScroll.ts`; hero shader in `src/components/fx/WaveField.tsx`.
 
 ## Assets rule
 Never edit, rename or delete anything in `assets/`. Make optimised copies with the image script.
@@ -37,19 +38,27 @@ Never edit, rename or delete anything in `assets/`. Make optimised copies with t
 - Dates are ISO strings with `+06:00`, always shown in Asia/Dhaka time.
 
 ## Design rules (short)
-- Palette from our posters: ink `#16164A`, blue `#014EB8`, yellow `#FECD06`, sky `#EAF2FC`, slate `#55566C`, white. Yellow is never text on white.
-- Fonts: Saira (display, wide and heavy), Atkinson Hyperlegible Next (body), system mono only for git-style lines.
-- Calm and clean. Strong type, whitespace, left-aligned asymmetric grid.
-- Avoid: purple/blue gradients, blobs, glassmorphism, glow, emoji icons, icon-in-a-circle grids, identical three-card sections, gradient text, heavy shadows, pill badges, all-caps eyebrow labels.
-- Hover changes colour or underline only. No scale, tilt, bounce or glow.
-- Animations under 600 ms, purposeful, and off under `prefers-reduced-motion`.
+Approved direction (owner, 2026-12-03): premium, smooth, award-site feel, with more colour. No plain white page background.
+- Palette, all sampled from the posters and logo: ink `#16164A`, night `#0F0F38`, blue `#014EB8`, periwinkle `#4B6DCE` (light `#A9B9F2` for small text on night), yellow `#FECD06`, butter `#FFF5D1`, sky `#E2EDFF`, mist `#F4F7FF`, lilac `#ECEEFF`, slate `#55566C`. Yellow is never text on light backgrounds.
+- Sections are coloured cards with rounded tops (`card-top`) stacked on the navy page.
+- Fonts: Bricolage Grotesque (display, condensed via font-stretch), Instrument Serif italic (a few accent words only), Geist (body), Geist Mono (git-style labels and lines).
+- Terminal-style kickers (`cd ./about`) above section titles; the git theme stays light.
+- Avoid: glassmorphism, glow, emoji icons, gradient text, heavy shadows.
+- One WebGL canvas only (the hero). It starts at idle and pauses off screen.
+
+## Motion rules
+- Set up animations with `useGSAP` + `gsap.matchMedia()` using `MOTION` / `DESKTOP_MOTION` from `src/lib/gsap.ts`, so reduced motion turns them off.
+- Below-the-fold sections set up only when near the viewport (`useNearView`), to keep the first load light.
+- Split text only when it is about to animate, and `revert()` it when done. Use `aria: 'none'` when splitting a paragraph.
+- Check performance after motion changes: Lighthouse mobile should stay around 75 or higher.
 
 ## Writing rules (short)
 - Simple, common words. Short sentences. One idea per sentence.
+- Descriptive copy is in the third person ("The Last Commit is..."). Never "we" or "our". Instructions may address the reader ("Pay the fee").
 - No slogans, no fluff, no em dashes, no urgency lines.
 - Sentence case. Plain text only (no Unicode bold letters).
 
 ## Code rules
 - Small focused components, clear names, no dead or commented-out code.
-- No state libraries, UI kits or animation libraries without a strong reason.
+- No state libraries or UI kits. GSAP and Lenis are the animation stack; do not add others (no Three.js unless a real 3D need appears).
 - Accessible: semantic HTML, keyboard support, visible focus, alt text, good contrast.

@@ -10,7 +10,6 @@ export function Schedule() {
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
-
   // The graph line draws with scroll; each commit lights up as the line reaches it.
   useGSAP(
     () => {

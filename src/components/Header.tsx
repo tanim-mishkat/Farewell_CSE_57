@@ -27,6 +27,7 @@ export function Header({ open }: { open: boolean }) {
 
   useEffect(() => {
     menuOpenRef.current = menuOpen
+    if (headerRef.current) headerRef.current.dataset.scrolled = String(window.scrollY > 24 || menuOpen)
     if (!menuOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
@@ -68,7 +69,6 @@ export function Header({ open }: { open: boolean }) {
   return (
     <header
       ref={headerRef}
-      data-scrolled={menuOpen}
       data-hidden="false"
       className="site-header fixed inset-x-0 top-0 z-50 border-b border-transparent"
     >

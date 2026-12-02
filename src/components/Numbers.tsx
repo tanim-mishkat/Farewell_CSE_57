@@ -1,23 +1,14 @@
 import { useRef } from 'react'
 import { site } from '../data/site'
-import { formatTime } from '../lib/format'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { cx } from '../lib/cx'
 import { Picture } from './Picture'
 
 export function Numbers() {
-  const { event, sections, registration, images } = site
+  const { numbers, images } = site
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
-
-  const hours = Math.round((Date.parse(event.endsAt) - Date.parse(event.startsAt)) / 3_600_000)
-  const items = [
-    { value: event.batch, label: 'Batch', note: 'CSE, Metropolitan University' },
-    { value: sections.length, label: 'Sections', note: `${sections[0]} to ${sections.at(-1)}` },
-    { value: hours, label: 'Hours', note: `${formatTime(event.startsAt)} to ${formatTime(event.endsAt)}` },
-    { value: registration.fee, label: 'BDT fee', note: 'Kit, food, photos and transport' },
-  ]
 
   // Numbers count up once they scroll into view.
   useGSAP(
@@ -25,7 +16,8 @@ export function Numbers() {
       if (!near) return
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
-        root.current?.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+        const counters = gsap.utils.toArray<HTMLElement>('[data-count]')
+        counters.forEach((el) => {
           const end = Number(el.dataset.count)
           const n = { v: 0 }
           el.textContent = '0'
@@ -39,6 +31,7 @@ export function Numbers() {
             },
           })
         })
+        return () => counters.forEach((el) => (el.textContent = Number(el.dataset.count).toLocaleString('en-US')))
       })
     },
     { scope: root, dependencies: [near] },
@@ -48,7 +41,7 @@ export function Numbers() {
     <section id="numbers" ref={root} aria-label="The farewell in numbers" className="on-dark relative isolate overflow-hidden bg-night py-24 text-white md:py-32">
       <Picture image={images.campus} sizes="80rem" className="ghost-art hidden md:block absolute right-0 bottom-0 -z-10 w-[80rem] max-w-none" />
       <dl className="shell grid grid-cols-2 gap-y-14 lg:grid-cols-4">
-        {items.map((item, i) => (
+        {numbers.map((item, i) => (
           <div key={item.label} className="border-l border-white/15 pl-5 md:pl-8">
             <dt className="font-mono text-xs text-periwinkle-light">{item.label}</dt>
             <dd>
