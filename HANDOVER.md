@@ -5,10 +5,10 @@ Static one-page website for "The Last Commit", the CSE Batch 57 farewell program
 It shows the facts and links to the Google Form. No backend.
 
 ## Last updated
-2026-12-03, last commit: 856edb0
+2026-12-03, last commit: c400caa
 
 ## Current status
-Scaffold and optimised images done. Next: site content and sections.
+Site built and checked in Chrome (desktop, tablet, 360px phone). Next: reviewer pass, README, push, Netlify deploy.
 
 ## Done
 - [x] Asset inventory and reference study (mucsefest.com)
@@ -18,12 +18,16 @@ Scaffold and optimised images done. Next: site content and sections.
 - [x] Original assets committed
 - [x] Hand-written scaffold (Vite 8, React 19, TS 6.0, Tailwind 4.3, ESLint 10); lint and build pass
 - [x] scripts/optimize-images.mjs: WebP copies, kit crops, SVG photo frame mockup, favicons, og-image.jpg
+- [x] Content model: src/data/site.ts (+ types.ts), helpers in src/lib, hooks in src/hooks, tokens in src/index.css
+- [x] All sections built: Header, Hero, Countdown, Ticker, About, Included, Register (reference builder, copy buttons, closed state), Schedule, Gallery, Venue, Committee, FAQ, Footer
+- [x] SEO: meta and OG tags injected from site.ts by a plugin in vite.config.ts; favicons; robots.txt
+- [x] Checked: lint and build clean; 1280 / 767 / 532 / 360 px layouts; copy to clipboard; reference builder; FAQ by keyboard; mobile menu; form links open new tab with rel; closed state (date faked, then reverted); no console errors
 
 ## Next steps
-1. **Resume here:** write src/data/types.ts, src/data/site.ts, src/lib/format.ts, src/lib/event.ts, src/lib/placeholder.ts and the design tokens in src/index.css.
-2. Build the sections: Header, Hero, Countdown, Ticker, About, Included, Register, Schedule, Gallery, Venue, Committee, FAQ, Footer.
-3. SEO meta via the transformIndexHtml plugin in vite.config.ts, robots.txt, favicon links.
-4. Lint and build, browser checks, reviewer pass, README, push, Netlify deploy.
+1. **Resume here:** run the reviewer on the diff since a29e78a, fix findings, re-review once.
+2. Write README.md (run locally, edit content, replace images, extend or close registration, deploy to Netlify).
+3. Push to origin/main.
+4. Deploy: owner runs `npx netlify-cli login` once, then `npx netlify-cli deploy --prod --no-build --dir dist --site-name the-last-commit-cse57`. If Netlify adds a suffix, update site.meta.url, rebuild, redeploy.
 
 ## Decisions
 | Topic | Decision | Reason |
@@ -62,10 +66,16 @@ Scaffold and optimised images done. Next: site content and sections.
 - Custom domain
 
 ## Known issues
-None yet.
+- Chrome cannot shrink below ~532px, so 360px was tested in a same-origin iframe.
+- Reduced motion was checked by CSS review only; owner should test with Windows animation effects off.
 
 ## Key files
-- `src/data/site.ts`: all content
+- `src/data/site.ts`: all content (key dates and fee at the top)
+- `src/data/types.ts`: content types
+- `src/lib/format.ts`: Dhaka-time date, time and fee formatting
+- `src/lib/event.ts`: event phase, registration open check, countdown split
+- `src/lib/placeholder.ts`: {placeholder} detection
+- `vite.config.ts`: SEO and link-preview tags from site.ts
 - `src/components/`: one component per section
 - `src/index.css`: tokens, keyframes, reduced motion
 - `scripts/optimize-images.mjs`: image pipeline
