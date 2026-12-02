@@ -21,7 +21,7 @@ function FaqItem({ question, answer, open, onToggle }: ItemProps) {
           aria-expanded={open}
           aria-controls={`${id}-a`}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-lg font-semibold transition-colors [font-stretch:104%] hover:text-blue md:text-xl"
+          className="flex w-full items-center justify-between gap-6 py-6 text-left font-display text-xl font-semibold [font-stretch:90%] transition-colors hover:text-blue md:text-2xl"
         >
           {question}
           <span aria-hidden="true" className="faq-icon" />
@@ -29,7 +29,7 @@ function FaqItem({ question, answer, open, onToggle }: ItemProps) {
       </h3>
       <div id={`${id}-a`} role="region" aria-labelledby={`${id}-q`} data-open={open} inert={!open} className="faq-panel">
         <div className="overflow-hidden">
-          <p className="pr-10 pb-6 text-ink/85">
+          <p className="max-w-2xl pr-14 pb-7 text-lg text-ink/80">
             <Value text={answer} />
           </p>
         </div>
@@ -39,14 +39,16 @@ function FaqItem({ question, answer, open, onToggle }: ItemProps) {
 }
 
 export function Faq() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-sky py-20 md:py-28">
-      <div className="shell grid gap-10 lg:grid-cols-12">
+    <section id="faq" aria-labelledby="faq-title" className="card-top bg-lilac py-24 md:py-36">
+      <div className="shell grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeading id="faq-title">Questions</SectionHeading>
-          <p className="mt-5 text-slate">
+          <SectionHeading id="faq-title" kicker="cat faq.md">
+            Questions
+          </SectionHeading>
+          <p className="mt-6 text-slate">
             Other questions? Ask your{' '}
             <a href="#contacts" className="font-semibold text-blue underline underline-offset-4 hover:text-ink">
               section CR

@@ -44,6 +44,7 @@ export interface Site {
   event: {
     name: string
     tagline: string
+    batch: number
     commitLine: string
     startsAt: string
     endsAt: string
@@ -51,7 +52,7 @@ export interface Site {
     city: string
     mapsUrl: string
   }
-  about: readonly string[]
+  about: { statement: readonly string[]; facts: readonly { label: string; value: string }[] }
   registration: {
     fee: number
     opensAt: string
@@ -65,7 +66,8 @@ export interface Site {
   wallets: readonly Wallet[]
   bank: Bank
   kit: { items: readonly KitItem[]; extras: string }
-  included: readonly { title: string; items: readonly string[] }[]
+  /** highlight: one item shown large on the card. */
+  included: readonly { title: string; highlight?: string; items: readonly string[] }[]
   schedule: { note: string; items: readonly { time: string; title: string }[] }
   buses: { note: string; stops: readonly { name: string; time: string }[] }
   gallery: { banners: readonly Image[]; posters: readonly Image[] }

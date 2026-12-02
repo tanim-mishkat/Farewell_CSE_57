@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { site } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { ScrollTrigger, useGSAP } from '../lib/gsap'
 import { cx } from '../lib/cx'
 import { CloseIcon, MenuIcon } from './icons'
+import { MagneticLink } from './MagneticLink'
 import { Picture } from './Picture'
 
 const LINKS = [
@@ -14,14 +16,17 @@ const LINKS = [
 ] as const
 
 // Every section, so the indicator clears when none of the linked ones is in view.
-const WATCHED = ['top', 'about', 'included', 'register', 'schedule', 'gallery', 'venue', 'committee', 'faq', 'footer']
+const WATCHED = ['top', 'about', 'numbers', 'included', 'register', 'schedule', 'gallery', 'venue', 'committee', 'faq', 'footer']
 
 export function Header({ open }: { open: boolean }) {
   const active = useActiveSection(WATCHED)
   const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const menuOpenRef = useRef(menuOpen)
 
   useEffect(() => {
+    menuOpenRef.current = menuOpen
     if (!menuOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
@@ -32,13 +37,28 @@ export function Header({ open }: { open: boolean }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
+  // Solid after the first scroll; hides while scrolling down, returns when scrolling up.
+  useGSAP(() => {
+    ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: (self) => {
+        const header = headerRef.current
+        if (!header) return
+        const y = self.scroll()
+        header.dataset.scrolled = String(y > 24 || menuOpenRef.current)
+        header.dataset.hidden = String(self.direction === 1 && y > 480 && !menuOpenRef.current)
+      },
+    })
+  })
+
   const links = LINKS.map((link) => (
     <li key={link.id}>
       <a
         href={`#${link.id}`}
         aria-current={active === link.id ? 'location' : undefined}
         onClick={() => setMenuOpen(false)}
-        className="nav-link font-display font-semibold transition-colors hover:text-blue"
+        className="nav-link font-display font-semibold [font-stretch:92%] transition-colors hover:text-blue"
       >
         {link.label}
       </a>
@@ -46,21 +66,26 @@ export function Header({ open }: { open: boolean }) {
   ))
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper">
-      <div className="shell flex h-16 items-center justify-between gap-6">
+    <header
+      ref={headerRef}
+      data-scrolled={menuOpen}
+      data-hidden="false"
+      className="site-header fixed inset-x-0 top-0 z-50 border-b border-transparent"
+    >
+      <div className="shell flex h-18 items-center justify-between gap-6">
         <a href="#top" className="flex-none">
-          <Picture image={site.images.logo} sizes="128px" eager className="h-7 w-auto md:h-8" />
+          <Picture image={site.images.logo} sizes="140px" eager className="h-7 w-auto mix-blend-multiply md:h-8" />
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8">{links}</ul>
+          <ul className="flex items-center gap-9">{links}</ul>
         </nav>
 
         <div className="flex items-center gap-2">
           {open && (
-            <a href="#register" className="btn btn-primary min-h-10 px-4 text-[0.95rem]">
+            <MagneticLink href="#register" className="btn btn-primary min-h-11 px-5 text-[0.95rem]">
               Register
-            </a>
+            </MagneticLink>
           )}
           <button
             ref={toggleRef}
@@ -68,7 +93,7 @@ export function Header({ open }: { open: boolean }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             onClick={() => setMenuOpen((v) => !v)}
-            className="inline-flex size-10 items-center justify-center rounded-md lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full lg:hidden"
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
             <span className="sr-only">Menu</span>
@@ -76,13 +101,8 @@ export function Header({ open }: { open: boolean }) {
         </div>
       </div>
 
-      <nav
-        id="mobile-nav"
-        aria-label="Main"
-        hidden={!menuOpen}
-        className={cx('border-t border-ink/10 lg:hidden', !menuOpen && 'hidden')}
-      >
-        <ul className="shell grid gap-4 py-5 text-lg">{links}</ul>
+      <nav id="mobile-nav" aria-label="Main" hidden={!menuOpen} className={cx('lg:hidden', !menuOpen && 'hidden')}>
+        <ul className="shell grid gap-5 pt-2 pb-8 text-2xl">{links}</ul>
       </nav>
     </header>
   )

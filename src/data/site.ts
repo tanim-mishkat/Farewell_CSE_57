@@ -45,6 +45,7 @@ export const site = {
   event: {
     name: 'The Last Commit',
     tagline: 'CSE 57 Farewell Programme',
+    batch: 57,
     commitLine: 'git commit -m "farewell, batch 57"',
     startsAt,
     endsAt,
@@ -53,10 +54,20 @@ export const site = {
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Metropolitan+University+Sylhet',
   },
 
-  about: [
-    'We finished our BSc in CSE. Now the university is giving us a farewell.',
-    `One day for all of Batch 57, Sections ${sectionRange}.`,
-  ],
+  // A quick introduction for anyone new to the event.
+  about: {
+    statement: [
+      'The Last Commit is the farewell party of CSE Batch 57 at Metropolitan University, Sylhet.',
+      `Every graduating student of Sections ${sectionRange} can join.`,
+      `It takes place on ${formatDate(startsAt, { weekday: true })}, from ${formatTime(startsAt)} to ${formatTime(endsAt)}, on the university campus.`,
+    ],
+    facts: [
+      { label: 'Who', value: `All graduating students of CSE Batch 57, Sections ${sectionRange}` },
+      { label: 'When', value: `${formatDate(startsAt, { weekday: true })}, ${formatTime(startsAt)} to ${formatTime(endsAt)}` },
+      { label: 'Where', value: 'Metropolitan University campus, Sylhet' },
+      { label: 'Register by', value: formatDeadline(closesAt) },
+    ],
+  },
 
   registration: {
     fee,
@@ -70,7 +81,7 @@ export const site = {
         title: 'Write your reference',
         text: `For bKash and Nagad, write ${reference.prefix} + the last 3 digits of your ID + your section.`,
       },
-      { title: 'Submit the form', text: 'Fill in our Google Form with your transaction details before the deadline.' },
+      { title: 'Submit the form', text: 'Fill in the Google Form with your transaction details before the deadline.' },
     ],
     cashNote: 'Pay cash to your section CR.',
   },
@@ -101,15 +112,9 @@ export const site = {
   },
 
   included: [
-    { title: 'Food', items: ['Lunch', 'Snacks and refreshments', 'A special 5-pound farewell cake'] },
-    {
-      title: 'Celebration',
-      items: [
-        'Cultural programme and special performances',
-        'Photography: individual, batch-wise and full batch group photos',
-        'Full event decoration',
-      ],
-    },
+    { title: 'Food', highlight: 'A special 5-pound farewell cake', items: ['Lunch', 'Snacks and refreshments'] },
+    { title: 'Celebration', items: ['Cultural programme and special performances', 'Full event decoration'] },
+    { title: 'Photography', items: ['Individual photos', 'Batch-wise photos', 'Full batch group photos'] },
     { title: 'Transport', items: ['Dedicated university buses for participants'] },
   ],
 
@@ -190,7 +195,7 @@ export const site = {
       question: 'What do I write as the payment reference?',
       answer: `For bKash and Nagad, write ${reference.prefix}, then the last 3 digits of your ID, then your section. Example: ${exampleReference}.`,
     },
-    { question: 'What do I do after I pay?', answer: 'Submit your transaction details in our Google Form before the deadline.' },
+    { question: 'What do I do after I pay?', answer: 'Submit your transaction details in the Google Form before the deadline.' },
     { question: 'How will I know my registration is confirmed?', answer: '{answer}' },
     {
       question: 'When and where is the programme?',

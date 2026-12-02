@@ -4,18 +4,20 @@ import { Value } from './Value'
 
 export function Committee() {
   return (
-    <section id="committee" aria-labelledby="committee-title" className="border-t border-ink/10 py-20 md:py-28">
-      <div className="shell grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <SectionHeading id="committee-title">Organising committee</SectionHeading>
+    <section id="committee" aria-labelledby="committee-title" className="bg-mist pt-16 pb-24 md:pb-36">
+      <div className="shell grid gap-12 border-t border-ink/10 pt-16 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionHeading id="committee-title" kicker="cat committee.txt">
+            Organising committee
+          </SectionHeading>
         </div>
-        <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
           {site.committee.map((member, i) => (
-            <li key={i}>
-              <p className="font-display text-xl font-semibold">
+            <li key={i} className="rounded-[1.5rem] bg-white p-6">
+              <p className="font-display text-2xl font-semibold [font-stretch:90%]">
                 <Value text={member.name} />
               </p>
-              <p className="mt-1 text-slate">
+              <p className="mt-2 text-slate">
                 <Value text={member.role} />
               </p>
             </li>
