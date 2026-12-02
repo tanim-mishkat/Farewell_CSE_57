@@ -5,10 +5,10 @@ Static one-page website for "The Last Commit", the CSE Batch 57 farewell program
 It shows the facts and links to the Google Form. No backend.
 
 ## Last updated
-2026-12-03, last commit: a099bee (fix round on top, pushed to origin/main)
+2026-12-03, last commit: a6cf0aa (URL fix on top)
 
 ## Current status
-Premium redesign done, reviewed and fixed, pushed. Waiting for the owner to log in to Netlify for the preview deploy.
+Live at https://lastcommit.netlify.app. Netlify project `lastcommit` deploys from GitHub on every push to `main`. Waiting on organiser content.
 
 ## Done
 - [x] Asset inventory and reference study (mucsefest.com)
@@ -26,6 +26,7 @@ Premium redesign done, reviewed and fixed, pushed. Waiting for the owner to log 
 - [x] README.md (run, edit content, images, extend or close registration, Netlify deploy)
 - [x] Lighthouse mobile: performance 94, accessibility 100, best practices 100, SEO 100 (before the preload was added)
 - [x] Pushed to origin/main
+- [x] Deployed: owner connected the repo to Netlify (project `lastcommit`); `site.meta.url` set to https://lastcommit.netlify.app so canonical and link-preview tags point at the live site
 - [x] Premium redesign (owner request): Lenis smooth scroll, GSAP ScrollTrigger and SplitText, WebGL2 wave-line hero shader, intro once per visit, coloured stacked sections, new fonts
 - [x] New sections: numbers band, pinned horizontal kit gallery (desktop) / swipe carousel (phone), bento inclusions, scroll-drawn schedule graph, velocity poster wall, bus route line, giant footer
 - [x] About rewritten in the third person as a quick introduction; "our" removed from all copy
@@ -36,9 +37,10 @@ Premium redesign done, reviewed and fixed, pushed. Waiting for the owner to log 
 - [x] Checked: lint and build clean; 1280 / 767 / 532 / 360 px layouts; copy to clipboard; reference builder; FAQ by keyboard; mobile menu; form links open new tab with rel; closed state (date faked, then reverted); no console errors
 
 ## Next steps
-1. **Resume here:** deploy. Owner runs `npx netlify-cli login` once; then `npm run build` and `npx netlify-cli deploy --prod --no-build --dir dist --site-name the-last-commit-cse57`.
-3. Test the live link in the Facebook Sharing Debugger and on a real phone.
-4. Fill placeholders in src/data/site.ts as organisers send them.
+1. **Resume here:** fill placeholders in src/data/site.ts as organisers send them (see Waiting on organisers), then push. Netlify deploys automatically.
+2. Owner: paste https://lastcommit.netlify.app into the Facebook Sharing Debugger and click "Scrape Again" once, so Facebook caches the right preview.
+3. Owner: open the live site on a real phone, and once with Windows animation effects off.
+4. When the custom domain is ready: add it in Netlify, set `site.meta.url`, push.
 
 ## Decisions
 | Topic | Decision | Reason |
@@ -58,7 +60,7 @@ Premium redesign done, reviewed and fixed, pushed. Waiting for the owner to log 
 | Poster wall | Pause button, pauses on hover and off screen | WCAG 2.2.2: moving content needs a pause control |
 | Intro | Short "git commit" intro, once per browser session, skipped under reduced motion | Premium entrance without repeating on every visit |
 | Host | Netlify, platform subdomain for now | Free, auto-detects Vite, drag-and-drop fallback |
-| Domain | `the-last-commit-cse57.netlify.app` (or nearest free name), custom domain later | Owner will buy a domain later |
+| Domain | https://lastcommit.netlify.app, custom domain later | Owner created the Netlify project and connected GitHub; any push to `main` deploys |
 | Raw assets | Committed to git | Small (~9.6 MB); lets anyone re-run the image script |
 | Programme time | 9 Jan 2027, 12:00 PM to 8:00 PM (+06:00) | Owner |
 | Venue | Metropolitan University campus | Owner |
@@ -111,3 +113,4 @@ Premium redesign done, reviewed and fixed, pushed. Waiting for the owner to log 
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
 - 2026-12-03: Built the full site, image pipeline, SEO; browser checks at 4 widths; Lighthouse; reviewer pass and fixes; README; pushed to main.
 - 2026-12-03: Premium redesign on owner request (GSAP, Lenis, WebGL, colours, fonts, new sections); third-person About; performance pass.
+- 2026-12-03: Owner deployed via Netlify + GitHub; site URL set to lastcommit.netlify.app; README deploy section rewritten.

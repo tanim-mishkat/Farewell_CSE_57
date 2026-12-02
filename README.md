@@ -108,42 +108,25 @@ The photo frame image is a placeholder drawn by the script (`frameMockup`). To u
 
 ## Deploy to Netlify
 
-Netlify has a free tier. There are two ways to deploy.
+The site is live at https://lastcommit.netlify.app. The Netlify project `lastcommit` is connected to this GitHub repo.
 
-### Option A: command line
+**Every push to `main` deploys automatically.** Netlify runs `npm run build` and publishes `dist/`. There is nothing else to do.
 
-1. Run `npm run build`.
-2. Run `npx netlify-cli login`. This opens the browser. You only need to do this once.
-3. For the first deploy, run:
+To check a deploy, open the project in Netlify and look at Deploys.
 
-```
-npx netlify-cli deploy --prod --no-build --dir dist --site-name the-last-commit-cse57
-```
-
-4. For later deploys, run `npm run build`, then run:
-
-```
-npx netlify-cli deploy --prod --no-build --dir dist
-```
-
-If Netlify gives a different name, it may add numbers. Do this:
-
-1. Put the real address in `site.meta.url` in `src/data/site.ts`.
-2. Run `npm run build` and deploy again. This makes link previews use the right address.
-
-### Option B: from GitHub
+### Set it up again (only if the project is ever deleted)
 
 1. In Netlify, choose "Add new project", then "Import an existing project".
 2. Choose GitHub, then this repo.
-3. Netlify detects Vite. Set the build command to `npm run build` and the publish directory to `dist`.
-4. Every push to `main` deploys.
+3. Netlify detects Vite. Build command `npm run build`, publish directory `dist`.
+4. Put the new address in `site.meta.url` in `src/data/site.ts`, then push.
 
 ### Custom domain (later)
 
-1. In Netlify, add the domain under Domain management.
+1. In Netlify, open Domain management and add the domain.
 2. Follow the DNS steps that Netlify shows.
-3. Set `site.meta.url` to the new address.
-4. Run `npm run build` and deploy again.
+3. Set `site.meta.url` in `src/data/site.ts` to the new address, for example `https://example.com`.
+4. Push to `main`. Link previews and search results then use the new address.
 
 ### Facebook preview
 
