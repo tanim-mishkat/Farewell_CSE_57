@@ -1,1 +1,391 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #ffffff;
+  --color-sky: #eaf2fc;
+  --color-ink: #16164a;
+  --color-blue: #014eb8;
+  --color-blue-deep: #003a8c;
+  --color-yellow: #fecd06;
+  --color-slate: #55566c;
+
+  --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Saira Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    @media (width >= 48rem) {
+      font-size: 1.125rem;
+    }
+  }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-yellow :focus-visible {
+    outline-color: var(--color-ink);
+  }
+  .on-ink :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: clamp(2rem, 1.25rem + 2.8vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 106%;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    @media (width >= 48rem) {
+      font-size: 1.5rem;
+    }
+  }
+  .lead {
+    max-width: 38rem;
+    font-size: 1.125rem;
+    @media (width >= 48rem) {
+      font-size: 1.25rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-stretch: 104%;
+    line-height: 1.1;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      border-color 150ms,
+      transform 80ms;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-blue);
+    color: var(--color-white);
+  }
+  .btn-primary:hover {
+    background: var(--color-blue-deep);
+  }
+  .btn-secondary {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: var(--color-sky);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .btn-ink:hover {
+    background: var(--color-blue);
+  }
+
+  /* Values still waiting on organisers, e.g. {CR name} */
+  .todo {
+    padding: 0.05em 0.45em;
+    border: 1px dashed color-mix(in srgb, currentColor 55%, transparent);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    font-weight: 400;
+    font-stretch: normal;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .tile {
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-sky);
+  }
+  .tile img {
+    mix-blend-mode: multiply;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 60;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* 1. Hero title: words rise out of a mask, then a marker sweeps behind the last word */
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(3.25rem, 0.75rem + 13vw, 12rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  vertical-align: bottom;
+}
+.word {
+  display: inline-block;
+  animation: word-rise 480ms var(--ease-out-quart) both;
+  animation-delay: calc(var(--i) * 70ms + 60ms);
+}
+.sweep {
+  position: relative;
+  isolation: isolate;
+}
+.sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0.5em -0.04em 0.04em -0.04em;
+  z-index: -1;
+  background: var(--color-yellow);
+  transform-origin: left;
+  animation: sweep 500ms var(--ease-out-quart) 380ms both;
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* 2. Countdown digits roll */
+.digit {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.1em;
+  line-height: 1.1;
+}
+.digit > span {
+  display: block;
+}
+.digit-in {
+  animation: digit-in 280ms var(--ease-out-quart) both;
+}
+.digit-out {
+  position: absolute;
+  inset: 0;
+  animation: digit-out 280ms var(--ease-out-quart) both;
+}
+@keyframes digit-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes digit-out {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* 3. Section headings reveal once */
+.reveal {
+  opacity: 0;
+  transform: translateY(0.35em);
+  transition:
+    opacity 450ms var(--ease-out-quart),
+    transform 450ms var(--ease-out-quart);
+}
+.reveal[data-inview='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ticker */
+.ticker {
+  overflow: hidden;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 60s linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Nav indicator */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.4rem 0;
+  height: 2px;
+  background: var(--color-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease-out-quart);
+}
+.nav-link[aria-current='location']::after {
+  transform: scaleX(1);
+}
+
+/* FAQ */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-out-quart);
+}
+.faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: currentColor;
+  transition: transform 300ms var(--ease-out-quart);
+}
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+[aria-expanded='true'] > .faq-icon::after {
+  transform: rotate(0deg);
+}
+
+/* Schedule as a git log graph */
+.git-log li {
+  position: relative;
+  padding: 0.85rem 0 0.85rem 2.25rem;
+}
+.git-log li::before {
+  content: '';
+  position: absolute;
+  left: calc(0.5rem - 1px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-blue);
+}
+.git-log li:first-child::before {
+  top: 1.6rem;
+}
+.git-log li:last-child::before {
+  bottom: calc(100% - 1.6rem);
+}
+.git-dot {
+  position: absolute;
+  left: 0;
+  top: calc(1.6rem - 0.5rem);
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--color-blue);
+  border-radius: 50%;
+  background: var(--color-paper);
+}
+.git-log li:last-child .git-dot {
+  border-color: var(--color-ink);
+  background: var(--color-yellow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .ticker-track {
+    width: auto;
+    animation: none;
+  }
+  .ticker-track > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ticker-track > ul[aria-hidden='true'] {
+    display: none;
+  }
+}
