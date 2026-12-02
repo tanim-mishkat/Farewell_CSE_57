@@ -4,6 +4,10 @@ The Last Commit is the farewell programme website for CSE Batch 57, Sections A t
 
 It is a static site with no backend. Organisers handle registration and payment through the payment numbers and the Google Form.
 
+Live site: https://lastcommit.netlify.app
+
+Every push to `main` on GitHub updates the live site automatically.
+
 ## Run it on your computer
 
 You need Node.js 22 or newer and npm.
@@ -58,10 +62,11 @@ These values are still placeholder or draft:
 5. One FAQ answer: "How will I know my registration is confirmed?"
 6. Schedule: `schedule` is a labelled draft. Its note says so.
 
-After you edit, run these checks.
+After you edit:
 
 1. Run `npm run lint`
 2. Run `npm run build`
+3. Commit and push to `main`. Netlify updates the live site in about a minute.
 
 ## Extend or close registration
 
@@ -82,7 +87,9 @@ After the closing time:
 - The ticker shows "Registration closed".
 - The deadline in the FAQ changes too, because it reads the same value.
 
-Then rebuild and redeploy. See Deploy to Netlify below.
+Then commit and push to `main`. Netlify updates the live site.
+
+Registration closes on its own at `closesAt`. You do not need to push anything on the day.
 
 ## Add or replace images
 
@@ -132,6 +139,16 @@ To check a deploy, open the project in Netlify and look at Deploys.
 
 After you change the link or the image, paste the URL in the Facebook Sharing Debugger at https://developers.facebook.com/tools/debug/. Click "Scrape Again".
 
+## How the page looks and moves
+
+- Fonts: Bricolage Grotesque for big titles, Instrument Serif italic for a few accent words, Geist for text, Geist Mono for the small `cd ./about` style labels.
+- Colours come from the posters and the CSE57 logo. Each section is a coloured card on a navy page.
+- Motion uses GSAP and Lenis (smooth scrolling). The hero background is a small WebGL animation of wavy lines.
+- People who turn on "reduce motion" on their phone or computer get a still page. The moving ticker and poster rows also have pause buttons.
+- A short intro plays once per visit.
+
+To change colours or fonts, see `src/index.css` and the design rules in `CLAUDE.md`.
+
 ## Project structure
 
 ```
@@ -142,8 +159,8 @@ src/data/site.ts              All content.
 src/data/types.ts             Content types.
 src/components/               One component per section.
 src/components/fx/            The hero WebGL shader.
-src/lib/                      Helpers: formatting, event phase, placeholders.
-src/hooks/                    React hooks.
+src/lib/                      Helpers: formatting, event phase, placeholders, GSAP setup.
+src/hooks/                    React hooks: smooth scroll, lazy animation setup, clock.
 src/index.css                 Style tokens and animations.
 vite.config.ts                Build config. Adds SEO and link-preview tags.
 HANDOVER.md                   Current status and next steps.
@@ -152,4 +169,4 @@ CLAUDE.md                     Project rules.
 
 ## For the next developer
 
-Read `HANDOVER.md` for the current status and next steps. Read `CLAUDE.md` for the project rules.
+Read `HANDOVER.md` first. It has the current status, next steps, the organiser facts, every decision with its reason, the architecture, lessons learned and how to verify a change. Then read `CLAUDE.md` for the project rules.

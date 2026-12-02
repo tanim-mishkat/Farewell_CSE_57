@@ -4,6 +4,8 @@ Standing rules for every session in this repo. Read `HANDOVER.md` first. Update 
 
 ## What this is
 "The Last Commit", the farewell programme website for CSE Batch 57 (Sections A to G), Department of CSE, Metropolitan University, Sylhet.
+- Live: https://lastcommit.netlify.app (keep this address until the owner buys a custom domain).
+- Readers: batchmates opening the link from Facebook on phones; many are not native English speakers.
 
 ## Scope
 - Frontend only. A static site. No backend, database, API, serverless functions, auth, CMS or env vars.
@@ -22,6 +24,8 @@ Vite + React + TypeScript (pinned ~6.0) + Tailwind CSS v4. Motion: GSAP (ScrollT
 | `npm run images` | Regenerate `public/images/` from `assets/` (run by hand, not in the build) |
 
 All scripts must stay cross-platform (the owner uses Windows). Use plain Node, no shell-specific syntax.
+
+**Deploy = push to `main`.** The Netlify project `lastcommit` is connected to the GitHub repo and builds every push (`npm run build`, publishes `dist/`). There is no CLI deploy. So push only after lint, build and the checks in HANDOVER.md "How to verify a change" pass.
 
 ## Where things live
 - **All editable content**: `src/data/site.ts` (dates, fee, payment details, schedule, kit, FAQ, contacts, links, SEO). Components never hard-code content.
@@ -50,13 +54,22 @@ Approved direction (owner, 2026-12-03): premium, smooth, award-site feel, with m
 - Set up animations with `useGSAP` + `gsap.matchMedia()` using `MOTION` / `DESKTOP_MOTION` from `src/lib/gsap.ts`, so reduced motion turns them off.
 - Below-the-fold sections set up only when near the viewport (`useNearView`), to keep the first load light.
 - Split text only when it is about to animate, and `revert()` it when done. Use `aria: 'none'` when splitting a paragraph.
-- Check performance after motion changes: Lighthouse mobile should stay around 75 or higher.
+- Anything that changes page height (the kit pin) is created at mount, never lazily, or anchor jumps land in the wrong place.
+- Scroll-velocity effects use one `gsap.quickTo` and a reusable `delayedCall`. Never create a tween on every scroll frame.
+- An image with `mix-blend-mode` must be animated itself; a transformed or faded wrapper breaks the blend (white box).
+- Moving content needs a pause control (WCAG 2.2.2). The ticker and poster wall have one.
+- After motion changes, run Lighthouse mobile 3 times and take the median. Baseline: performance about 65, accessibility, best practices and SEO 100. Do not let any of them drop; accessibility must stay 100.
 
 ## Writing rules (short)
 - Simple, common words. Short sentences. One idea per sentence.
 - Descriptive copy is in the third person ("The Last Commit is..."). Never "we" or "our". Instructions may address the reader ("Pay the fee").
 - No slogans, no fluff, no em dashes, no urgency lines.
 - Sentence case. Plain text only (no Unicode bold letters).
+
+## Session workflow
+- Start with HANDOVER.md ("Start here", then "Next steps" item 1). It also has the organiser facts, decisions, architecture and lessons learned.
+- Commit in small steps with conventional messages (feat:, fix:, chore:, docs:). Update HANDOVER.md in the same commit as the work.
+- The owner often types by voice; read intent over spelling, and confirm only when a fact would change.
 
 ## Code rules
 - Small focused components, clear names, no dead or commented-out code.
