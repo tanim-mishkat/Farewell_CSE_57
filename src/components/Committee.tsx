@@ -1,25 +1,35 @@
 import { site } from '../data/site'
+import { Phone } from './Phone'
 import { SectionHeading } from './SectionHeading'
-import { Value } from './Value'
 
 export function Committee() {
+  const { lead, teams } = site.committee
+
   return (
     <section id="committee" aria-labelledby="committee-title" className="bg-mist pt-16 pb-24 md:pb-36">
-      <div className="shell grid gap-12 border-t border-ink/10 pt-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="shell border-t border-ink/10 pt-16">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <SectionHeading id="committee-title" kicker="cat committee.txt">
             Organising committee
           </SectionHeading>
+          <p className="lead max-w-sm text-slate">{lead}</p>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-          {site.committee.map((member, i) => (
-            <li key={i} className="rounded-[1.5rem] bg-white p-6">
-              <p className="font-display text-2xl font-semibold [font-stretch:90%]">
-                <Value text={member.name} />
-              </p>
-              <p className="mt-2 text-slate">
-                <Value text={member.role} />
-              </p>
+
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
+          {teams.map((team) => (
+            <li key={team.name} className="rounded-[1.5rem] bg-white p-6">
+              <h3 className="h3">{team.name}</h3>
+              <ul className="mt-4 divide-y divide-ink/10">
+                {team.members.map((m) => (
+                  <li key={m.name} className="py-3">
+                    <p className="font-semibold">{m.name}</p>
+                    <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3 text-[0.95rem]">
+                      <span className="font-mono text-xs text-slate">{m.section}</span>
+                      {m.phone && <Phone number={m.phone} />}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>

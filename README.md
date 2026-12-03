@@ -47,20 +47,24 @@ Dates are ISO strings, for example `'2027-01-09T12:00:00+06:00'`. The `+06:00` p
 
 ### Placeholders
 
-A value written as `{Like this}` is a placeholder. Examples: `{CR name}`, `{time}`, `{Facebook page link}`.
+A value written as `{Like this}` is a placeholder. Examples: `{phone}`, `{Facebook group link}`.
 
 - The page shows it in a dashed "to fill" style.
 - Copy buttons and links are hidden for it.
 - To fill it, replace the whole string, braces included.
 
-These values are still placeholder or draft:
+These values are still placeholder or not final:
 
-1. CR names and phones: `crs`
-2. Bus pickup times: `buses.stops`
-3. Committee names and roles: `committee`
-4. Facebook links: `socials`
-5. One FAQ answer: "How will I know my registration is confirmed?"
-6. Schedule: `schedule` is a labelled draft. Its note says so.
+1. One committee phone number (Shifat): the two `{phone}` entries in `committee.teams`
+2. Facebook group link: the second entry in `socials`
+3. Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
+
+Other content to know about:
+
+- Schedule: `schedule.items`. Add `detail` to an item for a short second line.
+- Committee: `committee.teams`, one entry per team. Phone numbers become tap-to-call links.
+- Section CRs: `crs`, one row per section.
+- Confirmed payments: `confirmedListUrl` near the top links the organisers' Google Sheet.
 
 After you edit:
 

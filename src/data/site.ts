@@ -1,16 +1,21 @@
 // All editable content for the site lives in this file.
 // Values written as {Like this} are placeholders. Replace the whole string, braces included.
-import type { Image, Site } from './types.ts'
+import type { Image, Member, Site } from './types.ts'
 import { formatDate, formatDeadline, formatFee, formatTime } from '../lib/format.ts'
 
 // Key facts. Dates are Bangladesh time (+06:00).
-const startsAt = '2027-01-09T12:00:00+06:00'
-const endsAt = '2027-01-09T20:00:00+06:00'
+const startsAt = '2027-01-09T11:00:00+06:00'
+const endsAt = '2027-01-09T19:30:00+06:00'
 const opensAt = '2026-11-21T00:00:00+06:00'
 // Registration closes after this moment. Change it to extend or close registration.
 const closesAt = '2026-12-15T23:59:59+06:00'
 const fee = 1750
 const formUrl = 'https://forms.gle/USXEQChahqJgLHnk7'
+// Organisers add each participant here once their payment is confirmed.
+const confirmedListUrl = 'https://docs.google.com/spreadsheets/d/1JZQJwH_5_n22PXvIz6FemRFkfUT029oMMt7F2WEgXXE/edit?usp=sharing'
+const confirmedNote = 'Your details appear in the confirmed list after the organisers confirm your payment.'
+const facebookPage = 'https://www.facebook.com/mucse57'
+const spot = 'Front area of the Academic Building and Extension Room-1'
 const sections = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
 // Payment reference for bKash and Nagad: prefix + last 3 ID digits + section.
 const reference = { prefix: 'farewell', exampleDigits: '190', exampleSection: 'E' }
@@ -26,6 +31,7 @@ const img = (name: string, widths: number[], width: number, height: number, alt:
   alt,
 })
 const poster = (n: number, alt: string, square = false) => img(`poster-${n}`, [600], 600, square ? 600 : 800, alt)
+const member = (name: string, section: string, phone?: string): Member => ({ name, section: `57${section}`, phone })
 
 export const site = {
   meta: {
@@ -49,6 +55,7 @@ export const site = {
     startsAt,
     endsAt,
     venue: 'Metropolitan University campus',
+    spot,
     city: 'Sylhet',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Metropolitan+University+Sylhet',
   },
@@ -73,6 +80,8 @@ export const site = {
     opensAt,
     closesAt,
     formUrl,
+    confirmedListUrl,
+    confirmedNote,
     reference,
     steps: [
       { title: 'Pay the fee', text: `Send ${formatFee(fee)} by bKash, Nagad, bank transfer, or in cash to your section CR.` },
@@ -114,7 +123,7 @@ export const site = {
   numbers: [
     { value: 57, label: 'Batch', note: 'CSE, Metropolitan University' },
     { value: sections.length, label: 'Sections', note: `${sectionRange}` },
-    { value: Math.round((Date.parse(endsAt) - Date.parse(startsAt)) / 3_600_000), label: 'Hours', note: `${formatTime(startsAt)} to ${formatTime(endsAt)}` },
+    { value: (Date.parse(endsAt) - Date.parse(startsAt)) / 3_600_000, label: 'Hours', note: `${formatTime(startsAt)} to ${formatTime(endsAt)}` },
     { value: fee, label: 'BDT fee', note: 'Kit, food, photos and transport' },
   ],
 
@@ -125,29 +134,36 @@ export const site = {
     { title: 'Transport', items: ['Dedicated university buses for participants'] },
   ],
 
-  // Draft. Replace with the real plan.
+  // Final programme plan from the organisers.
   schedule: {
-    note: 'This is a draft. Times will change.',
     items: [
-      { time: '12:00 PM', title: 'Arrival and welcome' },
-      { time: '12:30 PM', title: 'Opening' },
-      { time: '1:30 PM', title: 'Lunch' },
-      { time: '2:30 PM', title: 'Photo session' },
-      { time: '4:00 PM', title: 'Cultural programme' },
-      { time: '6:30 PM', title: 'Snacks and cake cutting' },
-      { time: '7:30 PM', title: 'Group photo and goodbye' },
+      { time: '11:00 AM', title: 'Reporting and arrival' },
+      { time: '11:20 AM', title: 'Farewell kit distribution' },
+      { time: '12:00 PM', title: 'Sign-out segment' },
+      { time: '1:30 PM', title: 'Prayer break' },
+      { time: '2:00 PM', title: 'Lunch and food distribution' },
+      { time: '3:00 PM', title: 'Formal segment', detail: 'Welcome, speeches and addresses by teachers and the administration' },
+      { time: '4:00 PM', title: 'Photo session', detail: 'Individual, batch-wise and full batch group photos' },
+      { time: '5:00 PM', title: 'First university bus leaves' },
+      { time: '5:30 PM', title: 'Cultural segment', detail: 'Performances by Batch 57 students and the CSE Society cultural team' },
+      { time: '7:30 PM', title: 'Closing' },
     ],
   },
 
+  // Proposed transport plan. Stop names follow the organisers' document.
   buses: {
-    note: 'Pickup times will be added later.',
-    stops: [
-      { name: 'Humayun Roshid Chottor', time: '{time}' },
-      { name: 'Tilagor', time: '{time}' },
-      { name: 'Noyashorok', time: '{time}' },
-      { name: 'Rikabi Bazar', time: '{time}' },
-      { name: 'Subhanigat', time: '{time}' },
-      { name: 'Madina Market', time: '{time}' },
+    note: 'These routes are proposed. Stops and times may change.',
+    updatesUrl: facebookPage,
+    toCampus: [
+      { name: 'Bus 01', time: '10:20 AM', stops: ['Temukhi', 'Madina Market', 'Amberkhana', 'Shahidghah', 'Tilagor', 'Campus'] },
+      { name: 'Bus 02', time: '10:20 AM', stops: ['Humayun Rashid Chattar', 'Uposhohor', 'Niorpool', 'Shibganj', 'Tilagor', 'Campus'] },
+      { name: 'Bus 03', time: '10:20 AM', stops: ['Kazir Bazar', 'Rikabibazar', 'Chouhatta', 'Niorpool', 'Shibganj', 'Tilagor', 'Campus'] },
+      { name: 'Bus 04', time: '2:00 PM', stops: ['Pathantula', 'Rikabibazar', 'Chouhatta', 'Niorpool', 'Shahidghah', 'Tilagor', 'Campus'] },
+    ],
+    fromCampus: [
+      { name: 'Bus 01', time: '5:00 PM', stops: ['Campus', 'Tilagor', 'Shahidghah', 'Niorpool', 'Chouhatta', 'Rikabibazar', 'Subidbazar', 'Pathantula', 'Madina Market'] },
+      { name: 'Bus 02', time: '7:45 PM', stops: ['Campus', 'Tilagor', 'Shahidghah', 'Amberkhana', 'Subidbazar', 'Pathantula', 'Madina Market', 'Temukhi'] },
+      { name: 'Bus 03', time: '7:45 PM', stops: ['Campus', 'Tilagor', 'Shibganj', 'Niorpool', 'Uposhohor', 'Humayun Rashid Chattar'] },
     ],
   },
 
@@ -175,22 +191,74 @@ export const site = {
     ],
   },
 
-  committee: [
-    { name: '{Name}', role: '{Role}' },
-    { name: '{Name}', role: '{Role}' },
-    { name: '{Name}', role: '{Role}' },
-    { name: '{Name}', role: '{Role}' },
+  // From the organisers' committee list. The owner confirmed these phone numbers are public.
+  committee: {
+    lead: 'Batch 57 students organise the programme. These are the coordinators of each team.',
+    teams: [
+      { name: 'Treasurer', members: [member('Ahmed', 'E', '01314728637'), member('Subroto Chanda Shuvo', 'E', '01312672210')] },
+      {
+        name: 'Registration',
+        members: [
+          member('Md. Tahmid Ahmed Habib', 'D', '01784662469'),
+          member('Mostafizur Rahman', 'C', '01774500252'),
+          member('Sudipto Dey Himel', 'F', '01304823505'),
+          member('Aninda Paul Joy', 'B', '01795924826'),
+          member('Shabbir Rahman', 'B', '01782469481'),
+        ],
+      },
+      {
+        name: 'Programme',
+        members: [member('Mahinur Rahman Pamel', 'D', '01728641748'), member('Fatema Zinnah Orpa', 'B', '01327057750'), member('Asad Rahman', 'A', '01911956501')],
+      },
+      {
+        name: 'Cultural',
+        members: [
+          member('Ihfaz Ahmed', 'A', '01776494264'),
+          member('Priom Chowdhury', 'E', '01795165023'),
+          member('Sajib Purno', 'E', '01306909153'),
+          member('Rajarshi Das Rachi', 'F', '01312512277'),
+        ],
+      },
+      { name: 'Media and documentation', members: [member('Junak', 'C', '01765216832'), member('Sajib Purno', 'E', '01306909153')] },
+      {
+        name: 'Stage and decoration',
+        members: [member('Junak', 'C', '01765216832'), member('Joynal Abedin Qureshi', 'E', '01772280698'), member('Asad Rahman', 'A', '01911956501')],
+      },
+      {
+        name: 'Food and hospitality',
+        members: [member('Tahria Jannath Chowdhury', 'F', '01301733145'), member('Abu Sufian', 'E', '01741197388'), member('Jahid Hasan', 'C', '01779481868')],
+      },
+      {
+        name: 'Kit arrangement',
+        members: [member('Tahria Jannath Chowdhury', 'F', '01301733145'), member('Sarwar Ahmed Emran', 'E', '01936931401'), member('Sajib Purno', 'E', '01306909153')],
+      },
+      {
+        name: 'Discipline and management',
+        members: [member('Md. Tanimur Rahman Mishkat', 'F', '01748022270'), member('Abdur Razzak', 'F', '01309621207'), member('Md. Tahmid Ahmed Habib', 'D', '01784662469')],
+      },
+      // The list gives Shifat two different numbers. Waiting on the right one (see HANDOVER).
+      { name: 'Transport and logistics', members: [member('Shifat Md. Muhtamim Rahman', 'D', '{phone}')] },
+      {
+        name: 'Invitation and guest management',
+        members: [member('Khubayeb Ahmed Sahil', 'C', '01689857910'), member('Shifat Md. Muhtamim Rahman', 'D', '{phone}')],
+      },
+      { name: 'Design', members: [member('Tanoy Acharjee', 'C', '01788715732')] },
+    ],
+  },
+
+  // Section CRs take cash payments. All are committee members; one CR serves both F and G.
+  crs: [
+    { section: 'A', name: 'Ihfaz Ahmed', phone: '01776494264' },
+    { section: 'B', name: 'Aninda Paul Joy', phone: '01795924826' },
+    { section: 'C', name: 'Mostafizur Rahman', phone: '01774500252' },
+    { section: 'D', name: 'Mahinur Rahman Pamel', phone: '01728641748' },
+    { section: 'E', name: 'Ahmed', phone: '01314728637' },
+    { section: 'F', name: 'Md. Tanimur Rahman Mishkat', phone: '01748022270' },
+    { section: 'G', name: 'Md. Tanimur Rahman Mishkat', phone: '01748022270' },
   ],
 
-  // Section CRs take cash payments.
-  crs: sections.map((section) => ({
-    section,
-    name: '{CR name}',
-    phone: '{CR phone}',
-  })),
-
   socials: [
-    { label: 'Facebook page', url: '{Facebook page link}' },
+    { label: 'Facebook page', url: facebookPage },
     { label: 'Facebook group', url: '{Facebook group link}' },
   ],
 
@@ -204,14 +272,18 @@ export const site = {
       answer: `For bKash and Nagad, write ${reference.prefix}, then the last 3 digits of your ID, then your section. Example: ${exampleReference}.`,
     },
     { question: 'What do I do after I pay?', answer: 'Submit your transaction details in the Google Form before the deadline.' },
-    { question: 'How will I know my registration is confirmed?', answer: '{answer}' },
+    {
+      question: 'How will I know my registration is confirmed?',
+      answer: confirmedNote,
+      link: { label: 'Open the confirmed list', url: confirmedListUrl },
+    },
     {
       question: 'When and where is the programme?',
-      answer: `${formatDate(startsAt)}, ${formatTime(startsAt)} to ${formatTime(endsAt)}, at the Metropolitan University campus.`,
+      answer: `${formatDate(startsAt)}, ${formatTime(startsAt)} to ${formatTime(endsAt)}, on the Metropolitan University campus. Place: ${spot}.`,
     },
     {
       question: 'Is there transport?',
-      answer: 'Yes. Dedicated university buses run for participants. See the pickup points under Getting there.',
+      answer: 'Yes. University buses run to campus and back. See the proposed routes and times under Getting there.',
     },
   ],
 

@@ -212,7 +212,7 @@
     background: var(--color-white);
   }
 
-  /* Values still waiting on organisers, e.g. {CR name} */
+  /* Values still waiting on organisers, e.g. {phone} */
   .todo {
     padding: 0.1em 0.5em;
     border: 1px dashed color-mix(in srgb, currentColor 55%, transparent);
@@ -386,7 +386,7 @@
   transform: rotate(0deg);
 }
 
-/* Timeline nodes (schedule and bus route) */
+/* Schedule timeline nodes */
 .node {
   transition:
     background-color 300ms,

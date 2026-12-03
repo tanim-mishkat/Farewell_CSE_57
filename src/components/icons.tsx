@@ -31,6 +31,12 @@ export const ExternalIcon = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
+export const ArrowIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+)
+
 export const MenuIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...p}>
     <path d="M4 7h16M4 12h16M4 17h16" />

@@ -124,7 +124,7 @@ export function Included() {
                 </ul>
                 {group.title === 'Transport' && (
                   <a href="#venue" className="mt-5 inline-block font-semibold text-yellow underline underline-offset-4 hover:text-white">
-                    See the pickup points
+                    See the bus routes
                   </a>
                 )}
               </div>

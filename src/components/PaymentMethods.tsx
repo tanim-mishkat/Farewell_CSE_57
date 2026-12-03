@@ -1,8 +1,6 @@
 import { site } from '../data/site'
+import { formatPhone } from '../lib/format'
 import { CopyButton } from './CopyButton'
-
-// 01314728637 -> 01314 728637, easier to read aloud.
-const groupPhone = (n: string) => (n.length === 11 ? `${n.slice(0, 5)} ${n.slice(5)}` : n)
 
 export function PaymentMethods() {
   const { wallets, bank, registration } = site
@@ -25,7 +23,7 @@ export function PaymentMethods() {
                 <p className="text-sm text-slate">
                   {w.provider} ({w.accountType})
                 </p>
-                <p className="font-display text-2xl font-bold tabular-nums [font-stretch:108%]">{groupPhone(w.number)}</p>
+                <p className="font-display text-2xl font-bold tabular-nums [font-stretch:108%]">{formatPhone(w.number)}</p>
                 <p className="text-sm">{w.holder}</p>
               </div>
               <CopyButton value={w.number} label={`${w.provider} number`} />

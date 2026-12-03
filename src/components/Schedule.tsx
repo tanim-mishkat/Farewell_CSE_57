@@ -1,12 +1,13 @@
 import { useRef } from 'react'
 import { site } from '../data/site'
+import { formatDate, formatTime } from '../lib/format'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { Picture } from './Picture'
 import { SectionHeading } from './SectionHeading'
 
 export function Schedule() {
-  const { schedule, images } = site
+  const { schedule, event, images } = site
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
@@ -46,9 +47,10 @@ export function Schedule() {
           <SectionHeading id="schedule-title" kicker="git log --graph">
             Plan for the day
           </SectionHeading>
-          <p className="mt-7">
-            <span className="todo text-yellow">{schedule.note}</span>
+          <p className="mt-7 font-display text-xl font-semibold [font-stretch:92%]">
+            {formatDate(event.startsAt, { weekday: true })}, {formatTime(event.startsAt)} to {formatTime(event.endsAt)}
           </p>
+          <p className="mt-2 text-white/70">{event.spot}</p>
         </div>
 
         <ol className="graph relative lg:col-span-7 lg:col-start-6">
@@ -58,12 +60,15 @@ export function Schedule() {
             <li key={item.time} className="graph-item relative grid items-baseline gap-x-8 gap-y-1 py-5 pl-12 sm:grid-cols-[7.5rem_1fr]">
               <span aria-hidden="true" className="node absolute top-[1.95rem] left-0 size-[1.3rem] rounded-full border-2 border-white/40 bg-night" />
               <span className="graph-text font-mono text-sm text-periwinkle-light md:text-base">{item.time}</span>
-              <span className="graph-text flex flex-wrap items-center gap-x-4 gap-y-2 font-display text-[1.75rem] leading-tight font-semibold [font-stretch:86%] md:text-[2.5rem]">
-                {item.title}
-                {i === schedule.items.length - 1 && (
-                  <span className="rounded-full bg-yellow px-3 py-1 font-mono text-xs font-normal text-ink [font-stretch:normal]">HEAD -&gt; main</span>
-                )}
-              </span>
+              <div className="graph-text">
+                <p className="flex flex-wrap items-center gap-x-4 gap-y-2 font-display text-[1.75rem] leading-tight font-semibold [font-stretch:86%] md:text-[2.5rem]">
+                  {item.title}
+                  {i === schedule.items.length - 1 && (
+                    <span className="rounded-full bg-yellow px-3 py-1 font-mono text-xs font-normal text-ink [font-stretch:normal]">HEAD -&gt; main</span>
+                  )}
+                </p>
+                {item.detail && <p className="mt-2 max-w-xl text-white/70">{item.detail}</p>}
+              </div>
             </li>
           ))}
         </ol>

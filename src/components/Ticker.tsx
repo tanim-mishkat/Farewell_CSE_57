@@ -20,7 +20,7 @@ function List({ items, hidden }: { items: string[]; hidden: boolean }) {
 }
 
 export function Ticker({ open }: { open: boolean }) {
-  const { event, registration, buses, sections } = site
+  const { event, registration, sections } = site
   const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const loop = useRef<gsap.core.Tween | null>(null)
@@ -34,7 +34,7 @@ export function Ticker({ open }: { open: boolean }) {
     `Fee ${formatFee(registration.fee)}`,
     open ? `Register by ${formatDeadline(registration.closesAt)}` : 'Registration closed',
     `Sections ${sections[0]} to ${sections.at(-1)}`,
-    `University buses from ${buses.stops.length} pickup points`,
+    'University buses to and from campus',
   ]
 
   const applySpeed = () => {

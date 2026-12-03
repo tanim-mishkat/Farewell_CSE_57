@@ -9,6 +9,20 @@ import { PaymentMethods } from './PaymentMethods'
 import { ReferenceBuilder } from './ReferenceBuilder'
 import { SectionHeading } from './SectionHeading'
 
+/** Link to the organisers' sheet of confirmed payments. */
+function ConfirmedList() {
+  const { confirmedListUrl, confirmedNote } = site.registration
+  return (
+    <div>
+      <a href={confirmedListUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 hover:text-blue">
+        Check the confirmed list
+        <ExternalIcon />
+      </a>
+      <p className="mt-1 text-sm text-ink/80">{confirmedNote}</p>
+    </div>
+  )
+}
+
 export function Register({ open }: { open: boolean }) {
   const { fee, opensAt, closesAt, formUrl, steps } = site.registration
   const deadline = formatDeadline(closesAt)
@@ -36,6 +50,9 @@ export function Register({ open }: { open: boolean }) {
             Registration is closed
           </SectionHeading>
           <p className="lead mt-6">Payments ended on {deadline}.</p>
+          <div className="mt-8">
+            <ConfirmedList />
+          </div>
         </div>
       </section>
     )
@@ -82,6 +99,9 @@ export function Register({ open }: { open: boolean }) {
             <ExternalIcon />
           </MagneticLink>
           <p className="mt-3 text-sm text-ink/80">Opens Google Forms in a new tab. Submit it after you pay.</p>
+          <div className="mt-8 border-t border-ink/15 pt-6">
+            <ConfirmedList />
+          </div>
         </div>
       </div>
     </section>

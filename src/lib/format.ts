@@ -26,3 +26,6 @@ export const formatDeadline = (iso: string) => `${formatDate(iso)}, ${formatTime
 
 /** "BDT 1,750" */
 export const formatFee = (amount: number) => `BDT ${amount.toLocaleString('en-US')}`
+
+/** "01314728637" -> "01314 728637", easier to read aloud. */
+export const formatPhone = (n: string) => (n.length === 11 ? `${n.slice(0, 5)} ${n.slice(5)}` : n)

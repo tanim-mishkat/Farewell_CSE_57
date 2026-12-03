@@ -31,6 +31,24 @@ export interface KitItem {
   note?: string
 }
 
+export interface BusRoute {
+  name: string
+  time: string
+  /** In travel order, campus included as the first or last stop. */
+  stops: readonly string[]
+}
+
+export interface Member {
+  name: string
+  section: string
+  phone?: string
+}
+
+export interface Link {
+  label: string
+  url: string
+}
+
 export interface Site {
   meta: {
     title: string
@@ -48,6 +66,8 @@ export interface Site {
     startsAt: string
     endsAt: string
     venue: string
+    /** The exact place on campus. */
+    spot: string
     city: string
     mapsUrl: string
   }
@@ -57,6 +77,9 @@ export interface Site {
     opensAt: string
     closesAt: string
     formUrl: string
+    /** Sheet where organisers list confirmed payments. */
+    confirmedListUrl: string
+    confirmedNote: string
     reference: { prefix: string; exampleDigits: string; exampleSection: string }
     steps: readonly { title: string; text: string }[]
     cashNote: string
@@ -68,13 +91,13 @@ export interface Site {
   numbers: readonly { value: number; label: string; note: string }[]
   /** highlight: one item shown large on the card. */
   included: readonly { title: string; highlight?: string; items: readonly string[] }[]
-  schedule: { note: string; items: readonly { time: string; title: string }[] }
-  buses: { note: string; stops: readonly { name: string; time: string }[] }
+  schedule: { items: readonly { time: string; title: string; detail?: string }[] }
+  buses: { note: string; updatesUrl: string; toCampus: readonly BusRoute[]; fromCampus: readonly BusRoute[] }
   gallery: { lead: string; banners: readonly Image[]; posters: readonly Image[] }
-  committee: readonly { name: string; role: string }[]
+  committee: { lead: string; teams: readonly { name: string; members: readonly Member[] }[] }
   crs: readonly { section: string; name: string; phone: string }[]
-  socials: readonly { label: string; url: string }[]
-  faq: readonly { question: string; answer: string }[]
+  socials: readonly Link[]
+  faq: readonly { question: string; answer: string; link?: Link }[]
   credit: string
   /** campus.sizes is shared by the hero image and its preload tag. */
   images: { logo: Image; campus: Image & { sizes: string }; bus: Image; sticker: Image }

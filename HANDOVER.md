@@ -18,17 +18,17 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`).
 
 ## Last updated
-2026-12-03. Last code commit: `6cf1298` (docs commit on top).
+2026-12-03. Organiser content added (final schedule, proposed buses, committee, section CRs, confirmed list, Facebook page).
 
 ## Current status
-Complete and live. Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The site is waiting on organiser content for the remaining `{placeholders}`. Nothing is broken or half-done.
+Complete and live. Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. Most organiser content is in. Still waiting on: one committee phone number, the Facebook group link, and the final bus routes (see **Waiting on organisers**). Nothing is broken or half-done.
 
 ## Owner and working style
 - The owner is a graduating CSE 57 student who built this with Claude. Windows + VS Code. Not deploying with the CLI: Netlify is connected to GitHub.
 - Wants action, not long question rounds. Expects premium, award-site quality. Gave strong feedback twice:
   1. The first design was too white and too plain. Asked for colour, smoother motion, GSAP/WebGL, premium fonts, more creative sections.
   2. Copy must be third person. "We did this" in the About section was rejected. Never use "we" or "our".
-- Often types by voice. Read intent, not spelling: "third breaker" meant third bracket, i.e. curly braces `{ }` for placeholders; "CSCV27" meant "CSE 57"; "Tilagor", "Noyashorok", "Subhanigat" are the owner's spellings of bus stops (kept as given).
+- Often types by voice. Read intent, not spelling: "third breaker" meant third bracket, i.e. curly braces `{ }` for placeholders; "CSCV27" meant "CSE 57"; bus stop names now come from the organisers' transport plan (see Decisions).
 - Said "no need to change url": keep the Netlify address `lastcommit.netlify.app`. (`site.meta.url` was set to match it, which is required for link previews.)
 - Readers are mostly batchmates opening the link from Facebook on phones. Many are not native English speakers.
 
@@ -36,7 +36,8 @@ Complete and live. Registration is open until 15 December 2026, 11:59 PM (Dhaka)
 Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
 - Name: The Last Commit (CSE 57 Farewell Programme). The university is giving the batch a farewell after they finished the BSc in CSE.
 - Who: graduating students of CSE Batch 57, Sections A to G.
-- When and where: Saturday, 9 January 2027, 12:00 PM to 8:00 PM, Metropolitan University campus, Sylhet.
+- When and where: Saturday, 9 January 2027, 11:00 AM to 7:30 PM, Metropolitan University campus, Sylhet. Exact place: front area of the Academic Building and Extension Room-1 (source spells it "Extention").
+- Organised by: students of the 57th batch.
 - Fee: BDT 1,750. Payment window: 21 November to 15 December 2026, 11:59 PM, Asia/Dhaka.
 - How to register: pay, then submit the transaction details through the Google Form (https://forms.gle/USXEQChahqJgLHnk7) before the deadline.
 - Payment methods:
@@ -51,7 +52,12 @@ Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
   - Celebration: cultural programme and special performances, full event decoration
   - Photography: individual, batch-wise and full batch group photos
   - Transport: dedicated university buses
-- Bus pickup points (times not given yet): Humayun Roshid Chottor, Tilagor, Noyashorok, Rikabi Bazar, Subhanigat, Madina Market.
+- Programme plan (owner said final, although the document title says "Proposed"): 11:00 AM reporting and arrival; 11:20 AM farewell kit distribution; 12:00 PM sign-out segment; 1:30 PM prayer break; 2:00 PM lunch and food distribution; 3:00 PM formal segment (welcome, speeches and addresses by teachers and the administration); 4:00 PM photo session (individual, batch-wise and full batch group photos); 5:00 PM first university bus leaves; 5:30 PM cultural segment (performances by Batch 57 students and the CSE Society cultural team); 7:30 PM closing.
+- Transport plan (proposed, not final; signed by the department head): to campus Bus 01, 02, 03 at 10:20 AM and Bus 04 at 2:00 PM; return Bus 01 at 5:00 PM, Bus 02 and 03 at 7:45 PM. Routes are in `buses` in site.ts.
+- Committee: 12 teams with names, sections and phones, from the organisers' committee list (PDF). Owner said these are public details.
+- Section CRs (owner): A Ihfaz Ahmed, B Aninda Paul Joy, C Mostafizur Rahman, D Mahinur Rahman Pamel, E Ahmed, F and G Md. Tanimur Rahman Mishkat. Phones come from the committee list.
+- Confirmed payments: organisers add each participant to a Google Sheet after confirming their payment (`registration.confirmedListUrl`).
+- Facebook page for updates: https://www.facebook.com/mucse57
 - Owner confirmed Ahmed and Subroto agreed to their payment details being public.
 
 ## Done
@@ -70,7 +76,7 @@ Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
 - [x] Lenis smooth scroll driven by the GSAP ticker; GSAP ScrollTrigger and SplitText via `@gsap/react`
 - [x] WebGL2 wave-line shader in the hero (after the posters' line pattern); once-per-visit "git commit" intro
 - [x] Expanded poster palette; every section a coloured card on a navy page; grain texture; new fonts
-- [x] New sections: numbers band, pinned horizontal kit gallery (desktop) and swipe carousel (phone), bento inclusions, scroll-drawn schedule graph, velocity poster wall with pause, bus route line, giant footer
+- [x] New sections: numbers band, pinned horizontal kit gallery (desktop) and swipe carousel (phone), bento inclusions, scroll-drawn schedule graph, velocity poster wall with pause, giant footer
 - [x] About rewritten in the third person as a quick introduction; "our" removed everywhere; hero shows "Registration open until 15 December 2026, 11:59 PM"
 - [x] Performance pass (lazy setup, idle shader, fewer triggers, lighter font file); accessibility back to 100
 - [x] Reviewer pass on the redesign: 7 bugs fixed (anchor jumps, poster pause, double anchor offset, tween pile-up, hero after reduced-motion toggle, header state, footer descenders) plus reduced-motion fallbacks
@@ -78,6 +84,15 @@ Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
 **Deploy**
 - [x] Owner connected the repo to Netlify (project `lastcommit`); `site.meta.url` set to https://lastcommit.netlify.app
 - [x] Live site checked in Chrome: loads, no console errors, shader animates, fonts load, canonical and OG tags correct, OG image, robots.txt and hero image return 200
+
+**Organiser content (2026-12-03)**
+- [x] Final schedule (10 items, optional detail line); event now 11:00 AM to 7:30 PM; exact place on campus (`event.spot`)
+- [x] Proposed bus routes as cards (4 to campus, 3 return), labelled as proposed, with a link to the Facebook page for updates
+- [x] Organising committee: 12 teams with tap-to-call numbers (`Phone.tsx`)
+- [x] Section CRs filled (all committee members; F and G share one CR)
+- [x] Confirmed-payments sheet linked from Register (open and closed states) and the FAQ
+- [x] Facebook page link in the footer; "Hours" stat shows 8.5 (count-up supports one decimal)
+- [x] Reviewer pass: every committee entry, schedule item, bus route and URL checked against the sources
 
 ## Next steps
 1. **Resume here:** nothing is pending in code. When organisers send content, edit `src/data/site.ts` (see the table in **Waiting on organisers** for exact keys), run `npm run lint` and `npm run build`, update this file, commit, push. Netlify deploys.
@@ -87,17 +102,15 @@ Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
    - Open it once with Windows Settings > Accessibility > Visual effects > Animation effects off. Nothing should move; the ticker and poster rows should sit still and wrap or scroll by hand.
 3. Optional, only if the owner asks: raise Lighthouse mobile performance (median about 65). Cheapest wins: skip the intro on phones; defer more of the hero setup until after first paint; render fewer poster images per row on phones. Re-measure with the median of 3 runs.
 4. When a custom domain is bought: add it in Netlify Domain management, set `site.meta.url` in `src/data/site.ts`, push, then re-scrape in the Facebook debugger.
-5. After 15 December 2026, 11:59 PM the closed state turns on by itself (no deploy needed). After 9 January 2027, 8:00 PM the countdown shows "Thank you, CSE 57" by itself. Any post-event changes (real photos, thank-you copy) need owner content first.
+5. After 15 December 2026, 11:59 PM the closed state turns on by itself (no deploy needed). After 9 January 2027, 7:30 PM the countdown shows "Thank you, CSE 57" by itself. Any post-event changes (real photos, thank-you copy) need owner content first.
 
 ## Waiting on organisers
 | Missing | Where it goes in `src/data/site.ts` | Shown now as |
 |---|---|---|
-| Real schedule (times and items) | `schedule.items`, then remove or change `schedule.note` | 7 dummy items, labelled "This is a draft. Times will change." |
-| Bus pickup times | `buses.stops[].time` | `{time}` |
-| CR name and phone for Sections A to G, and their OK to publish | `crs` (built from `sections`; replace the `.map` with explicit entries) | `{CR name}`, `{CR phone}` |
-| Organising committee | `committee` | 4 x `{Name}` / `{Role}` |
-| Facebook page and group links | `socials[].url` | `{Facebook page link}`, `{Facebook group link}` |
-| How people learn their registration is confirmed | `faq`, the question "How will I know my registration is confirmed?" | `{answer}` |
+| Final bus routes and times | `buses.toCampus`, `buses.fromCampus`; when final, change `buses.note` | proposed routes, labelled "These routes are proposed." |
+| What the to-campus times mean (does 10:20 AM mean the bus leaves its first stop?) | `buses.toCampus[].time`, or add a word to the card label | the time as given, no verb |
+| Shifat Md. Muhtamim Rahman's phone: the list gives 01794517030 (Transport row) and 01795417030 (Invitation row) | both `'{phone}'` entries in `committee.teams` | `{phone}` |
+| Facebook group link (only the page was given; delete the entry if there is no group) | `socials[1].url` | `{Facebook group link}` |
 | Real photo frame photo | add to `assets/`, change `frameMockup()` in `scripts/optimize-images.mjs`, run `npm run images`; drop `note: 'Sample image'` | drawn mockup labelled "Sample image" |
 | Batch or section photos | new gallery images (see README "Add a gallery poster") | not shown |
 | Batch years ("2022-26" appears on posters) | not used in text until confirmed | omitted |
@@ -125,7 +138,14 @@ Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
 | Photo frame image | Drawn SVG mockup composited with the CSE57 lockup, labelled "Sample image" | No real photo yet |
 | Gallery | Every poster except (7) chicken (looks like a Disney character) and (9) duplicate of (8) | Owner's choice; copyright caution |
 | Placeholders | `{curly}` strings, shown in a dashed "to fill" style; copy buttons and links hidden for them | Owner wants gaps visible |
-| Schedule | 7 dummy segments between 12 PM and 8 PM, labelled as a draft | Owner: real itinerary later |
+| Schedule | The organisers' plan, shown as final with no draft label; long items get a short detail line | Owner said the itinerary is final (the document title still says "Proposed") |
+| Bus routes | Cards grouped "To campus" and "Return"; the campus stop is marked yellow by position (last or first); labelled as proposed | Routes are not final; readers scan for their own stop on a phone |
+| Bus stop names | The organisers' spellings; where the document spells one place two ways, the first spelling is used everywhere (Temukhi, Shahidghah, Chouhatta); "Kazir Bazer" fixed to "Kazir Bazar" | One name per place, nothing invented. Replaces the owner's earlier list (Noyashorok and Subhanigat are not in the plan) |
+| Committee | By team, 12 cards: name, section ("57E") and tap-to-call number; team names simplified ("Design", not "Desgin Coordinator") | Readers look for who handles what; owner said the numbers are public |
+| Committee gaps | Shifat's two conflicting numbers become `{phone}`; Asad Rahman's blank phone under Stage and decoration reuses his Programme number | Never publish a number that may be wrong; same person in the same list |
+| Section CRs | A Ihfaz Ahmed, B Aninda Paul Joy, C Mostafizur Rahman, D Mahinur Rahman Pamel, E Ahmed, F and G Md. Tanimur Rahman Mishkat; one row per section | Owner named them; phones come from the committee list |
+| Phone links | `Phone.tsx` normalises to 01XXXXXXXXX and links `tel:+88...`; anything else shows as plain text | Numbers may later be typed as +880 or with spaces |
+| Confirmed list | Google Sheet link in Register (also when closed) and the FAQ; one shared sentence (`registration.confirmedNote`) | People check it after paying, even after registration closes |
 | Credit | "Built by CSE 57" | Owner's choice (read "CSCV27" as CSE 57) |
 | Host and domain | Netlify free tier, `lastcommit.netlify.app`, GitHub auto-deploy; custom domain later | Owner set it up; keep this address |
 | Raw assets | Committed to git (about 9.6 MB) | Lets anyone re-run the image script |
@@ -144,14 +164,14 @@ Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
 | 5 | Numbers | `numbers` | `Numbers.tsx` | night + ghost campus art | count up |
 | 6 | Included | `included` | `Included.tsx` | lilac | desktop: pinned sideways kit scroll; phone: swipe; bento cards reveal |
 | 7 | Register | `register` | `Register.tsx`, `ReferenceBuilder.tsx`, `PaymentMethods.tsx`, `CopyButton.tsx` | yellow (sky when closed) | steps and panel reveal; closed state hides steps, payments, form links |
-| 8 | Schedule | `schedule` | `Schedule.tsx` | night + ghost art | git graph line draws with scroll; nodes light up |
+| 8 | Schedule | `schedule` | `Schedule.tsx` | night + ghost art | git graph line draws with scroll; nodes light up; date, time and place beside the title |
 | 9 | Gallery | `gallery` | `Gallery.tsx` | sky | two poster rows loop in opposite directions; pause, hover and off-screen pause |
-| 10 | Venue | `venue` | `Venue.tsx` | mist | route line draws; stops light up; Google Maps link |
-| 11 | Committee | `committee` | `Committee.tsx` | mist | heading reveal |
+| 10 | Venue | `venue` | `Venue.tsx` | mist | exact place; Google Maps link; bus drawing drifts; bus route cards rise in, one group at a time |
+| 11 | Committee | `committee` | `Committee.tsx`, `Phone.tsx` | mist | heading reveal; 12 team cards with tap-to-call numbers |
 | 12 | FAQ | `faq` | `Faq.tsx` | lilac | accordion, one open at a time |
 | 13 | Footer | `footer`, `contacts` | `Footer.tsx` | night + ghost art | "See you on 9 January" words rise; form CTA; CR table; socials; giant SVG wordmark |
 
-Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Picture.tsx` (srcset), `Value.tsx` (placeholder styling), `icons.tsx`.
+Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Picture.tsx` (srcset), `Value.tsx` (placeholder styling), `Phone.tsx` (tap-to-call), `icons.tsx`.
 
 **Motion system**
 - `src/lib/gsap.ts` registers ScrollTrigger, SplitText and `useGSAP` once, and exports `MOTION`, `DESKTOP_MOTION`, `prefersReducedMotion`. Every animation lives inside `gsap.matchMedia()` with these, so reduced motion turns it off.
@@ -176,6 +196,10 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - Chrome will not shrink below about 532 px. Test phone widths in a same-origin iframe (`<iframe src="/" style="width:360px">`). Check `innerWidth` first: a minimized Chrome window reports 0x0 and measurements are then wrong.
 - In this Windows shell, `python3` is not available; use small Node scripts for multi-line edits. Inside template-literal regexes, use `[(]` instead of `\(`.
 - Netlify's free plan injects a "Powered by Netlify" badge script and an HTML comment into the live page. That is Netlify, not the site code.
+- In Git Bash, backticks inside a double-quoted `node -e "..."` run as shell commands. For Markdown edits with backticks, use the Edit tool or a script file.
+- A `vite preview` from an earlier session may still hold port 4173. Use `--port 4174` rather than trusting the old server: it can serve a stale file list after a rebuild.
+- The owner's VS Code has the Console Ninja extension. It injects a 70 KB script into local Vite pages, before `<meta charset>`. Local Lighthouse then shows best practices 96 (charset) and lower performance. It is not in `dist/` and not on Netlify; check with `curl -s localhost:4174 | head -c 200`.
+- `site` uses `satisfies Site`, which keeps the inferred type. An optional field that no data sets does not exist on `site.x`, so components cannot read it. Remove the field or set it in the data.
 
 ## How to verify a change
 1. `npm run lint` and `npm run build`: zero errors, zero warnings.
@@ -209,7 +233,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `README.md`: how-to for people; `CLAUDE.md`: rules for every session
 
 ## Commit history (main)
-`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL.
+`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, then the organiser content commit.
 
 ## Session log
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
@@ -217,3 +241,4 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - 2026-12-03: Premium redesign on owner request (GSAP, Lenis, WebGL, colours, fonts, new sections); third-person About; performance pass.
 - 2026-12-03: Owner deployed via Netlify + GitHub; site URL set to lastcommit.netlify.app; README deploy section rewritten.
 - 2026-12-03: Docs consolidated for handoff: HANDOVER rewritten (owner context, source facts, architecture, lessons, verification), CLAUDE.md and README brought in line.
+- 2026-12-03: Organiser content: final schedule (times now 11:00 AM to 7:30 PM), proposed bus routes, committee with phones, section CRs, confirmed-payments sheet, Facebook page. Reviewer checked every fact against the sources.

@@ -7,6 +7,7 @@ import { isPlaceholder } from '../lib/placeholder'
 import { CopyButton } from './CopyButton'
 import { ExternalIcon, FacebookIcon } from './icons'
 import { MagneticLink } from './MagneticLink'
+import { Phone } from './Phone'
 import { Picture } from './Picture'
 import { Value } from './Value'
 
@@ -110,7 +111,7 @@ export function Footer({ open }: { open: boolean }) {
                     </td>
                     <td className="py-3.5">
                       <span className="flex flex-wrap items-center justify-end gap-2">
-                        <Value text={cr.phone} className="tabular-nums" />
+                        <Phone number={cr.phone} />
                         <CopyButton value={cr.phone} label={`Section ${cr.section} CR phone`} />
                       </span>
                     </td>
