@@ -29,7 +29,7 @@ export function Footer({ open }: { open: boolean }) {
           gsap.set('.footer-title', { autoAlpha: 1 })
           gsap.from(split.words, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.06, onComplete: () => split.revert() })
         })
-        gsap.from('.footer-mark', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '.footer-mark', start: 'top bottom', end: 'bottom bottom', scrub: true } })
+        gsap.from('.footer-mark', { yPercent: 20, ease: 'none', scrollTrigger: { trigger: '.footer-mark', start: 'top bottom', end: 'bottom bottom', scrub: true } })
       })
     },
     { scope: root, dependencies: [near] },
@@ -37,7 +37,7 @@ export function Footer({ open }: { open: boolean }) {
 
   return (
     <footer id="footer" ref={root} className="on-dark relative isolate overflow-hidden bg-night text-white">
-      <div className="shell pt-28 pb-10 md:pt-40">
+      <div className="shell pt-28 md:pt-40">
         <p className="kicker" aria-hidden="true">
           git push origin farewell
         </p>
@@ -107,28 +107,20 @@ export function Footer({ open }: { open: boolean }) {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-5 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between md:gap-10">
-          <Picture image={images.muLogo} sizes="(min-width: 48rem) 12rem, 9rem" className="h-10 w-auto self-start md:h-14" />
-          <p className="text-sm text-white/70">{department}</p>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm text-white/60">
-          <p>{credit}</p>
-          <p className="font-mono">HEAD -&gt; main</p>
+        <div className="mt-20 flex flex-col gap-4 border-t border-white/10 pt-8 md:mt-28 md:flex-row md:items-center md:gap-8">
+          <div className="flex items-center gap-4">
+            <Picture image={{ ...images.logoWhite, alt: '' }} sizes="120px" className="h-7 w-auto md:h-8" />
+            <p>{credit}</p>
+          </div>
+          <p className="text-sm text-white/70 md:flex-1 md:text-center">{department}</p>
+          <p className="font-mono text-sm text-periwinkle-light">HEAD -&gt; main</p>
         </div>
       </div>
-      <svg aria-hidden="true" viewBox="0 0 1000 150" className="footer-mark pointer-events-none -mb-[1vw] block w-full select-none">
-        <text
-          x="500"
-          y="138"
-          textAnchor="middle"
-          textLength="980"
-          lengthAdjust="spacingAndGlyphs"
-          className="fill-white/[0.06] font-display text-[180px] font-extrabold tracking-[-0.04em]"
-        >
-          The Last Commit
-        </text>
-      </svg>
+
+      {/* Room below the logo for the back-to-top button (bottom 1rem / 1.5rem, 3rem tall). */}
+      <div className="px-[3vw] pt-[max(5vw,2.5rem)] pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-[5.5rem]">
+        <Picture image={images.muLogo} sizes="94vw" className="footer-mark block h-auto w-full" />
+      </div>
     </footer>
   )
 }

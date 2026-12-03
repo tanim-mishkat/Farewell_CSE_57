@@ -13,7 +13,7 @@ const fee = 1750
 const formUrl = 'https://forms.gle/USXEQChahqJgLHnk7'
 // Organisers add each participant here once their payment is confirmed.
 const confirmedListUrl = 'https://docs.google.com/spreadsheets/d/1JZQJwH_5_n22PXvIz6FemRFkfUT029oMMt7F2WEgXXE/edit?usp=sharing'
-const confirmedNote = 'Your details appear in the confirmed list after the organisers confirm your payment.'
+const confirmedNote = 'Your details appear in the confirmed list **after the organisers confirm your payment**.'
 const facebookPage = 'https://www.facebook.com/mucse57'
 const spot = 'Front area of the Academic Building and Extension Room-1'
 const sections = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
@@ -67,8 +67,8 @@ export const site = {
   about: {
     statement: 'Years of classes, labs, late nights and friendships come down to one last day together.',
     paragraphs: [
-      `The Last Commit is the farewell of CSE Batch 57, Sections ${sectionRange}, at Metropolitan University, Sylhet. Teachers share their words. Friends share a meal and sign each other's T-shirts. The day ends with photos and performances to remember.`,
-      'Everyone is welcome. Teachers, officials, seniors, juniors and friends from every department are invited to celebrate with Batch 57 and say goodbye together.',
+      `The Last Commit is the farewell of **CSE Batch 57, Sections ${sectionRange}**, at Metropolitan University, Sylhet. Teachers share their words. Friends share a meal and sign each other's T-shirts. The day ends with photos and performances to remember.`,
+      '**Everyone is welcome.** Teachers, officials, seniors, juniors and friends from every department are invited to celebrate with Batch 57 and say goodbye together.',
     ],
   },
 
@@ -83,12 +83,12 @@ export const site = {
     confirmedNote,
     reference,
     steps: [
-      { title: 'Pay the fee', text: `Send ${formatFee(fee)} by bKash, Nagad, bank transfer, or in cash to your section CR.` },
+      { title: 'Pay the fee', text: `Send **${formatFee(fee)}** by bKash, Nagad, bank transfer, or in cash to your section CR.` },
       {
         title: 'Write your reference',
-        text: `For bKash and Nagad, write ${reference.prefix} + the last 3 digits of your ID + your section.`,
+        text: `For bKash and Nagad, write **${reference.prefix} + the last 3 digits of your ID + your section**.`,
       },
-      { title: 'Submit the form', text: 'Fill in the Google Form with your transaction details before the deadline.' },
+      { title: 'Submit the form', text: 'Fill in the Google Form with your transaction details **before the deadline**.' },
     ],
     cashNote: 'Pay cash to your section CR.',
   },
@@ -151,7 +151,7 @@ export const site = {
 
   // Proposed transport plan. Stop names follow the organisers' document.
   buses: {
-    note: 'These routes are proposed. Stops and times may change.',
+    note: 'These routes are **proposed**. Stops and times may change.',
     updatesUrl: facebookPage,
     toCampus: [
       { name: 'Bus 01', time: '10:20 AM', stops: ['Temukhi', 'Madina Market', 'Amberkhana', 'Shahidghah', 'Tilagor', 'Campus'] },
@@ -266,16 +266,16 @@ export const site = {
   faq: [
     {
       question: 'Who can join?',
-      answer: `Everyone from the university is welcome: teachers, officials, seniors, juniors and students of other departments. Registration and the fee are for CSE Batch 57 students, Sections ${sectionRange}.`,
+      answer: `**Everyone from the university is welcome**: teachers, officials, seniors, juniors and students of other departments. Registration and the fee are for CSE Batch 57 students, Sections ${sectionRange}.`,
     },
-    { question: 'How much is the registration fee?', answer: `${formatFee(fee)}. It covers the farewell kit, food, photos and transport.` },
-    { question: 'What is the last date to pay?', answer: `${formatDeadline(closesAt)}, Bangladesh time.` },
-    { question: 'How can I pay?', answer: 'By bKash, Nagad, bank transfer, or in cash through your section CR.' },
+    { question: 'How much is the registration fee?', answer: `**${formatFee(fee)}**. It covers the farewell kit, food, photos and transport.` },
+    { question: 'What is the last date to pay?', answer: `**${formatDeadline(closesAt)}**, Bangladesh time.` },
+    { question: 'How can I pay?', answer: 'By **bKash, Nagad, bank transfer, or in cash** through your section CR.' },
     {
       question: 'What do I write as the payment reference?',
-      answer: `For bKash and Nagad, write ${reference.prefix}, then the last 3 digits of your ID, then your section. Example: ${exampleReference}.`,
+      answer: `For bKash and Nagad, write ${reference.prefix}, then the last 3 digits of your ID, then your section. Example: **${exampleReference}**.`,
     },
-    { question: 'What do I do after I pay?', answer: 'Submit your transaction details in the Google Form before the deadline.' },
+    { question: 'What do I do after I pay?', answer: '**Submit your transaction details** in the Google Form before the deadline.' },
     {
       question: 'How will I know my registration is confirmed?',
       answer: confirmedNote,
@@ -284,7 +284,7 @@ export const site = {
     { question: 'What is in the farewell kit?', answer: 'A custom T-shirt for signing, a water bottle, a keychain, a photo frame, chocolates and other souvenirs.' },
     {
       question: 'When and where is the programme?',
-      answer: `${formatDate(startsAt, { weekday: true })}, ${formatTime(startsAt)} to ${formatTime(endsAt)}. Place: ${spot}, Metropolitan University campus, Sylhet.`,
+      answer: `**${formatDate(startsAt, { weekday: true })}, ${formatTime(startsAt)} to ${formatTime(endsAt)}**. Place: **${spot}**, Metropolitan University campus, Sylhet.`,
     },
     {
       question: 'Is there transport?',
@@ -302,12 +302,14 @@ export const site = {
 
   images: {
     logo: img('logo-cse57', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
-    // Decorative: the department line next to it names the university.
-    muLogo: img('mu-logo-white', [480, 960], 960, 282, ''),
+    logoWhite: img('logo-cse57-white', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
+    // Decorative: the department line above it names the university.
+    muLogo: img('mu-logo-english', [960, 1920, 2880], 2880, 422, ''),
     campus: {
       ...img('campus-drawing', [1280, 2304], 2304, 733, 'Drawing of the Metropolitan University building with a university bus in front.'),
       sizes: '(min-width: 76rem) 70rem, 100vw',
     },
+    campusNegative: img('campus-drawing-negative', [1280, 2304], 2304, 733, ''),
     campusBuilding: img('campus-building', [800, 1600], 1600, 947, 'Metropolitan University campus building'),
     sticker: img('farewell-sticker', [360, 720, 1080], 1080, 952, 'Farewell Party sticker: The Last Commit, 2022-26, Metropolitan University CSE 57.'),
   },

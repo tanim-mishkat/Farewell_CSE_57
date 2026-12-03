@@ -107,9 +107,17 @@ export interface Site {
   crs: readonly { section: string; name: string; phone: string }[]
   socials: readonly Link[]
   faq: readonly { question: string; answer: string; link?: Link }[]
-  /** Footer sign-off line next to the university logo. */
+  /** Footer sign-off line, above the university logo. */
   department: string
   credit: string
-  /** campus.sizes: the sizes attribute for the hero drawing. logo: the logo's own colours on a transparent background. muLogo: white. */
-  images: { logo: Image; muLogo: Image; campus: Image & { sizes: string }; campusBuilding: Image; sticker: Image }
+  /** campus.sizes: the sizes attribute for the hero drawing. logo: the logo's own colours on a transparent background; logoWhite: the same in white. muLogo: the English university logo, reversed for the night footer. campusNegative: the drawing as white lines. */
+  images: {
+    logo: Image
+    logoWhite: Image
+    muLogo: Image
+    campus: Image & { sizes: string }
+    campusNegative: Image
+    campusBuilding: Image
+    sticker: Image
+  }
 }

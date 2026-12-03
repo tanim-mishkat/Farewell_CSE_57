@@ -3,6 +3,7 @@ import { site } from '../data/site'
 import type { Link } from '../data/types'
 import { ScrollTrigger } from '../lib/gsap'
 import { ExternalIcon } from './icons'
+import { Flow } from './Flow'
 import { SectionHeading } from './SectionHeading'
 import { Value } from './Value'
 
@@ -32,7 +33,8 @@ function FaqItem({ question, answer, link, open, onToggle }: ItemProps) {
         </button>
       </h3>
       <div id={`${id}-a`} role="region" aria-labelledby={`${id}-q`} data-open={open} inert={!open} className="faq-panel">
-        <div className="overflow-hidden">
+        {/* clip, not hidden: a scroll container would capture the highlight's view() timeline. min-h-0 lets the row collapse. */}
+        <div className="min-h-0 overflow-hidden supports-[overflow:clip]:overflow-clip">
           <div className="max-w-2xl pr-14 pb-7 text-lg text-ink/80">
             <p>
               <Value text={answer} />
@@ -59,7 +61,8 @@ export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="card-top bg-paper py-24 md:py-36">
+    <section id="faq" aria-labelledby="faq-title" className="card-top relative isolate bg-paper py-24 md:py-36">
+      <Flow tone="paper" />
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <SectionHeading id="faq-title" kicker="cat faq.md">

@@ -9,7 +9,7 @@ import { Picture } from './Picture'
 // Row heights in rem, phone and desktop. Used to pick image sizes.
 const ROW = { base: 14, md: 22 }
 
-function Row({ images, copy }: { images: readonly Image[]; copy: boolean }) {
+function Row({ images, copy, eager }: { images: readonly Image[]; copy: boolean; eager: boolean }) {
   return (
     <div aria-hidden={copy || undefined} className={cx('flex flex-none gap-4 pr-4 md:gap-6 md:pr-6', copy && 'loop-copy')}>
       {images.map((image) => {
@@ -18,6 +18,8 @@ function Row({ images, copy }: { images: readonly Image[]; copy: boolean }) {
           <Picture
             key={image.src}
             image={image}
+            eager={eager}
+            priority={false}
             sizes={`(min-width: 48rem) ${Math.round(ROW.md * ratio)}rem, ${Math.round(ROW.base * ratio)}rem`}
             className="h-56 w-auto max-w-none rounded-[1.25rem] md:h-[22rem]"
           />
@@ -107,8 +109,9 @@ export function Gallery() {
         {rows.map((images, r) => (
           <div key={r} className="loop-row overflow-hidden">
             <div className="loop-track flex w-max">
-              <Row images={images} copy={false} />
-              <Row images={images} copy />
+              {/* Rows clip their images, and lazy images outside the clip never load: fetch them once the section is near. */}
+              <Row images={images} copy={false} eager={near} />
+              <Row images={images} copy eager={near} />
             </div>
           </div>
         ))}

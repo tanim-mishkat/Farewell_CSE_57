@@ -7,6 +7,7 @@ import { ExternalIcon } from './icons'
 import { MagneticLink } from './MagneticLink'
 import { PaymentMethods } from './PaymentMethods'
 import { ReferenceBuilder } from './ReferenceBuilder'
+import { Rich } from './Rich'
 import { SectionHeading } from './SectionHeading'
 
 /** Link to the organisers' sheet of confirmed payments. */
@@ -18,7 +19,9 @@ function ConfirmedList() {
         Check the confirmed list
         <ExternalIcon />
       </a>
-      <p className="mt-1 text-sm text-white/75">{confirmedNote}</p>
+      <p className="mt-1 text-sm text-white/75">
+        <Rich text={confirmedNote} />
+      </p>
     </div>
   )
 }
@@ -81,7 +84,9 @@ export function Register({ open }: { open: boolean }) {
                 </span>
                 <div>
                   <h3 className="h3">{step.title}</h3>
-                  <p className="mt-1.5 text-white/85">{step.text}</p>
+                  <p className="mt-1.5 text-white/85">
+                    <Rich text={step.text} />
+                  </p>
                 </div>
               </li>
             ))}

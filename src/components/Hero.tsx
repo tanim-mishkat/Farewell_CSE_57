@@ -65,7 +65,7 @@ export function Hero({ open, armed, ready }: { open: boolean; armed: boolean; re
   }, [ready])
 
   return (
-    <section id="top" ref={root} aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-sky pt-28 text-ink md:pt-32">
+    <section id="top" ref={root} tabIndex={-1} aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-sky pt-28 text-ink outline-none md:pt-32">
       <WaveField
         colorA="#4b6dce"
         colorB="#014eb8"

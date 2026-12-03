@@ -28,7 +28,8 @@ Owned by Metropolitan University, from its official website.
 
 | File | Source | Used for |
 |---|---|---|
-| `brand-mu-logo-white.png` | https://metrouni.edu.bd/frontend/logo/logo_white.png | Footer sign-off |
+| `brand-mu-logo-white.png` | https://metrouni.edu.bd/frontend/logo/logo_white.png | Not used (replaced by the vector logo) |
+| `brand-mu-logo.svg` | https://commons.wikimedia.org/wiki/File:MU_Logo.svg (Wikimedia Commons, CC BY-SA), downloaded 2026-12-03. Official coloured logo | Footer: the English part, recoloured for night by the image script (`mu-logo-english-*.webp`) |
 | `photo-campus-building.jpeg` | https://metrouni.edu.bd/uploads/2023/05/MU-Building.jpg | Venue |
 
 No photos of people, except ones the owner supplies (owner decision, 2026-12-03).

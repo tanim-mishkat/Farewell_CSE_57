@@ -8,6 +8,7 @@ import { About } from './components/About'
 import { Committee } from './components/Committee'
 import { Faq } from './components/Faq'
 import { Footer } from './components/Footer'
+import { BackToTop } from './components/BackToTop'
 import { Gallery } from './components/Gallery'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
@@ -80,6 +81,7 @@ export default function App() {
         <Faq />
       </main>
       <Footer open={open} />
+      <BackToTop />
     </>
   )
 }

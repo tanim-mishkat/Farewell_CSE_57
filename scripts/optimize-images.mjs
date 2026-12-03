@@ -1,6 +1,6 @@
 // Makes optimised copies of assets/ for the site. Run by hand: npm run images
 import sharp from 'sharp'
-import { mkdir, readdir } from 'node:fs/promises'
+import { mkdir, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const SRC = 'assets'
@@ -19,7 +19,7 @@ async function load(file, { extract, trim, pad } = {}) {
 }
 
 // Fails on any width that would enlarge the source: fix the widths here and in src/data/site.ts. Alpha is kept.
-async function webp(buf, name, widths, { aspect, fit = 'contain', quality = 80 } = {}) {
+async function webp(buf, name, widths, { aspect, fit = 'contain', quality = 80, alphaQuality = 100 } = {}) {
   const { width: srcW, height: srcH } = await sharp(buf).metadata()
   for (const width of widths) {
     const height = aspect ? Math.round(width / aspect) : undefined
@@ -27,19 +27,10 @@ async function webp(buf, name, widths, { aspect, fit = 'contain', quality = 80 }
     if (scale > 1) throw new Error(`${name}-${width}.webp would enlarge the ${srcW}x${srcH} source`)
     const info = await sharp(buf)
       .resize({ width, height, fit, background: WHITE })
-      .webp({ quality, effort: 6 })
+      .webp({ quality, alphaQuality, effort: 6 })
       .toFile(path.join(OUT, `${name}-${width}.webp`))
     console.log(`${name}-${width}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`)
   }
-}
-
-// The official white logo has a grey sparkle mark in one corner. The logo itself is pure white, so drop anything darker.
-async function muLogo() {
-  const { data, info } = await sharp(src('brand-mu-logo-white.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-  for (let i = 0; i < data.length; i += 4) {
-    if (Math.max(data[i], data[i + 1], data[i + 2]) < 210) data[i + 3] = 0
-  }
-  return sharp(data, { raw: info }).trim().png().toBuffer()
 }
 
 // Placeholder photo frame: a drawn frame with the CSE57 lockup as the photo.
@@ -84,19 +75,42 @@ const INKS = [
   [98, 98, 122],
 ]
 
-// Logo in its own colours on a transparent background. Each pixel is read as one ink blended with white:
+// Logo in its own colours. Each pixel is read as one ink blended with white:
 // the ink that explains it best gives the colour, and the blend amount gives the alpha.
-const inkLogo = () =>
-  logoCutout((r, g, b) => {
-    let best = [0, 0, 0, 0]
-    let bestErr = Infinity
-    for (const ink of INKS) {
-      const a = Math.min(1, Math.max(0, (765 - r - g - b) / (765 - ink[0] - ink[1] - ink[2])))
-      const err = [r, g, b].reduce((sum, c, k) => sum + (c - (a * ink[k] + (1 - a) * 255)) ** 2, 0)
-      if (err < bestErr) [best, bestErr] = [[...ink, a < 0.1 ? 0 : Math.round(a * 255)], err]
-    }
-    return best
-  })
+function inkPixel(r, g, b) {
+  let best = [0, 0, 0, 0]
+  let bestErr = Infinity
+  for (const ink of INKS) {
+    const a = Math.min(1, Math.max(0, (765 - r - g - b) / (765 - ink[0] - ink[1] - ink[2])))
+    const err = [r, g, b].reduce((sum, c, k) => sum + (c - (a * ink[k] + (1 - a) * 255)) ** 2, 0)
+    if (err < bestErr) [best, bestErr] = [[...ink, a < 0.1 ? 0 : Math.round(a * 255)], err]
+  }
+  return best
+}
+
+const inkLogo = () => logoCutout(inkPixel)
+const whiteLogo = () => logoCutout((r, g, b) => [255, 255, 255, inkPixel(r, g, b)[3]])
+
+// The hero drawing as a negative: white lines on transparent. Alpha is the darkness, with a floor so the paper tone vanishes.
+async function negativeDrawing(buf) {
+  const { data, info } = await sharp(buf).greyscale().raw().toBuffer({ resolveWithObject: true })
+  const out = Buffer.alloc(info.width * info.height * 4, 255)
+  for (let i = 0; i < data.length; i++) {
+    out[i * 4 + 3] = Math.min(255, Math.max(0, Math.round(((255 - data[i] - 18) * 255) / (255 - 18))))
+  }
+  return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer()
+}
+
+// University logo for the night footer: the English part only, reversed (navy to white, grey to periwinkle-light, red kept).
+// The vector has three flat colours, so the swap is done on the SVG text before rendering.
+async function muLogoEnglish() {
+  const svg = (await readFile(src('brand-mu-logo.svg'), 'utf8')).replace(/#24204D/gi, '#FFFFFF').replace(/#737A7F/gi, '#A9B9F2')
+  const full = await sharp(Buffer.from(svg), { density: 300 }).png().toBuffer()
+  const { width, height } = await sharp(full).metadata()
+  const top = Math.round(height * 0.37) // just below the Bangla line
+  const english = await sharp(full).extract({ left: 0, top, width, height: height - top }).png().toBuffer()
+  return sharp(english).trim().png().toBuffer()
+}
 
 // Section group photo. Uses assets/photo-batch-57-collage.* if it is there; otherwise a plain drawn stand-in.
 async function sectionPhoto() {
@@ -134,9 +148,12 @@ async function main() {
   await mkdir(OUT, { recursive: true })
 
   // Identity and illustration
-  await webp(await load(src('art-campus-bus-drawing.jpeg'), { trim: true, pad: { top: 24, left: 24, right: 24 } }), 'campus-drawing', [1280, 2304])
+  const campus = await load(src('art-campus-bus-drawing.jpeg'), { trim: true, pad: { top: 24, left: 24, right: 24 } })
+  await webp(campus, 'campus-drawing', [1280, 2304])
+  await webp(await negativeDrawing(campus), 'campus-drawing-negative', [1280, 2304], { alphaQuality: 60 })
   await webp(await inkLogo(), 'logo-cse57', [320, 640])
-  await webp(await muLogo(), 'mu-logo-white', [480, 960])
+  await webp(await whiteLogo(), 'logo-cse57-white', [320, 640])
+  await webp(await muLogoEnglish(), 'mu-logo-english', [960, 1920, 2880])
 
   // Kit
   await webp(await load(src('kit-tshirt.jpeg'), { trim: true }), 'kit-tshirt', [700, 1200])

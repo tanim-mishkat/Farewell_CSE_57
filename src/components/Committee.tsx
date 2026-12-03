@@ -1,22 +1,31 @@
 import { site } from '../data/site'
+import { Flow } from './Flow'
+import { Picture } from './Picture'
 import { SectionHeading } from './SectionHeading'
 
 export function Committee() {
   const { lead, teams } = site.committee
 
   return (
-    <section id="committee" aria-labelledby="committee-title" className="bg-sky pt-8 pb-24 md:pb-36">
-      <div className="shell border-t border-ink/10 pt-16">
+    <section
+      id="committee"
+      aria-labelledby="committee-title"
+      className="card-top on-blue relative isolate bg-blue pt-24 pb-[clamp(10rem,24vw,22rem)] text-white md:pt-36"
+    >
+      <Flow tone="blue">
+        <Picture image={site.images.campusNegative} sizes="max(100vw, min(110rem, 160vw))" className="committee-drawing" />
+      </Flow>
+      <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <SectionHeading id="committee-title" kicker="cat committee.txt">
+          <SectionHeading id="committee-title" kicker="cat committee.txt" className="[&_.kicker]:text-white">
             Organising committee
           </SectionHeading>
-          <p className="lead max-w-sm text-slate">{lead}</p>
+          <p className="lead max-w-sm">{lead}</p>
         </div>
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
           {teams.map((team) => (
-            <li key={team.name} className="rounded-[1.5rem] bg-white p-6 md:p-7">
+            <li key={team.name} className="on-light rounded-[1.5rem] bg-white p-6 text-ink md:p-7">
               <h3 className="font-mono text-xs tracking-[0.14em] text-blue uppercase">{team.name}</h3>
               <ul className="mt-5 space-y-3">
                 {team.members.map((m) => (

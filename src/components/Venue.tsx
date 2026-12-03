@@ -6,9 +6,11 @@ import { useNearView } from '../hooks/useNearView'
 import { onTabKey } from '../lib/interaction'
 import { isPlaceholder } from '../lib/placeholder'
 import { cx } from '../lib/cx'
-import { ArrowIcon, ClockIcon, ExternalIcon } from './icons'
+import { ArrowIcon, ClockIcon, ExternalIcon, PinIcon } from './icons'
+import { Flow } from './Flow'
 import { MagneticLink } from './MagneticLink'
 import { Picture } from './Picture'
+import { Rich } from './Rich'
 import { SectionHeading } from './SectionHeading'
 
 /** One bus: time, where it starts and ends, then every stop on a line. Campus is marked in yellow. */
@@ -82,7 +84,8 @@ export function Venue() {
   )
 
   return (
-    <section id="venue" ref={root} aria-labelledby="venue-title" className="card-top bg-sky pt-24 pb-16 md:pt-36 md:pb-24">
+    <section id="venue" ref={root} aria-labelledby="venue-title" className="card-top relative isolate bg-sky pt-24 pb-24 md:pt-36 md:pb-36">
+      <Flow tone="sky" />
       <div className="shell">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -92,7 +95,17 @@ export function Venue() {
             <p className="mt-8 font-display text-3xl leading-tight font-bold tracking-[-0.03em] md:text-4xl">
               {event.venue}, {event.city}
             </p>
-            <p className="mt-3 text-lg text-ink/80">{event.spot}</p>
+            <div className="mt-6 flex max-w-[30rem] items-center gap-4 rounded-[1.5rem] bg-white p-5">
+              <span className="grid size-11 flex-none place-items-center rounded-full bg-yellow text-ink">
+                <PinIcon width={22} height={22} />
+              </span>
+              <div>
+                <p className="font-mono text-xs tracking-[0.14em] text-slate uppercase">Exact spot</p>
+                <p className="mt-1 font-display text-lg leading-snug font-semibold text-ink md:text-xl">
+                  <span className="hl">{event.spot}</span>
+                </p>
+              </div>
+            </div>
             <MagneticLink href={event.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-8">
               Open in Google Maps
               <ExternalIcon />
@@ -108,7 +121,7 @@ export function Venue() {
             <div>
               <h3 className="h3">University buses</h3>
               <p className="mt-2 max-w-xl text-slate">
-                {buses.note}
+                <Rich text={buses.note} />
                 {!isPlaceholder(buses.updatesUrl) && (
                   <>
                     {' '}

@@ -3,6 +3,7 @@ import { site } from '../data/site'
 import { gsap, MOTION, SplitText, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { Picture } from './Picture'
+import { Rich } from './Rich'
 
 export function About() {
   const { about, images } = site
@@ -38,7 +39,7 @@ export function About() {
   )
 
   return (
-    <section id="about" ref={root} aria-labelledby="about-title" className="card-top on-yellow overflow-hidden bg-yellow py-24 md:py-36">
+    <section id="about" ref={root} aria-labelledby="about-title" className="card-top on-yellow overflow-clip bg-yellow py-24 md:py-36">
       <div className="shell grid items-center gap-16 lg:grid-cols-12 lg:gap-x-16">
         <div className="lg:col-span-8">
           <p className="kicker" aria-hidden="true">
@@ -53,7 +54,7 @@ export function About() {
           <div className="about-copy mt-10 grid gap-6 border-t border-ink/20 pt-8 text-lg leading-relaxed text-ink/85 md:mt-14 md:grid-cols-2 md:gap-10 md:text-xl md:leading-relaxed">
             {about.paragraphs.map((text) => (
               <p key={text} className="about-para">
-                {text}
+                <Rich text={text} />
               </p>
             ))}
           </div>
