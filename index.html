@@ -7,6 +7,26 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      html.intro-boot {
+        background: #fecd06;
+      }
+    </style>
+    <script>
+      // When the intro will play (same rule and key as INTRO_KEY in src/App.tsx), paint its yellow and
+      // fetch its logo before the app loads. The sizes match LOGO_SIZES in src/components/Intro.tsx.
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('tlc-intro-seen') !== '1') {
+          document.documentElement.classList.add('intro-boot')
+          var logo = document.createElement('link')
+          logo.rel = 'preload'
+          logo.as = 'image'
+          logo.setAttribute('imagesrcset', '/images/logo-ink-640.webp 640w, /images/logo-ink-960.webp 960w, /images/logo-ink-1280.webp 1280w')
+          logo.setAttribute('imagesizes', '(min-width: 66rem) 58rem, 88vw')
+          document.head.appendChild(logo)
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

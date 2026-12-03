@@ -20,6 +20,7 @@ import { SectionPhotos } from './components/SectionPhotos'
 import { Ticker } from './components/Ticker'
 import { Venue } from './components/Venue'
 
+// index.html reads the same key to paint the intro's yellow before the app loads.
 const INTRO_KEY = 'tlc-intro-seen'
 
 function introSeen() {
@@ -30,8 +31,9 @@ function introSeen() {
   }
 }
 
-// intro: overlay showing; reveal: overlay lifting, hero animates in; done: page is free.
-type Phase = 'intro' | 'reveal' | 'done'
+// intro: the cover pops in. armed: it waits for a tap; the hero is set up underneath.
+// reveal: the cover opens and the hero animates in. done: the page is free.
+type Phase = 'intro' | 'armed' | 'reveal' | 'done'
 
 export default function App() {
   const now = useNow(60_000)
@@ -41,7 +43,10 @@ export default function App() {
   useSmoothScroll(phase === 'done')
 
   useEffect(() => {
-    document.documentElement.classList.toggle('is-intro', phase !== 'done')
+    const html = document.documentElement
+    html.classList.toggle('is-intro', phase !== 'done')
+    // index.html painted the page yellow for the intro; keep it (it shows in the scrollbar gap) until the cover opens.
+    html.classList.toggle('intro-boot', phase === 'intro' || phase === 'armed')
   }, [phase])
 
   const finishIntro = () => {
@@ -58,10 +63,10 @@ export default function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      {phase !== 'done' && <Intro onReveal={() => setPhase('reveal')} onDone={finishIntro} />}
+      {phase !== 'done' && <Intro onArm={() => setPhase('armed')} onReveal={() => setPhase('reveal')} onDone={finishIntro} />}
       <Header open={open} />
       <main id="main">
-        <Hero open={open} ready={phase !== 'intro'} />
+        <Hero open={open} armed={phase !== 'intro'} ready={phase === 'reveal' || phase === 'done'} />
         <Ticker />
         <About />
         <Numbers />

@@ -52,19 +52,21 @@ Approved direction (owner, 2026-12-03, second pass): premium, smooth, award-leve
 - The hero is dark (night) and centred. The header is white over the hero and turns to a paper bar after the first scroll.
 - Fonts: Mona Sans Variable for display and body (headings weight 600 to 800, tight letter-spacing), Instrument Serif italic (a few accent words only), Geist Mono (git-style labels and lines).
 - Terminal-style kickers (`cd ./about`) above section titles; the git theme stays light.
-- Avoid: glassmorphism, glow, emoji icons, gradient text, heavy shadows.
-- One WebGL canvas only (the hero). It starts at idle and pauses off screen.
+- Avoid: glassmorphism, glow, emoji icons, gradient text, heavy shadows. One exception: the intro's sword-slash sparkle (a soft white halo and band), because the owner asked for a "starlight sparkle" and plain white does not show on yellow.
+- One WebGL shader (`fx/WaveField.tsx`). The hero's canvas sets up at idle once the intro opens, and pauses off screen. The intro has its own canvas while it runs and releases it at the end. Never add a third.
 
 ## Motion rules
 - Set up animations with `useGSAP` + `gsap.matchMedia()` using `MOTION` / `DESKTOP_MOTION` from `src/lib/gsap.ts`, so reduced motion turns them off.
 - Below-the-fold sections set up only when near the viewport (`useNearView`), to keep the first load light.
 - Split text only when it is about to animate, and `revert()` it when done. Use `aria: 'none'` when splitting a paragraph.
+- Intro (`Intro.tsx`, once per browser session): yellow screen, the lockup pops in, then it waits up to 1.5 s for a tap before the sword slash splits the screen. App phases are `intro` > `armed` > `reveal` > `done`. The hero splits its title only when `armed`: until then the title paints whole under the cover, and that first paint is the LCP. Do not split it at mount again.
+- Sound: only the intro swish, synthesized in `src/lib/swish.ts` (no audio files). Browsers block sound until a tap, so create the `AudioContext` only inside a tap or key handler (`unlockAudio()`), never on load: a context made without a gesture logs an autoplay warning.
 - Anything that changes page height (the kit pin) is created at mount, never lazily, or anchor jumps land in the wrong place.
 - Scroll-velocity effects use one `gsap.quickTo` and a reusable `delayedCall`. Never create a tween on every scroll frame.
 - An image with `mix-blend-mode` must be animated itself; a transformed or faded wrapper breaks the blend (white box).
 - No pause buttons. This is an owner decision (2026-12-03) that overrides the earlier WCAG 2.2.2 rule. Do not add them back unless the owner asks. The mitigations: mouse hover pauses the ticker and poster wall, press and hold pauses the marquees, the poster wall stops off screen, and reduced motion stops all motion.
 - CSS marquees: set `--animate-marquee` in an `@theme inline` block (a theme variable that points at another variable does not work per element). Set speed per element with `[--marquee-duration:Ns]`. Each track holds two identical halves; the second is `.loop-copy` (aria-hidden). No padding or gap; use right margins on cards. Under reduced motion the copies hide and the rows scroll by hand.
-- After motion changes, run Lighthouse mobile 3 times and take the median. Baseline (after redesign pass 2): performance median about 75 (single runs vary 63 to 80), accessibility, best practices and SEO 100. Do not let any of them drop; accessibility must stay 100. Locally, best practices reads 96 because of the owner's Console Ninja extension (see HANDOVER.md, Lessons learned); that is not a regression.
+- After motion changes, run Lighthouse mobile 3 times and take the median. Baseline (after the sword-slash intro, clean server): performance median 73 (this build ran 72 to 74; the build before it 68 to 85 over 6 runs), accessibility, best practices and SEO 100. Do not let any of them drop; accessibility must stay 100. The owner's Console Ninja extension hooks Vite servers started in the project folder: there, performance reads lower and best practices 96. For a fair A/B, serve both builds from outside it (see HANDOVER.md, Lessons learned).
 
 ## Writing rules (short)
 - Simple, common words. Short sentences. One idea per sentence.

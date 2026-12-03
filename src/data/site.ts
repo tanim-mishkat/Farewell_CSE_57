@@ -61,6 +61,8 @@ export const site = {
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Metropolitan+University+Sylhet',
   },
 
+  intro: { title: 'Farewell Programme', hint: 'Tap to open' },
+
   // Who it is for and why it matters. Date, place and fee have their own sections.
   about: {
     statement: 'Years of classes, labs, late nights and friendships come down to one last day together.',
@@ -300,6 +302,7 @@ export const site = {
   images: {
     logo: img('logo', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
     logoLight: img('logo-light', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
+    logoInk: img('logo-ink', [640, 960, 1280], 1280, 287, 'CSE 57, Metropolitan University'),
     campus: {
       ...img('campus', [1280, 2560], 2560, 814, 'Drawing of the Metropolitan University building with a university bus in front.'),
       sizes: '(min-width: 76rem) 70rem, 100vw',

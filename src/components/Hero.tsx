@@ -9,7 +9,11 @@ import { Picture } from './Picture'
 
 const Dot = () => <span aria-hidden="true" className="hidden size-1.5 rounded-full bg-yellow sm:block" />
 
-export function Hero({ open, ready }: { open: boolean; ready: boolean }) {
+/**
+ * armed: set up the entry animation (the title is split and hidden). Until then the title is painted whole
+ * under the intro's cover, so it counts as the first paint. ready: play it.
+ */
+export function Hero({ open, armed, ready }: { open: boolean; armed: boolean; ready: boolean }) {
   const { event, images } = site
   const root = useRef<HTMLElement>(null)
   const intro = useRef<gsap.core.Timeline | null>(null)
@@ -17,6 +21,7 @@ export function Hero({ open, ready }: { open: boolean; ready: boolean }) {
 
   useGSAP(
     () => {
+      if (!armed) return
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
         const split = SplitText.create('.hero-title', { type: 'words,chars', mask: 'words', wordsClass: 'hw', charsClass: 'hc' })
@@ -36,7 +41,7 @@ export function Hero({ open, ready }: { open: boolean; ready: boolean }) {
         }
       })
     },
-    { scope: root },
+    { scope: root, dependencies: [armed], revertOnUpdate: true },
   )
 
   useEffect(() => {
@@ -46,7 +51,7 @@ export function Hero({ open, ready }: { open: boolean; ready: boolean }) {
 
   return (
     <section id="top" ref={root} aria-labelledby="hero-title" className="on-dark relative isolate overflow-hidden bg-night pt-28 text-white md:pt-32">
-      <WaveField colorA="#4b6dce" colorB="#a9b9f2" density={16} alpha={0.22} className="absolute inset-0 -z-10 size-full" />
+      <WaveField colorA="#4b6dce" colorB="#a9b9f2" density={16} alpha={0.22} active={ready} className="absolute inset-0 -z-10 size-full" />
 
       <div className="shell flex flex-col items-center text-center">
         <p className="hero-fade eyebrow flex items-center gap-3 text-periwinkle-light">

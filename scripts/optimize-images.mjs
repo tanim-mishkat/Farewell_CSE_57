@@ -53,24 +53,46 @@ async function frameMockup() {
     .toBuffer()
 }
 
-// White logo for the dark hero: dark pixels turn opaque white, the red accents stay red.
-async function lightLogo() {
+// The logo on a transparent background. pixel(r, g, b) returns [r, g, b, alpha].
+async function logoCutout(pixel) {
   const { data, info } = await sharp(await load(asset(21), { trim: true }))
     .toColourspace('srgb')
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true })
   const out = Buffer.alloc(info.width * info.height * 4)
-  for (let i = 0, j = 0; i < data.length; i += 3, j += 4) {
-    const [r, g, b] = [data[i], data[i + 1], data[i + 2]]
-    const red = r > 150 && r - g > 60 && r - b > 60
-    out[j] = red ? r : 255
-    out[j + 1] = red ? g : 255
-    out[j + 2] = red ? b : 255
-    out[j + 3] = Math.min(255, Math.round((255 - Math.min(r, g, b)) * 1.25))
-  }
+  for (let i = 0, j = 0; i < data.length; i += 3, j += 4) out.set(pixel(data[i], data[i + 1], data[i + 2]), j)
   return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer()
 }
+
+// White logo for the dark hero: dark pixels turn white, the red accents stay red.
+const lightLogo = () =>
+  logoCutout((r, g, b) => {
+    const red = r > 150 && r - g > 60 && r - b > 60
+    const alpha = Math.min(255, Math.round((255 - Math.min(r, g, b)) * 1.25))
+    return red ? [r, g, b, alpha] : [255, 255, 255, alpha]
+  })
+
+// The logo's own inks (navy, red, slate), measured from the artwork.
+const INKS = [
+  [22, 22, 74],
+  [220, 25, 32],
+  [98, 98, 122],
+]
+
+// Logo in its own colours for the yellow intro. Each pixel is read as one ink blended with white:
+// the ink that explains it best gives the colour, and the blend amount gives the alpha.
+const inkLogo = () =>
+  logoCutout((r, g, b) => {
+    let best = [0, 0, 0, 0]
+    let bestErr = Infinity
+    for (const ink of INKS) {
+      const a = Math.min(1, Math.max(0, (765 - r - g - b) / (765 - ink[0] - ink[1] - ink[2])))
+      const err = [r, g, b].reduce((sum, c, k) => sum + (c - (a * ink[k] + (1 - a) * 255)) ** 2, 0)
+      if (err < bestErr) [best, bestErr] = [[...ink, a < 0.1 ? 0 : Math.round(a * 255)], err]
+    }
+    return best
+  })
 
 // Section group photo. Uses assets/section-photo-sample.* if it is there; otherwise a plain drawn stand-in.
 async function sectionPhoto() {
@@ -112,6 +134,7 @@ async function main() {
   await webp(await load(asset(), { extract: { left: 360, top: 820, width: 718, height: 266 }, trim: true }), 'bus', [640, 1280])
   await webp(await load(asset(21), { trim: true }), 'logo', [320, 640])
   await webp(await lightLogo(), 'logo-light', [320, 640])
+  await webp(await inkLogo(), 'logo-ink', [640, 960, 1280])
 
   // Kit
   await webp(await load(asset(24), { trim: true }), 'kit-tshirt', [700, 1400])

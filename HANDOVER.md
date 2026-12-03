@@ -18,16 +18,17 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`).
 
 ## Last updated
-2026-12-03, after redesign pass 2 went live. Last code commit: `8b00a28` (redesign pass 2), pushed and deployed. A docs-only handoff commit follows it.
+2026-12-03, after the sword-slash intro. Last code commit: `feat: sword-slash reveal intro with tap-to-cut swish`, which follows `c08fcf0` (docs after redesign pass 2).
 
 ## Current status
 Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The programme is on 9 January 2027.
 
-- Redesign pass 2 (owner requests by voice, 2026-12-03) is live on https://lastcommit.netlify.app since `8b00a28`. Netlify built it in about 30 seconds; the live bundle names (`index-DCTDKETK.js`, `index-H1a3aNmY.css`) matched the local build, and the new images (`section-photo-sample-*`, `logo-light-*`) return 200. See the **Done** block for the list.
-- Checks: lint and build pass; desktop and phone checked in the browser; no console errors; reviewer pass done and its findings fixed; Lighthouse mobile median about 75 / 100 / 96 / 100 (6 runs).
+- The sword-slash intro (owner request by voice, 2026-12-03) replaces the yellow wipe. See the **Done** block. Redesign pass 2 (`8b00a28`) went live earlier the same day.
+- Checks for the intro: lint and build pass; every intro path checked in Chrome; anchors, content counts and overflow unchanged; no console errors; reviewer pass done and its findings fixed. Lighthouse mobile on clean servers: performance median 73, inside the range of the build before it (68 to 85 over 6 clean runs); accessibility, best practices and SEO 100.
 - Content: the Batch 57 collage is in (`assets/section-photo-sample.jpeg`, shown on all seven sections as a sample). Still waiting on one real photo per section, final bus routes and times, the guest rule in the FAQ, and the other items in **Waiting on organisers**.
 - Code: nothing known to be broken. One offered improvement is not yet approved (see **Next steps** item 2).
 - The owner has been told about: the guest-rule assumption in the FAQ, the sample section photo, and the offered ticker change. No reply yet.
+- The intro swish has not been heard on a real phone yet (Next steps item 4).
 
 **Key dates that change the site by themselves (no deploy):**
 | When (Dhaka) | What happens |
@@ -117,7 +118,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
 - [x] Palette: paper added; butter, mist, lilac and green removed; About is a vivid yellow card
 - [x] Dark hero: centred title with a yellow "Commit" block, one line with date, time and venue, full-width buttons on phones; status pill, `git commit` line, tagline and halftone removed
 - [x] Header: white logo and links over the hero, paper bar with the normal logo after the first scroll
-- [x] Intro: yellow overlay with ink text, wipes up. `index.html` theme-color is `#0F0F38`
+- [x] Intro: yellow overlay with ink text, wipes up (replaced by the sword-slash intro, below). `index.html` theme-color is `#0F0F38`
 - [x] One home per fact: date, time and venue in the hero; spot and buses in Venue; fee and deadline in Register; repeats removed from Schedule, Venue and footer
 - [x] Ticker lines from `site.ticker`; ticker pause button removed
 - [x] About: `about.statement` and `about.paragraphs`; everyone from the university is welcome; fact grid removed
@@ -136,6 +137,18 @@ The original source files (committee list PDF, programme plan screenshot, transp
 - [x] Lighthouse mobile after the fixes, 6 runs: performance median about 75 (was 68 on `b643df5`), accessibility 100 on every run, best practices 96 (local Console Ninja only), SEO 100
 - [x] Committed as `8b00a28`, pushed to `main`, live in about 30 s; live bundle names match the local build; new images return 200
 
+**Sword-slash intro (2026-12-03)**
+- [x] Owner request (by voice, after the reference site): a yellow screen with the hero's wave lines in white, "Farewell Programme" over a big CSE 57 logo, a pop from small to big, a starlight sword slash tilted 6 degrees across the middle with a swish, a short pause on the cut, then the halves slide apart to show the hero
+- [x] Owner chose "tap to cut": "Tap to open" shows after the pop; a tap (or Enter or Space) cuts at once with the swish; with no tap the blade comes after 1.5 s, silent. Escape skips
+- [x] Text spelled "Programme" to match the hero tagline (voice typing cannot tell the spellings apart); strings in `site.intro.title` and `site.intro.hint`
+- [x] `logo-ink-640/960/1280.webp` (25, 43 and 62 KB): the logo cut out in its own navy, red and grey (`inkLogo()`, a 3-ink matte); all older images regenerate byte-identical
+- [x] `WaveField` reused for the intro: the shader splits the field along the cut, drawing runs on the GSAP ticker, each run gets a fresh canvas that is released at the end; the hero canvas now sets up at the reveal
+- [x] `src/lib/swish.ts`: synthesized swish and blade ring (Web Audio, no audio files)
+- [x] LCP kept early: the hero title is painted whole under the cover and split only once the intro is armed; the head script in `index.html` paints the page yellow and preloads the logo only when the intro will play
+- [x] Reviewer pass, all findings fixed: a bright band along the cut once the pieces move, Escape after an early tap still swished, a late tap made an audio context, the blade end was measured at mount, a shader nit, docs. Re-review: Escape after an early tap left its audio context open (now `closeAudio()`), and doc wording
+- [x] Checks in Chrome: no tap; tap at the hint (slash at once, swish, context closes after 1.5 s); tap during the pop (kept, cuts at the hint); tap after the blade starts (no audio context); Escape after an early tap (no swish, context closed, no unhandled rejection); Escape during a swish (context closed, no unhandled rejection); same-session reload (no intro, no preload); one canvas left afterwards; no console errors; phone width 375; anchors land at 80 px; counts 10 / 12 / 7 / 0
+- [x] Lighthouse mobile, fair A/B on clean servers (3 interleaved rounds): this build 72 / 74 / 73, `c08fcf0` 73 / 68 / 82 (and 78 / 85 / 72 in an earlier clean round); accessibility, best practices and SEO 100 on every run. FCP about 2.1 s (was 2.1 to 2.6 s), Speed Index about 2.4 s (was about 3.6 s), TBT median 584 ms (was 472 ms)
+
 ## Next steps
 1. **Resume here:** nothing is in progress. Wait for the owner's next message. Likely next content, with the exact keys in **Waiting on organisers**:
    - an answer on the guest rule (FAQ "Who can join?" and the fee answer)
@@ -150,8 +163,9 @@ The original source files (committee list PDF, programme plan screenshot, transp
 4. Owner checks (not doable by Claude):
    - Paste https://lastcommit.netlify.app into the Facebook Sharing Debugger (https://developers.facebook.com/tools/debug/) and click "Scrape Again" once.
    - Open the live site on a real phone; tap a section CR number in the footer to check it calls; press and hold the kit and numbers rows to check they stop.
-   - Open it once with Windows Settings > Accessibility > Visual effects > Animation effects off. Nothing should move: the ticker, numbers and kit rows should sit still, and the kit and numbers should scroll by hand.
-5. Optional, only if the owner asks: raise Lighthouse mobile performance (median about 75 after pass 2, see **Known issues**). Cheapest wins: skip the intro on phones; defer more of the hero setup until after first paint; render fewer poster images per row on phones; offered item 2(c). Re-measure with the median of 3 runs.
+   - Open it once with Windows Settings > Accessibility > Visual effects > Animation effects off. Nothing should move: no intro, the ticker, numbers and kit rows should sit still, and the kit and numbers should scroll by hand.
+   - Listen to the intro on a real phone: open the site in a new private tab and tap at "Tap to open". The swish should play. An iPhone with the silent switch on plays no Web Audio sound.
+5. Optional, only if the owner asks: raise Lighthouse mobile performance (median 73 after the sword-slash intro, see **Known issues**). Cheapest wins: skip or shorten the intro on phones; defer more of the hero setup until after first paint; render fewer poster images per row on phones; offered item 2(c). Re-measure with the median of 3 runs.
 6. When a custom domain is bought: add it in Netlify Domain management, set `site.meta.url` in `src/data/site.ts`, push, then re-scrape in the Facebook debugger.
 7. After the event (9 January 2027), any changes (real photos, thank-you copy, removing registration content) need owner content first.
 
@@ -185,7 +199,11 @@ The original source files (committee list PDF, programme plan screenshot, transp
 | Bus direction tabs | Venue has "To campus" (4 buses) and "Return" (3 buses) tabs, named as in the transport plan ("Arrival at Campus", "Return Bus Service") | Owner asked for clearer bus routes |
 | Committee without phones | Team cards show the team name, each member's name and a section chip ("57E"). No phone numbers. `Member.phone` removed. Section CR phones stay in the footer | Owner asked to remove committee phone numbers |
 | One Facebook link | `socials` has one entry: the Facebook page. No group, no Instagram | Owner said there is one Facebook page |
-| Intro | Yellow overlay with ink text that wipes up to reveal the dark hero. Once per browser session (`sessionStorage` key `tlc-intro-seen`), skipped under reduced motion | Matches the dark hero and the yellow accent |
+| Intro | Sword slash (2026-12-03): yellow screen with the hero's wave lines in white, "Farewell Programme" over the CSE 57 logo. The lockup pops in and waits up to 1.5 s for a tap; a blade tilted 6 degrees cuts the screen; the halves part (0.3 s), hold a moment and slide away (`part` = `cut` + 0.65 s). Once per browser session (`sessionStorage` key `tlc-intro-seen`, also read by the head script in `index.html`), skipped under reduced motion; Escape skips | Owner asked for a reveal like the reference site, with a sword slash and a swish |
+| Tap to cut | "Tap to open" after the pop. A tap (`pointerup`, or Enter or Space on the page) cuts at once with the swish; a tap during the pop is kept and cuts when the hint shows; with no tap the blade comes after 1.5 s, silent; taps after the blade starts do nothing | Owner's choice. Browsers block sound until a tap, so only a tap can bring the swish, and the page never waits for one |
+| Intro sound | Synthesized with Web Audio (`swish.ts`): a band-passed noise sweep plus three inharmonic sine partials. The context is made only inside the tap and closes 1.5 s after the swish, or at once on Escape (`closeAudio()`) | Nothing to download; no autoplay warning when nobody taps |
+| Intro and LCP | The hero title is painted whole under the cover and split only when the intro is armed (phase `armed`). The bottom copy of the lockup is painted from the start at opacity 0.001 | LCP counts the first paint even under a cover, but not at opacity 0. Without this the LCP moved to the cut (3.2 s) |
+| Intro logo | `logo-ink` (navy, red and grey on transparent) instead of the logo JPEG with `mix-blend-multiply` | A blend inside the clipped, moving halves shows a white box (see Lessons learned) |
 | Theme color | `index.html` theme-color `#0F0F38` | Matches the dark hero; Android Chrome bar no longer white |
 | Copy voice | Third person for description; imperative for instructions; simple words | Owner rejected first person; readers are non-native English speakers |
 | Kit pin | Created at mount, not lazily | The pin adds about 1,400 px of page height; anchor jumps computed before it existed landed short |
@@ -218,9 +236,9 @@ The original source files (committee list PDF, programme plan screenshot, transp
 **Page map** (order in `src/App.tsx`)
 | # | Section | id | Component | Background | Motion |
 |---|---|---|---|---|---|
-| 0 | Intro overlay | | `Intro.tsx` | yellow, ink text | once per browser session; wipes up to reveal the hero |
+| 0 | Intro overlay | | `Intro.tsx`, `fx/WaveField.tsx`, `src/lib/swish.ts` | yellow with white wave lines; ink lockup | once per browser session; lockup pops in, "Tap to open", sword slash (tap or 1.5 s), halves part and slide away |
 | 1 | Header | | `Header.tsx` | white logo and links over the hero; paper bar with normal logo after first scroll (`data-scrolled`) | hides on scroll down, returns on up; nav underline via scrollspy; mobile menu (Escape closes, focus returns) |
-| 2 | Hero | `top` | `Hero.tsx`, `Countdown.tsx`, `RollingDigits.tsx`, `fx/WaveField.tsx` | night, centred; faint campus lines over the shader | title chars rise, yellow marker sweep, parallax; rolling countdown |
+| 2 | Hero | `top` | `Hero.tsx`, `Countdown.tsx`, `RollingDigits.tsx`, `fx/WaveField.tsx` | night, centred; faint campus lines over the shader | title chars rise (set up once the intro is armed), yellow marker sweep, parallax; rolling countdown |
 | 3 | Ticker | | `Ticker.tsx` | night | endless GSAP loop from `site.ticker`, faster while scrolling; waits under a mouse; no pause button |
 | 4 | About | `about` | `About.tsx` | yellow; sticker on a white rounded card | opening line darkens from faded ink to ink on scroll; paragraphs rise in; sticker parallax |
 | 5 | Numbers | `numbers` | `Numbers.tsx` | night; icon in a ring per stat | count up; one row from 48rem, below it a CSS loop (24 s) that pauses while held |
@@ -238,12 +256,13 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 
 **Motion system**
 - `src/lib/gsap.ts` registers ScrollTrigger, SplitText and `useGSAP` once, and exports `MOTION`, `DESKTOP_MOTION`, `prefersReducedMotion`. Every animation lives inside `gsap.matchMedia()` with these, so reduced motion turns it off.
-- App phases: `intro` > `reveal` > `done`. `Intro` calls `onReveal` before it lifts (the hero's paused timeline plays) and `onDone` after (Lenis starts, scroll unlocks). `html.is-intro` locks scrolling; `scrollbar-gutter: stable` stops the layout shifting, so no refresh is needed.
+- App phases: `intro` > `armed` > `reveal` > `done`. `Intro` calls `onArm` when the hint shows (the hero splits its title and builds its paused timeline under the cover), `onReveal` when the halves start to slide (the hero timeline plays and its canvas sets up) and `onDone` at the end (Lenis starts, scroll unlocks). `html.is-intro` locks scrolling; `scrollbar-gutter: stable` stops the layout shifting, so no refresh is needed. `html.intro-boot` (added by the head script in `index.html`, removed at `reveal`) keeps the page yellow behind the cover, including the scrollbar gap.
+- Intro timeline (`Intro.tsx`): labels `waitTap` (0.9 s), `slash` (`waitTap` + 1.5 s), `cut` (`slash` + 0.32 s), `part` (`cut` + 0.65 s); about 4.4 s with no tap, 2.9 s with a tap at the hint. A tap calls `tl.play('slash')`, which skips callbacks on that label, so put only tweens on `slash`. The pieces bleed 24 px past the screen and are clipped with px `clip-path` polygons along the cut (re-clipped on resize). One `TILT` constant drives the blade, the clip and the shader.
 - `useNearView` (rootMargin 150%) delays each below-the-fold section's setup until it is near. **Exception:** anything that changes page height (the kit pin) is created at mount.
 - SplitText: split when about to animate, `revert()` on complete. Use `aria: 'none'` on paragraphs (an `aria-label` on `<p>` fails accessibility checks).
 - The ticker uses one `gsap.quickTo` plus a reusable `delayedCall` for scroll-velocity speed. Never create a tween per scroll frame.
 - CSS marquees (Numbers and Included on phones): `--animate-marquee` is set in an `@theme inline` block, and each element sets its speed with `[--marquee-duration:Ns]`. Each track holds two identical halves; the second is `.loop-copy` (aria-hidden), with no padding or gap (cards use right margins). `holdToPause` sets `data-held` on press (and on mouse hover), and `group-data-[held=true]` pauses the animation. Under reduced motion the copies hide and the rows scroll by hand.
-- `WaveField`: one canvas; starts at idle (2 s timeout); links the shader in the background with `KHR_parallel_shader_compile`; draws one still frame on software GPUs (SwiftShader, llvmpipe) and under reduced motion; pauses off screen; pixel ratio capped at 1.25 on touch, 1.5 otherwise.
+- `WaveField`: one shader, two uses: the intro (while it runs) and the hero (from the reveal on). Each run makes a fresh canvas and releases its context at the end. Starts at idle (2 s timeout), or on the next frame with `eager` (intro). Links the shader in the background with `KHR_parallel_shader_compile`; without it, waits 300 ms before asking for the link status. Draws on the GSAP ticker, so the intro's `split` (a ref read every frame) moves the lines in the same frame as the DOM halves. Still frames on software GPUs (SwiftShader, llvmpipe) and under reduced motion, redrawn only when the split moves. Pauses off screen; pixel ratio capped at 1.25 on touch, 1.5 otherwise.
 - FAQ calls `ScrollTrigger.refresh()` after a panel opens or closes, because page height changes.
 
 **Data and SEO**
@@ -272,6 +291,12 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - The `react-hooks/refs` lint rule flags curried handlers like `onPointerEnter={setHovered(true)}` when they touch refs. Use inline arrows: `(e) => setHovered(e, true)`.
 - Images pasted in chat mid-conversation are not saved to disk. Ask the owner to save files into `assets/`.
 - Mona Sans is wider than the condensed Bricolage: one-word display headings in narrow grid columns can overflow. Put the heading above the content.
+- Console Ninja hooks only Vite servers started inside the project folder. For a fair Lighthouse A/B, serve both builds from outside it: `git worktree add` the old commit in the scratchpad (with a junction to the project's `node_modules`), and run `npx vite preview --outDir <copy of the new dist> --bypass-lock` from there. Both then score best practices 100. Before `git worktree remove`, delete the junction itself (`cmd /c rmdir <junction>`) so nothing follows it into the project's `node_modules`.
+- LCP counts a text or image at its first paint, even under a cover, but not at opacity 0. Something large that is first painted late (e.g. `visibility: hidden` until an animation) becomes the LCP. Paint such copies from the start at opacity 0.001.
+- A touch `pointerdown` is not a user activation (for touch it comes at `pointerup`), so audio started there stays blocked. Start audio in a `pointerup` or key handler.
+- Without `KHR_parallel_shader_compile` (headless Chrome's SwiftShader, so Lighthouse), asking for `LINK_STATUS` blocks until the link is done: a 128 ms task. Wait 300 ms before asking.
+- The browser tool's zoom screenshot fires `resize` on the page. Anything that reacts to resize (the intro re-clips) runs during tests.
+- GSAP `tl.pause(t)`, `tl.seek(t)` and `tl.play(label)` suppress callbacks at the jump by default (`.call()` and `onUpdate`). A test probe that needs them uses `tl.pause(); tl.seek(t, false)`.
 
 ## How to verify a change
 1. `npm run lint` and `npm run build`: zero errors, zero warnings.
@@ -284,11 +309,13 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
    - content counts match the data, e.g. in the console: `.graph-item` (10), `#committee h3` (12), `a[href^="tel:"]` (7, all section CRs), `.todo` (0 with the current data). Bus cards: 4 under "To campus", 3 under "Return"
    - closed state: temporarily set `closesAt` in the past and check with `npm run dev -- --port 5180` (leaves `dist/` alone), then revert and confirm with `git diff` (never commit it). The Register section shows the closed state, and About shows no "Register by" text
    - no console errors
-3. Lighthouse mobile, median of 3: `npx lighthouse@12 http://localhost:4174/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new"`. Do not rebuild while it runs. Last run (2026-12-03, pass 2, 6 runs): performance 63/77/68/77/72/80 (median about 75; it was 68 on `b643df5`), accessibility 100, best practices 96, SEO 100. The 96 is the local-only Console Ninja charset failure; the live site sends `charset=UTF-8`. The LCP is the hero title text (almost all render delay), not an image.
+   - intro: run `sessionStorage.clear()` in the console and reload. Yellow from the first paint; the lockup pops in; "Tap to open" shows; with no tap the blade comes after about 1.5 s; the cut pauses with offset wave lines and no bright band along it; the halves slide apart and the hero title rises. Clear and reload again, then click at the hint: the slash starts at once (the swish itself needs ears). Escape skips. A reload in the same session shows no intro and has no logo preload (`document.querySelector('link[rel=preload][as=image]')` is null). Afterwards exactly one `canvas` exists
+3. Lighthouse mobile, median of 3: `npx lighthouse@12 http://localhost:4174/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new"`. Run it against a server Console Ninja does not touch (see Lessons learned); against `npm run preview` in the project folder, performance reads lower and best practices 96 (the live site sends `charset=UTF-8`). Do not rebuild while it runs. Lighthouse starts with an empty `sessionStorage`, so it always measures the intro. Last run (2026-12-03, sword-slash intro, clean servers, 3 interleaved rounds): this build 72/74/73 (median 73), `c08fcf0` 73/68/82 (78/85/72 in an earlier clean round, so 68 to 85 over 6 runs); accessibility, best practices and SEO 100 on every run. The LCP is the hero title text, painted under the intro's cover, not an image.
 4. After pushing: Netlify takes about 30 to 60 seconds. Poll `curl -s https://lastcommit.netlify.app/` for something static that changed (e.g. a meta tag; page copy is rendered by React and is not in the HTML), then compare the `assets/index-*.js` and `.css` names with the local `dist/`: the same names mean the same build. Then open the site and repeat the content counts, and `curl` the HTML for the right `og:image` and any new image paths (expect 200).
 
 ## Known issues
-- Lighthouse mobile performance median is about 75 locally after pass 2 (68 on `b643df5`, 94 before the first redesign). The cost is the motion system: the first render, the hero split, the kit pin, the intro. Local numbers also carry the Console Ninja script. See Next steps item 5.
+- Lighthouse mobile performance median is 73 on a clean server after the sword-slash intro; the build before it scored 68 to 85 over 6 clean runs (94 before the first redesign). TBT is a little higher than before (median 584 ms against 472 ms in the same rounds); FCP and Speed Index are better. The cost is the motion system: the first render, the hero split, the kit pin, the intro. See Next steps item 5.
+- The intro swish plays only after a tap (browser rule), and an iPhone with the silent switch on plays no Web Audio sound. Not yet heard on a real phone.
 - The Batch section shows the same Batch 57 collage, labelled "Sample image", on all seven sections until real per-section photos arrive (see Waiting on organisers).
 - No pause buttons: owner decision on 2026-12-03, overriding WCAG 2.2.2. Partial mitigations: mouse hover pauses the ticker and poster wall; press and hold pauses the marquees; the poster wall stops off screen; reduced motion stops all motion.
 - CSS marquees (Numbers and Included on phones) keep running off screen, and so does the ticker (Next steps item 2).
@@ -302,7 +329,9 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `src/App.tsx`: section order and intro phases
 - `src/components/`: one component per section (see Architecture)
 - `src/components/SectionPhotos.tsx`: "Section by section" tabs, swipe and photo
-- `src/components/fx/WaveField.tsx`: hero WebGL shader
+- `src/components/Intro.tsx`: the sword-slash intro (once per session)
+- `src/components/fx/WaveField.tsx`: the WebGL wave-line shader (intro and hero)
+- `src/lib/swish.ts`: the intro swish (Web Audio, made only inside a tap)
 - `src/components/Phone.tsx`: tap-to-call numbers (section CR table); `formatPhone` lives in `src/lib/format.ts`
 - `src/lib/gsap.ts`: GSAP registration and media queries
 - `src/lib/interaction.ts`: press-and-hold pause (`holdToPause`) and tab keys (`onTabKey`)
@@ -315,7 +344,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `README.md`: how-to for people; `CLAUDE.md`: rules for every session
 
 ## Commit history (main)
-`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, `286c181` docs, `8b00a28` redesign pass 2 (premium redesign, dark hero, Mona Sans, section photos), then a docs-only handoff commit.
+`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, `286c181` docs, `8b00a28` redesign pass 2 (premium redesign, dark hero, Mona Sans, section photos), `c08fcf0` docs, then the sword-slash intro.
 
 ## Session log
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
@@ -328,3 +357,4 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - 2026-12-03: Redesign pass 2 (owner, by voice): dark hero, Mona Sans, palette without butter, mist and lilac, yellow About, one home per fact, section photos (owner's collage as the sample for every section), bus direction tabs, committee without phones, pause buttons removed, one Facebook link. Lint and build pass; desktop and phone checked in the browser.
 - 2026-12-03: Reviewer pass on pass 2 and all findings fixed; Lighthouse re-run (median about 75, accessibility 100); committed `8b00a28`, pushed, live check passed. Owner told about the FAQ guest-rule assumption, the sample section photo and the offered ticker change.
 - 2026-12-03: Docs pass for handoff: status, next steps, commit history and lessons brought up to date after the deploy; stale ticker decision row removed; CLAUDE.md Lighthouse baseline and README layout line corrected.
+- 2026-12-03: Sword-slash intro (owner, by voice, after the reference site): plan approved with "tap to cut"; ink logo cut-out, shader split, synthesized swish, hero armed under the cover for LCP. Reviewer pass, fixes and re-review; every intro path checked in Chrome; fair Lighthouse A/B on clean servers (median 73 against 73). Committed.

@@ -117,6 +117,8 @@ Optimised WebP copies are in `public/images/`. The `npm run images` command make
 
 The photo frame image is a placeholder drawn by the script (`frameMockup`). To use a real photo, replace that line in the script with the new file.
 
+The script also makes two logo cut-outs on a transparent background from the logo artwork: `logo-light` (white, for the dark header) and `logo-ink` (the logo's own navy, red and grey, for the yellow intro).
+
 ### Add a gallery poster
 
 1. Add the poster number to the poster loop in `scripts/optimize-images.mjs`.
@@ -170,7 +172,8 @@ After you change the link or the image, paste the URL in the Facebook Sharing De
 - The ticker and poster rows pause when the mouse is over them. On phones, the numbers and kit rows pause while you press and hold them.
 - There are no pause buttons.
 - People who turn on "reduce motion" on their phone or computer get a still page. Reduced motion stops all motion.
-- A short yellow intro wipes up once per browser session.
+- The intro shows once per browser session. A yellow screen with moving white lines shows "Farewell Programme" over the CSE 57 logo. A tap (or about 1.5 seconds) sends a sword slash across the middle, and the screen splits to show the page. Only a tap plays the swish sound, because browsers block sound until you tap. Escape skips the intro.
+- The intro text is `intro.title` and `intro.hint` in `src/data/site.ts`.
 
 To change colours or fonts, see `src/index.css` and the design rules in `CLAUDE.md`.
 

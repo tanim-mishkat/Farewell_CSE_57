@@ -72,6 +72,8 @@ export interface Site {
     city: string
     mapsUrl: string
   }
+  /** The opening screen: title above the logo, hint shown while it waits for a tap. */
+  intro: { title: string; hint: string }
   /** statement: the large opening line. paragraphs: the body, two or three short ones. */
   about: { statement: string; paragraphs: readonly string[] }
   /** Short lines for the moving band under the hero. */
@@ -106,6 +108,6 @@ export interface Site {
   faq: readonly { question: string; answer: string; link?: Link }[]
   credit: string
   /** campus.sizes: the sizes attribute for the hero drawing. */
-  /** logoLight: white logo for the dark hero. */
-  images: { logo: Image; logoLight: Image; campus: Image & { sizes: string }; bus: Image; sticker: Image }
+  /** logoLight: white logo for the dark hero. logoInk: the logo's own colours on a transparent background, for the yellow intro. */
+  images: { logo: Image; logoLight: Image; logoInk: Image; campus: Image & { sizes: string }; bus: Image; sticker: Image }
 }
