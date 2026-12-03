@@ -60,6 +60,7 @@ These values are still placeholder or not final:
 
 1. Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
 2. Section photos: all seven sections use one sample image. See "Replace the section photos" below.
+3. Guests: the FAQ ("Who can join?" and the fee answer) says registration and the fee are for CSE Batch 57 students. The organisers have not confirmed this yet.
 
 Other content to know about:
 
@@ -164,7 +165,7 @@ After you change the link or the image, paste the URL in the Facebook Sharing De
 ## How the page looks and moves
 
 - Fonts: Mona Sans for titles and text, Instrument Serif italic for a few accent words, Geist Mono for the small `cd ./about` style labels.
-- Colours come from the posters and the CSE57 logo. The page is navy, and each section is a coloured card. The hero is dark.
+- Colours come from the posters and the CSE57 logo. The page is dark navy. The hero, ticker, numbers, schedule, gallery and footer sit on it directly. The other sections are coloured cards with rounded tops.
 - Motion uses GSAP and Lenis (smooth scrolling). The hero background is a small WebGL animation of wavy lines.
 - The ticker and poster rows pause when the mouse is over them. On phones, the numbers and kit rows pause while you press and hold them.
 - There are no pause buttons.
@@ -183,7 +184,7 @@ src/data/site.ts              All content.
 src/data/types.ts             Content types.
 src/components/               One component per section.
 src/components/fx/            The hero WebGL shader.
-src/lib/                      Helpers: formatting, event phase, placeholders, GSAP setup.
+src/lib/                      Helpers: formatting, event phase, placeholders, GSAP setup, press-and-hold and tab keys.
 src/hooks/                    React hooks: smooth scroll, lazy animation setup, clock.
 src/index.css                 Style tokens and animations.
 vite.config.ts                Build config. Adds SEO and link-preview tags.

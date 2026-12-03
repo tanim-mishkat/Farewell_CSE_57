@@ -64,7 +64,7 @@ Approved direction (owner, 2026-12-03, second pass): premium, smooth, award-leve
 - An image with `mix-blend-mode` must be animated itself; a transformed or faded wrapper breaks the blend (white box).
 - No pause buttons. This is an owner decision (2026-12-03) that overrides the earlier WCAG 2.2.2 rule. Do not add them back unless the owner asks. The mitigations: mouse hover pauses the ticker and poster wall, press and hold pauses the marquees, the poster wall stops off screen, and reduced motion stops all motion.
 - CSS marquees: set `--animate-marquee` in an `@theme inline` block (a theme variable that points at another variable does not work per element). Set speed per element with `[--marquee-duration:Ns]`. Each track holds two identical halves; the second is `.loop-copy` (aria-hidden). No padding or gap; use right margins on cards. Under reduced motion the copies hide and the rows scroll by hand.
-- After motion changes, run Lighthouse mobile 3 times and take the median. Baseline: performance about 65 to 70, accessibility, best practices and SEO 100. Do not let any of them drop; accessibility must stay 100. Locally, best practices reads 96 because of the owner's Console Ninja extension (see HANDOVER.md, Lessons learned); that is not a regression.
+- After motion changes, run Lighthouse mobile 3 times and take the median. Baseline (after redesign pass 2): performance median about 75 (single runs vary 63 to 80), accessibility, best practices and SEO 100. Do not let any of them drop; accessibility must stay 100. Locally, best practices reads 96 because of the owner's Console Ninja extension (see HANDOVER.md, Lessons learned); that is not a regression.
 
 ## Writing rules (short)
 - Simple, common words. Short sentences. One idea per sentence.

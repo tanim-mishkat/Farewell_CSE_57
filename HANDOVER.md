@@ -5,7 +5,7 @@ Update it after every milestone, in the same commit as the work. Overwrite the s
 
 ## Start here (new session)
 1. Read this file, then `CLAUDE.md` (standing rules).
-2. Run `git log --oneline -5` and `git status` to confirm you are on `main` and in sync with `origin/main`. Until the pass 2 redesign is committed, `git status` lists many modified and new files (see **Current status**).
+2. Run `git log --oneline -5` and `git status` to confirm you are on `main`, in sync with `origin/main`, and the working tree is clean.
 3. Run `npm install`, then `npm run lint` and `npm run build`. Both must pass with zero warnings.
 4. Go to **Next steps** below. Item 1 says exactly where to resume.
 
@@ -18,15 +18,16 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`).
 
 ## Last updated
-2026-12-03, redesign pass 2. The pass 2 redesign is finished in the working tree and is not committed yet. Last code commit before it: `b643df5` (organiser content). Docs-only commits follow it.
+2026-12-03, after redesign pass 2 went live. Last code commit: `8b00a28` (redesign pass 2), pushed and deployed. A docs-only handoff commit follows it.
 
 ## Current status
 Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The programme is on 9 January 2027.
 
-- Redesign pass 2 (owner requests by voice, 2026-12-03): finished in the working tree, not committed or pushed. The live site shows the `b643df5` version until it is pushed. See the **Done** block for the list.
+- Redesign pass 2 (owner requests by voice, 2026-12-03) is live on https://lastcommit.netlify.app since `8b00a28`. Netlify built it in about 30 seconds; the live bundle names (`index-DCTDKETK.js`, `index-H1a3aNmY.css`) matched the local build, and the new images (`section-photo-sample-*`, `logo-light-*`) return 200. See the **Done** block for the list.
 - Checks: lint and build pass; desktop and phone checked in the browser; no console errors; reviewer pass done and its findings fixed; Lighthouse mobile median about 75 / 100 / 96 / 100 (6 runs).
-- Content: the Batch 57 collage is in (`assets/section-photo-sample.jpeg`, shown on all seven sections as a sample). Still waiting on one real photo per section, final bus routes and times, and the other items in **Waiting on organisers**.
+- Content: the Batch 57 collage is in (`assets/section-photo-sample.jpeg`, shown on all seven sections as a sample). Still waiting on one real photo per section, final bus routes and times, the guest rule in the FAQ, and the other items in **Waiting on organisers**.
 - Code: nothing known to be broken. One offered improvement is not yet approved (see **Next steps** item 2).
+- The owner has been told about: the guest-rule assumption in the FAQ, the sample section photo, and the offered ticker change. No reply yet.
 
 **Key dates that change the site by themselves (no deploy):**
 | When (Dhaka) | What happens |
@@ -111,7 +112,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
 - [x] Facebook page link in the footer; "Hours" stat shows 8.5 (count-up supports one decimal)
 - [x] Reviewer pass: every committee entry, schedule item, bus route and URL checked against the sources
 
-**Redesign pass 2 (2026-12-03, working tree, not committed)**
+**Redesign pass 2 (2026-12-03, commit `8b00a28`, live)**
 - [x] Fonts: Mona Sans Variable for display and body (replaces Bricolage Grotesque and Geist, both npm packages removed); Instrument Serif italic and Geist Mono kept
 - [x] Palette: paper added; butter, mist, lilac and green removed; About is a vivid yellow card
 - [x] Dark hero: centred title with a yellow "Commit" block, one line with date, time and venue, full-width buttons on phones; status pill, `git commit` line, tagline and halftone removed
@@ -132,16 +133,23 @@ The original source files (committee list PDF, programme plan screenshot, transp
 - [x] FAQ: 11 items; heading sits above the list
 - [x] Checks: lint and build pass; desktop (1536 px) and phone (390 px) checked in the browser; no horizontal overflow; no console errors; marquee speeds 38 s (kit) and 24 s (numbers); hold sets `data-held` and pauses, release resumes; desktop pin present; `.todo` 0; tel links 7
 - [x] Reviewer pass: all 11 owner requests confirmed. Fixed: bus tab count contrast (and " buses" for screen readers), campus stop found by position again, About scrub start raised to 55% ink (contrast), step text and inactive photo tabs a little darker, contextmenu blocked only after a touch or pen press, tab keys ignore Alt/Ctrl/Meta, photo swipe uses pointer capture, bus row focusable with a label, header colour transition, sticker tilt range, About sentences shortened, placeholder guard back on the footer link, logo script forces sRGB, still rows (reduced motion) snap and keep an edge gap, campus preload removed and dark logo not high priority
+- [x] Lighthouse mobile after the fixes, 6 runs: performance median about 75 (was 68 on `b643df5`), accessibility 100 on every run, best practices 96 (local Console Ninja only), SEO 100
+- [x] Committed as `8b00a28`, pushed to `main`, live in about 30 s; live bundle names match the local build; new images return 200
 
 ## Next steps
-1. **Resume here:** the pass 2 redesign and these docs are one commit (see **Commit history**). Check `git status`, run lint and build, follow **How to verify a change**, commit, and push to `main`; Netlify deploys. Then wait for the owner's next message. If it has organiser content, put it in `src/data/site.ts` (exact keys in **Waiting on organisers**).
+1. **Resume here:** nothing is in progress. Wait for the owner's next message. Likely next content, with the exact keys in **Waiting on organisers**:
+   - an answer on the guest rule (FAQ "Who can join?" and the fee answer)
+   - one real group photo per section (see README "Replace the section photos")
+   - final bus routes and times
+   - a yes or no on item 2(c)
+   Put content in `src/data/site.ts`, follow **How to verify a change**, commit (HANDOVER.md in the same commit), push to `main`, then check the live site (verify step 4).
 2. **Offered to the owner, not yet approved.** Do it only after a yes.
    - (c) The ticker keeps animating off screen. Add the same `onToggle` off-screen pause as `Gallery.tsx`. Small performance win.
    - Resolved in pass 2, so removed from this list: the About "Register by" card is gone (About no longer has a fact grid), and theme-color is now `#0F0F38` to match the dark hero.
 3. Questions for the owner, when they next send content (see **Waiting on organisers**): whether the bus routes are final; what the to-campus times mean; whether guests (not Batch 57) need to register or pay.
 4. Owner checks (not doable by Claude):
    - Paste https://lastcommit.netlify.app into the Facebook Sharing Debugger (https://developers.facebook.com/tools/debug/) and click "Scrape Again" once.
-   - Open the live site on a real phone; tap a committee number to check it calls.
+   - Open the live site on a real phone; tap a section CR number in the footer to check it calls; press and hold the kit and numbers rows to check they stop.
    - Open it once with Windows Settings > Accessibility > Visual effects > Animation effects off. Nothing should move: the ticker, numbers and kit rows should sit still, and the kit and numbers should scroll by hand.
 5. Optional, only if the owner asks: raise Lighthouse mobile performance (median about 75 after pass 2, see **Known issues**). Cheapest wins: skip the intro on phones; defer more of the hero setup until after first paint; render fewer poster images per row on phones; offered item 2(c). Re-measure with the median of 3 runs.
 6. When a custom domain is bought: add it in Netlify Domain management, set `site.meta.url` in `src/data/site.ts`, push, then re-scrape in the Facebook debugger.
@@ -199,7 +207,6 @@ The original source files (committee list PDF, programme plan screenshot, transp
 | Section CRs | A Ihfaz Ahmed, B Aninda Paul Joy, C Mostafizur Rahman, D Mahinur Rahman Pamel, E Ahmed, F and G Md. Tanimur Rahman Mishkat; one row per section | Owner named them; phones come from the committee list |
 | Phone links | `Phone.tsx` normalises to 01XXXXXXXXX and links `tel:+88...`; anything else shows as plain text. Used for the section CR table | Numbers may later be typed as +880 or with spaces |
 | Confirmed list | Google Sheet link in Register (also when closed) and the FAQ; one shared sentence (`registration.confirmedNote`) | People check it after paying, even after registration closes |
-| Ticker transport item | "University buses to and from campus", no stop count | Routes are not final, so a count could go stale |
 | Hours stat | Computed from `startsAt`/`endsAt` (8.5); the count-up keeps one decimal for non-whole numbers | Rounding would have shown 9, which is wrong |
 | Credit | "Built by CSE 57" | Owner's choice (read "CSCV27" as CSE 57) |
 | Host and domain | Netlify free tier, `lastcommit.netlify.app`, GitHub auto-deploy; custom domain later | Owner set it up; keep this address |
@@ -251,14 +258,14 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - Facebook needs an absolute JPEG `og:image` and caches it; re-scrape after changes.
 - Lighthouse in headless Chrome uses a software GPU, and mobile TBT varies about ±15 between runs. Use the median of 3 runs.
 - Chrome will not shrink below about 532 px. Test phone widths in a same-origin iframe (`<iframe src="/" style="width:360px">`). Check `innerWidth` first: a minimized Chrome window reports 0x0 and measurements are then wrong.
-- In this Windows shell, `python3` is not available; use small Node scripts for multi-line edits. Inside template-literal regexes, use `[(]` instead of `\(`.
-- Python text-mode writes on Windows turn LF into CRLF. Strip `\r` after scripted edits (`sed -i 's/\r$//'`).
+- In this Windows shell, `python3` is only the Microsoft Store stub; `python` is Python 3.12. For multi-line edits prefer the Edit tool or small Node scripts. Inside template-literal regexes, use `[(]` instead of `\(`.
+- Python text-mode writes on Windows turn LF into CRLF. Open files with `newline=''`, or strip `\r` afterwards (`sed -i 's/\r$//'`).
 - Netlify's free plan injects a "Powered by Netlify" badge script and an HTML comment into the live page. That is Netlify, not the site code.
 - In Git Bash, backticks inside a double-quoted `node -e "..."` run as shell commands. For Markdown edits with backticks, use the Edit tool or a script file.
 - A `vite preview` from an earlier session may still hold port 4173. Use `--port 4174` rather than trusting the old server: it can serve a stale file list after a rebuild.
 - The owner's VS Code has the Console Ninja extension. It injects a 70 KB script into local Vite pages, before `<meta charset>`. Local Lighthouse then shows best practices 96 (charset) and lower performance. It is not in `dist/` and not on Netlify; check with `curl -s localhost:4174 | head -c 200`.
 - `site` uses `satisfies Site`, which keeps the inferred type. An optional field that no data sets does not exist on `site.x`, so components cannot read it. Remove the field or set it in the data.
-- Stopping a background `npm run preview` task leaves the `vite` child process running, and Vite then refuses a new preview ("Found another Vite preview process for this project"). Find the process on the port (`Get-NetTCPConnection -LocalPort 4174`), check its command line, then stop it.
+- Stopping a background `npm run preview` or `npm run dev` task leaves the `node ... vite.js` child process running (it happened in every session so far), and Vite then refuses a new preview ("Found another Vite preview process for this project"). Find the PID on the port (`netstat -ano | Select-String ':4174 '`), check its command line (`Get-CimInstance Win32_Process -Filter "ProcessId=<pid>"`), and stop it only if it is this project's Vite.
 - A reviewer agent that reads the working tree during a temporary test edit (e.g. `closesAt` in the past) reports it as a bug. Do temporary edits when no agent is reading, and confirm with `git diff` that they are gone before committing.
 - Organiser documents can contradict themselves (two numbers for one person, two spellings for one place). Never pick one silently: use a `{placeholder}` for conflicting facts, and record spelling choices in **Decisions**.
 - Tailwind v4: a theme variable that references another variable resolves at `:root`, so a per-element override does nothing. Use `@theme inline` (as done for `--animate-marquee` and `--marquee-duration`).
@@ -278,7 +285,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
    - closed state: temporarily set `closesAt` in the past and check with `npm run dev -- --port 5180` (leaves `dist/` alone), then revert and confirm with `git diff` (never commit it). The Register section shows the closed state, and About shows no "Register by" text
    - no console errors
 3. Lighthouse mobile, median of 3: `npx lighthouse@12 http://localhost:4174/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new"`. Do not rebuild while it runs. Last run (2026-12-03, pass 2, 6 runs): performance 63/77/68/77/72/80 (median about 75; it was 68 on `b643df5`), accessibility 100, best practices 96, SEO 100. The 96 is the local-only Console Ninja charset failure; the live site sends `charset=UTF-8`. The LCP is the hero title text (almost all render delay), not an image.
-4. After pushing: wait about a minute, then open https://lastcommit.netlify.app and repeat the content counts (and `curl` the HTML for the right `og:image`).
+4. After pushing: Netlify takes about 30 to 60 seconds. Poll `curl -s https://lastcommit.netlify.app/` for something static that changed (e.g. a meta tag; page copy is rendered by React and is not in the HTML), then compare the `assets/index-*.js` and `.css` names with the local `dist/`: the same names mean the same build. Then open the site and repeat the content counts, and `curl` the HTML for the right `og:image` and any new image paths (expect 200).
 
 ## Known issues
 - Lighthouse mobile performance median is about 75 locally after pass 2 (68 on `b643df5`, 94 before the first redesign). The cost is the motion system: the first render, the hero split, the kit pin, the intro. Local numbers also carry the Console Ninja script. See Next steps item 5.
@@ -308,7 +315,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `README.md`: how-to for people; `CLAUDE.md`: rules for every session
 
 ## Commit history (main)
-`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, then docs-only handoff commits. Next: `feat: premium redesign, dark hero, Mona Sans, section photos` (this commit).
+`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, `286c181` docs, `8b00a28` redesign pass 2 (premium redesign, dark hero, Mona Sans, section photos), then a docs-only handoff commit.
 
 ## Session log
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
@@ -318,4 +325,6 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - 2026-12-03: Docs consolidated for handoff: HANDOVER rewritten (owner context, source facts, architecture, lessons, verification), CLAUDE.md and README brought in line.
 - 2026-12-03: Organiser content: final schedule (times now 11:00 AM to 7:30 PM), proposed bus routes, committee with phones, section CRs, confirmed-payments sheet, Facebook page. Reviewer checked every fact against the sources.
 - 2026-12-03: Docs pass for handoff: key dates table, owner context, open offers and questions in Next steps, verification steps and Lighthouse numbers updated, new lessons learned.
-- 2026-12-03: Redesign pass 2 (owner, by voice): dark hero, Mona Sans, palette without butter, mist and lilac, yellow About, one home per fact, section photos (owner's collage as the sample for every section), bus direction tabs, committee without phones, pause buttons removed, one Facebook link. Lint and build pass; desktop and phone checked in the browser. Not committed, and Lighthouse not re-run yet.
+- 2026-12-03: Redesign pass 2 (owner, by voice): dark hero, Mona Sans, palette without butter, mist and lilac, yellow About, one home per fact, section photos (owner's collage as the sample for every section), bus direction tabs, committee without phones, pause buttons removed, one Facebook link. Lint and build pass; desktop and phone checked in the browser.
+- 2026-12-03: Reviewer pass on pass 2 and all findings fixed; Lighthouse re-run (median about 75, accessibility 100); committed `8b00a28`, pushed, live check passed. Owner told about the FAQ guest-rule assumption, the sample section photo and the offered ticker change.
+- 2026-12-03: Docs pass for handoff: status, next steps, commit history and lessons brought up to date after the deploy; stale ticker decision row removed; CLAUDE.md Lighthouse baseline and README layout line corrected.
