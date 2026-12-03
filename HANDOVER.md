@@ -18,12 +18,12 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`).
 
 ## Last updated
-2026-12-03, after the sword-slash intro. Last code commit: `feat: sword-slash reveal intro with tap-to-cut swish`, which follows `c08fcf0` (docs after redesign pass 2).
+2026-12-03, after the sword-slash intro. Last code commit: `1829757` (sword-slash intro), pushed and deployed. A docs-only commit with the live check follows it.
 
 ## Current status
 Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The programme is on 9 January 2027.
 
-- The sword-slash intro (owner request by voice, 2026-12-03) replaces the yellow wipe. See the **Done** block. Redesign pass 2 (`8b00a28`) went live earlier the same day.
+- The sword-slash intro (owner request by voice, 2026-12-03) is live on https://lastcommit.netlify.app since `1829757`. Netlify built it in about 15 seconds; the live bundle names (`index-DOpvXa2t.js`, `index-D5pmujNi.css`) matched the local build, and `logo-ink-640/960/1280.webp` return 200. See the **Done** block.
 - Checks for the intro: lint and build pass; every intro path checked in Chrome; anchors, content counts and overflow unchanged; no console errors; reviewer pass done and its findings fixed. Lighthouse mobile on clean servers: performance median 73, inside the range of the build before it (68 to 85 over 6 clean runs); accessibility, best practices and SEO 100.
 - Content: the Batch 57 collage is in (`assets/section-photo-sample.jpeg`, shown on all seven sections as a sample). Still waiting on one real photo per section, final bus routes and times, the guest rule in the FAQ, and the other items in **Waiting on organisers**.
 - Code: nothing known to be broken. One offered improvement is not yet approved (see **Next steps** item 2).
@@ -148,6 +148,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
 - [x] Reviewer pass, all findings fixed: a bright band along the cut once the pieces move, Escape after an early tap still swished, a late tap made an audio context, the blade end was measured at mount, a shader nit, docs. Re-review: Escape after an early tap left its audio context open (now `closeAudio()`), and doc wording
 - [x] Checks in Chrome: no tap; tap at the hint (slash at once, swish, context closes after 1.5 s); tap during the pop (kept, cuts at the hint); tap after the blade starts (no audio context); Escape after an early tap (no swish, context closed, no unhandled rejection); Escape during a swish (context closed, no unhandled rejection); same-session reload (no intro, no preload); one canvas left afterwards; no console errors; phone width 375; anchors land at 80 px; counts 10 / 12 / 7 / 0
 - [x] Lighthouse mobile, fair A/B on clean servers (3 interleaved rounds): this build 72 / 74 / 73, `c08fcf0` 73 / 68 / 82 (and 78 / 85 / 72 in an earlier clean round); accessibility, best practices and SEO 100 on every run. FCP about 2.1 s (was 2.1 to 2.6 s), Speed Index about 2.4 s (was about 3.6 s), TBT median 584 ms (was 472 ms)
+- [x] Committed as `1829757`, pushed to `main`, live in about 15 s; live bundle names match the local build; `logo-ink-*` return 200 with the local byte sizes. On the live site in a fresh tab: the intro played and opened on its own, LCP was the hero title at 912 ms, one canvas left, no console messages, counts 10 / 12 / 7 / 0, no horizontal overflow
 
 ## Next steps
 1. **Resume here:** nothing is in progress. Wait for the owner's next message. Likely next content, with the exact keys in **Waiting on organisers**:
@@ -344,7 +345,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `README.md`: how-to for people; `CLAUDE.md`: rules for every session
 
 ## Commit history (main)
-`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, `286c181` docs, `8b00a28` redesign pass 2 (premium redesign, dark hero, Mona Sans, section photos), `c08fcf0` docs, then the sword-slash intro.
+`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, `286c181` docs, `8b00a28` redesign pass 2 (premium redesign, dark hero, Mona Sans, section photos), `c08fcf0` docs, `1829757` sword-slash intro, then a docs-only commit with the live check.
 
 ## Session log
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
@@ -357,4 +358,4 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - 2026-12-03: Redesign pass 2 (owner, by voice): dark hero, Mona Sans, palette without butter, mist and lilac, yellow About, one home per fact, section photos (owner's collage as the sample for every section), bus direction tabs, committee without phones, pause buttons removed, one Facebook link. Lint and build pass; desktop and phone checked in the browser.
 - 2026-12-03: Reviewer pass on pass 2 and all findings fixed; Lighthouse re-run (median about 75, accessibility 100); committed `8b00a28`, pushed, live check passed. Owner told about the FAQ guest-rule assumption, the sample section photo and the offered ticker change.
 - 2026-12-03: Docs pass for handoff: status, next steps, commit history and lessons brought up to date after the deploy; stale ticker decision row removed; CLAUDE.md Lighthouse baseline and README layout line corrected.
-- 2026-12-03: Sword-slash intro (owner, by voice, after the reference site): plan approved with "tap to cut"; ink logo cut-out, shader split, synthesized swish, hero armed under the cover for LCP. Reviewer pass, fixes and re-review; every intro path checked in Chrome; fair Lighthouse A/B on clean servers (median 73 against 73). Committed.
+- 2026-12-03: Sword-slash intro (owner, by voice, after the reference site): plan approved with "tap to cut"; ink logo cut-out, shader split, synthesized swish, hero armed under the cover for LCP. Reviewer pass, fixes and re-review; every intro path checked in Chrome; fair Lighthouse A/B on clean servers (median 73 against 73). Committed `1829757`, pushed, live check passed (bundle names match, intro plays, no console messages).
