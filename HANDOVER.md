@@ -19,15 +19,14 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`).
 
 ## Last updated
-2026-12-03, after fine-tune round 3 (owner request by voice). The round-3 code is committed with this HANDOVER update and pushed to `main`. The live check is recorded in the next docs commit.
+2026-12-03, after fine-tune round 3 (owner request by voice). Last code commit: `79a2c1f` (fine-tune round 3), live. A docs commit with the live check follows it.
 
 ## Current status
 Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The programme is on 9 January 2027.
 
 - **Phase: fine-tuning.** On 2026-12-03 the owner approved all design, content and section design ("major structure is in place"). See **Fine-tuning phase**.
-- Live on https://lastcommit.netlify.app: `1829757` (sword-slash intro) and the docs commits after it. Netlify built `1829757` in about 15 seconds; its bundle names (`index-DOpvXa2t.js`, `index-D5pmujNi.css`) matched the local build.
-- Fine-tune round 3 (2026-12-03): pushed with this commit; live check pending. See **Done**.
-- Checks at that build: lint and build pass; every intro path and the usual page checks passed in Chrome, locally and on the live site; reviewer pass and re-review, all findings fixed. Lighthouse mobile on clean servers: performance median 73 (the build before it: 68 to 85 over 6 runs); accessibility, best practices and SEO 100.
+- Live on https://lastcommit.netlify.app: `79a2c1f` (fine-tune round 3) and the docs commit after it. Netlify built it in about 20 seconds; the live bundle names (`index-C-XJ9Nz-.js`, `index-De8lFmrA.css`) match the local build, and the new images return 200 with the local byte sizes.
+- Checks at that build: lint and build pass; checks in Chrome at 375, 768, 1024 and 1440, locally and on the live site; reviewer pass and re-review, all findings fixed but one kept on purpose. Lighthouse mobile on clean servers: performance median 74 (the build before it 77 to 83 in the same rounds); accessibility, best practices and SEO 100. See **Done**, round 3.
 - Content: the Batch 57 collage is in (`assets/photo-batch-57-collage.jpeg`, shown on all seven sections as a sample). Still waiting on one real photo per section, final bus routes and times, the guest rule in the FAQ, and the other items in **Waiting on organisers**.
 - Code: nothing known to be broken. One offered improvement is not yet approved (see **Next steps** item 2).
 - The owner has been told about: the guest-rule assumption in the FAQ, the sample section photo, and the offered ticker change. No reply yet.
@@ -193,6 +192,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
 - [x] Section photo wipe both ways; rapid clicks settle; no console errors
 - [x] Reviewer pass: 12 findings, 11 fixed (among them the logo sparkle, the keyed photo wipe, dead `.btn-light`, the outline letter, icons matched by title). The one kept: tab wrap direction G to A slides from the left, which matches the tab row. Re-review: 3 nits (yellow hover underline on the white payment panel, the stand-in photo size, a stale comment), all fixed
 - [x] Lighthouse mobile, fair A/B on clean servers (3 interleaved rounds): this build 73 / 74 / 75 (median 74), the live `1829757` 77 / 82 / 83 in the same rounds; accessibility, best practices and SEO 100 on every run. LCP 3.5 s (was 3.6 s); the LCP element is now the intro sticker. TBT 530 to 640 ms (was 280 to 420 ms). A trace shows where: the first render (style and layout, about 30 ms more unthrottled, partly the bento container queries) and the intro shader's first resize and draw (about 40 ms more; in headless Chrome's software GPU it waits while the tilted sticker is composited). Test builds with a 1.5 s wait, or without the phone kit pin, were not clearly faster. An earlier batch run while other agents used the CPU read lower (63 to 69); measure on a quiet machine
+- [x] Committed as `79a2c1f`, pushed to `main`, live in about 20 s; live bundle names match the local build; the new images return 200 with the local byte sizes. On the live site in a fresh tab: the sticker intro played and opened on its own, one canvas left, no console messages, counts 10 / 12 / 7 / 0, no horizontal overflow, theme-color `#E2EDFF`
 
 ## Next steps
 1. **Resume here:** fine-tuning phase; nothing is in progress. Wait for the owner's next message. It will be one of:
@@ -405,7 +405,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `README.md`: how-to for people; `CLAUDE.md`: rules for every session
 
 ## Commit history (main)
-`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, `286c181` docs, `8b00a28` redesign pass 2 (premium redesign, dark hero, Mona Sans, section photos), `c08fcf0` docs, `1829757` sword-slash intro, `16bd74c` docs (live check), then a docs commit recording the owner's approval.
+`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, `286c181` docs, `8b00a28` redesign pass 2 (premium redesign, dark hero, Mona Sans, section photos), `c08fcf0` docs, `1829757` sword-slash intro, `16bd74c` docs (live check), `1cb85e1` docs (owner approval), `79a2c1f` fine-tune round 3, then a docs commit with its live check.
 
 ## Session log
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
@@ -420,4 +420,4 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - 2026-12-03: Docs pass for handoff: status, next steps, commit history and lessons brought up to date after the deploy; stale ticker decision row removed; CLAUDE.md Lighthouse baseline and README layout line corrected.
 - 2026-12-03: Sword-slash intro (owner, by voice, after the reference site): plan approved with "tap to cut"; ink logo cut-out, shader split, synthesized swish, hero armed under the cover for LCP. Reviewer pass, fixes and re-review; every intro path checked in Chrome; fair Lighthouse A/B on clean servers (median 73 against 73). Committed `1829757`, pushed, live check passed (bundle names match, intro plays, no console messages).
 - 2026-12-03: Owner approved all design, content and section design; the fine-tuning phase starts. Docs updated for a clean handoff: **Fine-tuning phase** (locked items and how to do a fine-tune), approval in Status, Decisions and Owner; CLAUDE.md phase rule; README status line and structure fixed.
-- 2026-12-03: Fine-tune round 3 (owner request by voice): plan approved; asset renames; sticker intro with a 5 s wait; sky hero with the colour drawing; title settle fix; header and CTA system; kit pin on every width; bento icons; section letter and wipe; MU logo in the footer; Venue campus photo; owner asked for no people photos and solid backgrounds, so Schedule and Footer are plain night; reviewer pass, fixes, re-review; checks at 4 widths.
+- 2026-12-03: Fine-tune round 3 (owner request by voice): plan approved; asset renames; sticker intro with a 5 s wait; sky hero with the colour drawing; title settle fix; header and CTA system; kit pin on every width; bento icons; section letter and wipe; MU logo in the footer; Venue campus photo; owner asked for no people photos and solid backgrounds, so Schedule and Footer are plain night; reviewer pass, fixes, re-review; checks at 4 widths. Committed `79a2c1f`, pushed, live check passed (bundle names match, intro plays, no console messages).
