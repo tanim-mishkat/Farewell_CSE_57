@@ -75,8 +75,7 @@ export function Header({ open }: { open: boolean }) {
     >
       <div className="shell flex h-18 items-center justify-between gap-6">
         <a href="#top" className="flex-none">
-          <Picture image={site.images.logo} sizes="140px" eager priority={false} className="logo-dark h-7 w-auto mix-blend-multiply md:h-8" />
-          <Picture image={site.images.logoLight} sizes="140px" eager className="logo-light h-7 w-auto md:h-8" />
+          <Picture image={site.images.logo} sizes="140px" eager priority={false} className="h-7 w-auto md:h-8" />
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">

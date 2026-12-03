@@ -51,7 +51,7 @@ export function PaymentMethods() {
         <h3 className="h3">Cash</h3>
         <p className="mt-2">
           {registration.cashNote} See the{' '}
-          <a href="#contacts" className="font-semibold text-blue underline underline-offset-4 hover:text-ink">
+          <a href="#contacts" className="link">
             CR contacts
           </a>
           .

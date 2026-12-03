@@ -6,6 +6,7 @@ export interface Image {
   /** Size of the largest file, used to reserve space. */
   width: number
   height: number
+  /** Empty for decorative images. */
   alt: string
 }
 
@@ -72,8 +73,8 @@ export interface Site {
     city: string
     mapsUrl: string
   }
-  /** The opening screen: title above the logo, hint shown while it waits for a tap. */
-  intro: { title: string; hint: string }
+  /** The opening screen: hint shown while it waits for a tap. */
+  intro: { hint: string }
   /** statement: the large opening line. paragraphs: the body, two or three short ones. */
   about: { statement: string; paragraphs: readonly string[] }
   /** Short lines for the moving band under the hero. */
@@ -106,8 +107,9 @@ export interface Site {
   crs: readonly { section: string; name: string; phone: string }[]
   socials: readonly Link[]
   faq: readonly { question: string; answer: string; link?: Link }[]
+  /** Footer sign-off line next to the university logo. */
+  department: string
   credit: string
-  /** campus.sizes: the sizes attribute for the hero drawing. */
-  /** logoLight: white logo for the dark hero. logoInk: the logo's own colours on a transparent background, for the yellow intro. */
-  images: { logo: Image; logoLight: Image; logoInk: Image; campus: Image & { sizes: string }; bus: Image; sticker: Image }
+  /** campus.sizes: the sizes attribute for the hero drawing. logo: the logo's own colours on a transparent background. muLogo: white. */
+  images: { logo: Image; muLogo: Image; campus: Image & { sizes: string }; campusBuilding: Image; sticker: Image }
 }

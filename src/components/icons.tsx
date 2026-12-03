@@ -80,6 +80,35 @@ export const NoteIcon = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
+export const UtensilsIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M6 3v6a3 3 0 0 0 6 0V3M9 3v18" />
+    <path d="M20 21V3c-3 1.5-5 4.5-5 8v3h5" />
+  </svg>
+)
+
+export const MusicIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M9 18V5l12-2v13" />
+    <circle cx="6" cy="18" r="3" />
+    <circle cx="18" cy="16" r="3" />
+  </svg>
+)
+
+export const CameraIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z" />
+    <circle cx="12" cy="13" r="3" />
+  </svg>
+)
+
+export const BusIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <rect x="4" y="3" width="16" height="15" rx="2" />
+    <path d="M4 11h16M8 18v3M16 18v3M8 14.5h.01M16 14.5h.01" />
+  </svg>
+)
+
 /** Four-point star, used between ticker items. */
 export const SparkIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}>

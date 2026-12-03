@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type PointerEvent } from 'react'
 import { site } from '../data/site'
+import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { onTabKey } from '../lib/interaction'
 import { cx } from '../lib/cx'
 import { ArrowIcon, ExternalIcon } from './icons'
@@ -7,16 +8,61 @@ import { Picture } from './Picture'
 import { SectionHeading } from './SectionHeading'
 
 const SWIPE = 50
+const ARROW = 'grid size-11 place-items-center rounded-full border border-ink/40 transition-colors hover:border-ink hover:bg-ink hover:text-white'
 
 /** One group photo per section, picked with letter tabs. Swipe the photo to move between sections. */
 export function SectionPhotos() {
   const { lead, items } = site.sectionPhotos
   const [index, setIndex] = useState(0)
+  const root = useRef<HTMLElement>(null)
   const startX = useRef<number | null>(null)
+  const direction = useRef(1)
+  const shown = useRef(index)
   const id = useId()
   const item = items[index]
   const largest = item.image.widths.at(-1)
-  const go = (step: number) => setIndex((i) => (i + step + items.length) % items.length)
+  const select = (i: number) => {
+    direction.current = Math.sign(i - index) || 1
+    setIndex(i)
+  }
+  const go = (step: number) => {
+    direction.current = step
+    setIndex((i) => (i + step + items.length) % items.length)
+  }
+
+  // On each change the letter and the photo travel in from the side the reader is moving towards.
+  // The photo is a new node (keyed), so the last section's photo never shows under the new caption.
+  // It stays clipped until decoded, then wipes in.
+  useGSAP(
+    () => {
+      if (shown.current === index) return
+      shown.current = index
+      const dir = direction.current
+      const mm = gsap.matchMedia()
+      mm.add(MOTION, (ctx) => {
+        const ease = 'expo.out'
+        let live = true
+        gsap.fromTo('.section-letter', { xPercent: dir * 25, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.9, ease })
+        gsap.fromTo('.photo-caption', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, delay: 0.1, ease })
+        // Same units on both ends, or the clip does not interpolate.
+        const hidden = dir > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)'
+        gsap.set('.photo-wipe', { clipPath: hidden })
+        const reveal = () =>
+          live &&
+          ctx.add(() => {
+            gsap.fromTo('.photo-wipe', { clipPath: hidden }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease, clearProps: 'clipPath' })
+            gsap.fromTo('.photo-wipe img', { scale: 1.06 }, { scale: 1, duration: 0.8, ease, clearProps: 'transform' })
+          })
+        const img = root.current?.querySelector<HTMLImageElement>('.photo-wipe img')
+        if (img) img.decode().then(reveal, reveal)
+        else reveal()
+        return () => {
+          live = false
+        }
+      })
+    },
+    { scope: root, dependencies: [index], revertOnUpdate: true },
+  )
 
   const onPointerUp = (e: PointerEvent) => {
     if (startX.current === null) return
@@ -26,7 +72,10 @@ export function SectionPhotos() {
   }
 
   return (
-    <section id="batch" aria-labelledby="batch-title" className="card-top bg-paper py-24 md:py-36">
+    <section id="batch" ref={root} aria-labelledby="batch-title" className="card-top isolate overflow-hidden bg-paper py-24 md:py-36">
+      <span aria-hidden="true" className="section-letter pointer-events-none absolute top-12 right-[2vw] -z-10 text-[clamp(14rem,38vw,34rem)] select-none md:top-16">
+        {item.section}
+      </span>
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <SectionHeading id="batch-title" kicker="ls ./sections">
@@ -47,8 +96,8 @@ export function SectionPhotos() {
                 aria-selected={selected}
                 aria-controls={`${id}-panel`}
                 tabIndex={selected ? 0 : -1}
-                onClick={() => setIndex(i)}
-                onKeyDown={(e) => onTabKey(e, i, items.length, setIndex)}
+                onClick={() => select(i)}
+                onKeyDown={(e) => onTabKey(e, i, items.length, select)}
                 className={cx(
                   'h-11 rounded-full font-display text-lg font-semibold transition-colors duration-300 md:h-14 md:text-2xl',
                   selected ? 'bg-ink text-white' : 'text-ink/70 hover:bg-sky hover:text-ink',
@@ -71,13 +120,14 @@ export function SectionPhotos() {
             onPointerUp={onPointerUp}
             onPointerCancel={() => (startX.current = null)}
           >
-            <Picture
-              key={item.section}
-              image={item.image}
-              sizes="(min-width: 82rem) 77rem, 100vw"
-              className="photo-in pointer-events-none block aspect-[3/2] w-full object-cover"
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-night/85 to-transparent p-4 pt-16 text-white md:p-7 md:pt-24">
+            <div key={item.section} className="photo-wipe">
+              <Picture
+                image={item.image}
+                sizes="(min-width: 82rem) 77rem, 100vw"
+                className="pointer-events-none block aspect-[3/2] w-full object-cover"
+              />
+            </div>
+            <figcaption className="photo-caption absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-night/85 to-transparent p-4 pt-16 text-white md:p-7 md:pt-24">
               <span className="font-display text-2xl font-bold tracking-[-0.03em] md:text-4xl">Section {item.section}</span>
               {item.note && <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-xs">{item.note}</span>}
             </figcaption>
@@ -88,17 +138,17 @@ export function SectionPhotos() {
               href={`${item.image.src}-${largest}.webp`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-semibold text-blue underline underline-offset-4 hover:text-ink"
+              className="link inline-flex items-center gap-2"
             >
               View full size
               <ExternalIcon />
             </a>
             <div className="flex gap-2">
-              <button type="button" onClick={() => go(-1)} className="grid size-11 place-items-center rounded-full border border-ink/20 transition-colors hover:border-ink hover:bg-white">
+              <button type="button" onClick={() => go(-1)} className={ARROW}>
                 <ArrowIcon className="rotate-180" />
                 <span className="sr-only">Previous section</span>
               </button>
-              <button type="button" onClick={() => go(1)} className="grid size-11 place-items-center rounded-full border border-ink/20 transition-colors hover:border-ink hover:bg-white">
+              <button type="button" onClick={() => go(1)} className={ARROW}>
                 <ArrowIcon />
                 <span className="sr-only">Next section</span>
               </button>

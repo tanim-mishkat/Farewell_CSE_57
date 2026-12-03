@@ -42,7 +42,7 @@ function FaqItem({ question, answer, link, open, onToggle }: ItemProps) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 font-semibold text-blue underline underline-offset-4 hover:text-ink"
+                className="link mt-3 inline-flex items-center gap-2"
               >
                 {link.label}
                 <ExternalIcon />
@@ -67,7 +67,7 @@ export function Faq() {
           </SectionHeading>
           <p className="lead max-w-sm text-slate">
             Other questions? Ask your{' '}
-            <a href="#contacts" className="font-semibold text-blue underline underline-offset-4 hover:text-ink">
+            <a href="#contacts" className="link">
               section CR
             </a>
             .

@@ -14,7 +14,7 @@ function ConfirmedList() {
   const { confirmedListUrl, confirmedNote } = site.registration
   return (
     <div>
-      <a href={confirmedListUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 hover:text-yellow">
+      <a href={confirmedListUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2">
         Check the confirmed list
         <ExternalIcon />
       </a>

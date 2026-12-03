@@ -2,11 +2,10 @@ import { useRef } from 'react'
 import { site } from '../data/site'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
-import { Picture } from './Picture'
 import { SectionHeading } from './SectionHeading'
 
 export function Schedule() {
-  const { schedule, images } = site
+  const { schedule } = site
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
@@ -39,8 +38,7 @@ export function Schedule() {
   )
 
   return (
-    <section id="schedule" ref={root} aria-labelledby="schedule-title" className="on-dark relative isolate overflow-hidden bg-night py-24 text-white md:py-36">
-      <Picture image={images.campus} sizes="80rem" className="ghost-art hidden md:block absolute right-[-10rem] bottom-0 -z-10 w-[80rem] max-w-none" />
+    <section id="schedule" ref={root} aria-labelledby="schedule-title" className="on-dark bg-night py-24 text-white md:py-36">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionHeading id="schedule-title" kicker="git log --graph" className="lg:sticky lg:top-28">

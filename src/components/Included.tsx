@@ -1,16 +1,16 @@
 import { useRef } from 'react'
 import { site } from '../data/site'
 import type { KitItem } from '../data/types'
-import { DESKTOP_MOTION, gsap, MOTION, useGSAP } from '../lib/gsap'
+import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
-import { holdToPause } from '../lib/interaction'
 import { cx } from '../lib/cx'
+import { ArrowIcon, BusIcon, CameraIcon, MusicIcon, UtensilsIcon } from './icons'
 import { Picture } from './Picture'
 import { SectionHeading } from './SectionHeading'
 
-// The right margin (not a gap) keeps both loop halves the same width.
+// The right margin (not a gap) keeps the spacing even; the last card drops it for the track padding.
 const CARD =
-  'relative mr-4 flex-none snap-start overflow-hidden rounded-[1.75rem] transition-transform duration-500 ease-out active:scale-[1.04] md:mr-6 lg:active:scale-100 h-[22rem] sm:h-[26rem] lg:h-[min(50svh,34rem)]'
+  'relative mr-4 flex-none snap-start overflow-hidden rounded-[1.75rem] last:mr-0 md:mr-6 h-[clamp(15rem,52svh,24rem)] lg:h-[min(50svh,34rem)]'
 
 function KitCard({ item, index }: { item: KitItem; index: number }) {
   const wide = index === 0
@@ -29,46 +29,45 @@ function KitCard({ item, index }: { item: KitItem; index: number }) {
   )
 }
 
-/** All kit cards. On phones and tablets a hidden copy follows so the row can loop. */
-function KitSet({ copy = false }: { copy?: boolean }) {
-  const { kit } = site
-  return (
-    <div aria-hidden={copy || undefined} className={cx('flex flex-none', copy && 'loop-copy lg:hidden')}>
-      {kit.items.map((item, i) => (
-        <KitCard key={item.name} item={item} index={i} />
-      ))}
-      <div className={cx(CARD, 'flex w-[70vw] flex-col justify-between bg-yellow p-7 sm:w-[22rem] lg:w-[26rem]')}>
-        <span className="font-mono text-xs">Also in the kit</span>
-        <p className="font-display text-[2.125rem] leading-[0.98] font-bold tracking-[-0.035em] md:text-5xl">{kit.extras}</p>
-      </div>
-    </div>
-  )
-}
+// Matched by title, like the Transport link below.
+const ICONS: Record<string, typeof BusIcon> = { Food: UtensilsIcon, Celebration: MusicIcon, Photography: CameraIcon, Transport: BusIcon }
 
 const TONES = [
-  'bg-night text-white on-dark md:col-span-6 lg:col-span-5 lg:row-span-2',
-  'bg-blue text-white on-dark md:col-span-6 lg:col-span-7',
+  'bg-night text-white on-dark md:col-span-6 lg:col-span-4 lg:row-span-2',
+  'bg-blue text-white on-dark md:col-span-6 lg:col-span-8',
   'bg-yellow text-ink on-yellow md:col-span-3 lg:col-span-4',
-  'bg-white text-ink md:col-span-3 lg:col-span-3',
+  'bg-white text-ink md:col-span-3 lg:col-span-4',
 ]
 
 export function Included() {
   const { kit, included } = site
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
+  const viewport = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
 
-  // Desktop: the kit slides sideways while the section is pinned. Created at once (not lazily)
-  // because the pin adds page height, and anchor jumps need the final height.
+  // The kit slides sideways while pinned: the whole block on desktop, just the row on smaller screens
+  // (the heading and the row do not fit one phone screen). Created at once (not lazily) because the pin
+  // adds page height, and anchor jumps need the final height. Reduced motion scrolls by hand instead.
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-      mm.add(DESKTOP_MOTION, () => {
+      mm.add({ desktop: '(min-width: 64rem)', motion: MOTION }, (ctx) => {
+        const { desktop, motion } = ctx.conditions ?? {}
         const el = track.current
-        if (!el) return
-        const distance = () => el.scrollWidth - el.clientWidth
-        const scrollTrigger = { trigger: '.kit-pin', start: 'top top', end: () => `+=${distance()}`, scrub: 1, invalidateOnRefresh: true }
-        gsap.to(el, { x: () => -distance(), ease: 'none', scrollTrigger: { ...scrollTrigger, pin: true } })
+        const frame = viewport.current
+        if (!motion || !el || !frame) return
+        const distance = () => el.scrollWidth - frame.clientWidth
+        const scrollTrigger = {
+          trigger: desktop ? '.kit-pin' : '.kit-stage',
+          start: desktop ? 'top top' : 'center center',
+          end: () => `+=${distance()}`,
+          scrub: 1,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        }
+        // pinSpacing must be explicit: ScrollTrigger turns it off when the pinned element's parent is a flex box.
+        gsap.to(el, { x: () => -distance(), ease: 'none', scrollTrigger: { ...scrollTrigger, pin: true, pinSpacing: true } })
         gsap.fromTo('.kit-progress', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger })
       })
     },
@@ -96,53 +95,66 @@ export function Included() {
   return (
     <section id="included" ref={root} aria-labelledby="included-title" className="card-top overflow-x-clip bg-paper">
       <div className="kit-pin flex flex-col justify-center pt-24 pb-12 md:pt-32 lg:min-h-[100svh] lg:py-10">
-        <div className="shell flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+        <div className="shell mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 md:mb-14">
           <SectionHeading id="included-title" kicker="ls ./kit">
             What's included
           </SectionHeading>
           <p className="lead max-w-sm text-slate">{kit.lead}</p>
         </div>
 
-        <div {...holdToPause} className="kit-viewport group mt-10 overflow-hidden select-none [-webkit-touch-callout:none] md:mt-14 lg:overflow-visible lg:select-auto">
-          <div
-            ref={track}
-            className="kit-track flex w-max py-4 lg:pt-0 group-data-[held=true]:[animation-play-state:paused] max-lg:motion-safe:animate-marquee [--marquee-duration:38s] lg:w-auto lg:px-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))] [scrollbar-width:none]"
-          >
-            <KitSet />
-            <KitSet copy />
+        <div className="kit-stage">
+          <div ref={viewport} className="kit-viewport">
+            <div ref={track} className="kit-track flex w-max py-4 lg:pt-0">
+              {kit.items.map((item, i) => (
+                <KitCard key={item.name} item={item} index={i} />
+              ))}
+              <div className={cx(CARD, 'flex w-[70vw] flex-col justify-between bg-yellow p-7 sm:w-[22rem] lg:w-[26rem]')}>
+                <span className="font-mono text-xs">Also in the kit</span>
+                <p className="font-display text-[2.125rem] leading-[0.98] font-bold tracking-[-0.035em] md:text-5xl">{kit.extras}</p>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div className="shell mt-8 hidden lg:block">
-          <div className="h-0.5 rounded-full bg-ink/10">
-            <div className="kit-progress h-full origin-left rounded-full bg-ink" />
+          <div className="shell mt-6 motion-reduce:hidden lg:mt-8">
+            <div className="h-0.5 rounded-full bg-ink/10">
+              <div className="kit-progress h-full origin-left rounded-full bg-ink" />
+            </div>
           </div>
         </div>
       </div>
 
       <div className="shell pb-24 md:pb-36">
         <div className="bento grid gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-12">
-          {included.map((group, i) => (
-            <article key={group.title} className={cx('bento-card flex min-h-64 flex-col justify-between gap-10 rounded-[1.75rem] p-7 md:p-9', TONES[i])}>
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="font-display text-[2.25rem] leading-none font-bold tracking-[-0.04em] [font-stretch:106%] md:text-5xl">{group.title}</h3>
-                <span className="font-mono text-xs">0{i + 1}</span>
-              </div>
-              <div>
-                {group.highlight && <p className="serif mb-6 text-[2.5rem] leading-[1.02] md:text-6xl">{group.highlight}</p>}
-                <ul className="space-y-1.5 text-lg">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                {group.title === 'Transport' && (
-                  <a href="#venue" className="mt-5 inline-block font-semibold text-blue underline underline-offset-4 hover:text-ink">
-                    See the bus routes
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+          {included.map((group, i) => {
+            const Icon = ICONS[group.title]
+            return (
+              <article key={group.title} className={cx('bento-card @container flex min-h-64 min-w-0 flex-col justify-between gap-10 rounded-[1.75rem] p-7 md:p-9', TONES[i])}>
+                <div className="flex items-center justify-between gap-4">
+                  {Icon && (
+                    <span className="grid size-11 flex-none place-items-center rounded-full border-[1.5px] border-current/30">
+                      <Icon width={20} height={20} />
+                    </span>
+                  )}
+                  <span className="ml-auto font-mono text-xs">0{i + 1}</span>
+                </div>
+                <div>
+                  <h3 className="font-display text-[clamp(1.5rem,14cqi,3rem)] leading-none font-bold tracking-[-0.04em] [font-stretch:106%]">{group.title}</h3>
+                  {group.highlight && <p className="serif mt-5 text-[clamp(1.875rem,14cqi,3.75rem)] leading-[1.02]">{group.highlight}</p>}
+                  <ul className={cx('space-y-1.5 text-lg', group.highlight ? 'mt-6' : 'mt-5')}>
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  {group.title === 'Transport' && (
+                    <a href="#venue" className="link mt-5 inline-flex items-center gap-2">
+                      See the bus routes
+                      <ArrowIcon />
+                    </a>
+                  )}
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

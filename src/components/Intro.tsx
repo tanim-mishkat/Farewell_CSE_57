@@ -9,10 +9,10 @@ const BLEED = 24 // px each piece reaches past the screen; matches .intro-piece
 const ALONG = 6 // px each piece slides along the cut
 const APART = 3 // px each piece moves away from the cut
 const SLASH = 0.32 // s for the blade to cross
-const WAIT = 1.5 // s the hint waits for a tap
+const WAIT = 5 // s the hint waits for a tap
 
 /** Keep in step with the preload in index.html. */
-const LOGO_SIZES = '(min-width: 66rem) 58rem, 88vw'
+const STICKER_SIZES = '(min-width: 40rem) 30rem, 76vw'
 
 // Sparks along the blade: share of the track, distance from the line (px), size (px).
 const SPARKS = [
@@ -34,38 +34,32 @@ const Star = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
-/** "Farewell Programme" over the logo, exactly as wide as the logo. */
-function Lockup({ logo }: { logo?: Ref<HTMLImageElement> }) {
-  const image = site.images.logoInk
+/** The farewell sticker on a white card, as in About. */
+function Lockup({ sticker }: { sticker?: Ref<HTMLImageElement> }) {
+  const image = site.images.sticker
   return (
-    <div className="intro-lockup relative w-[min(88vw,58rem,115svh)]">
-      {/* At 90 units the title is a little narrower than the logo; textLength opens the spacing to match exactly. */}
-      <svg viewBox="0 0 1000 92" className="absolute bottom-full left-0 mb-[3%] w-full overflow-visible fill-ink">
-        <text x="0" y="70" textLength="1000" lengthAdjust="spacing" className="font-display text-[90px] font-extrabold [font-stretch:112%]">
-          {site.intro.title}
-        </text>
-      </svg>
+    <div className="intro-lockup w-[min(76vw,30rem,58svh)] -rotate-3 rounded-[2rem] bg-white p-3 md:p-4">
       <img
-        ref={logo}
+        ref={sticker}
         src={`${image.src}-${image.widths[0]}.webp`}
         srcSet={image.widths.map((w) => `${image.src}-${w}.webp ${w}w`).join(', ')}
-        sizes={LOGO_SIZES}
+        sizes={STICKER_SIZES}
         width={image.width}
         height={image.height}
         alt=""
-        className="block h-auto w-full"
+        className="block h-auto w-full rounded-[1.5rem]"
       />
     </div>
   )
 }
 
 /**
- * The opening screen, once per visit: the lockup pops in, then waits for a tap.
- * A tap (with a swish) or 1.5 s (silent) sends a blade across; the screen splits and opens on the hero.
+ * The opening screen, once per visit: the sticker pops in, then waits for a tap.
+ * A tap (with a swish) or 5 s (silent) sends a blade across; the screen splits and opens on the hero.
  */
 export function Intro({ onArm, onReveal, onDone }: { onArm: () => void; onReveal: () => void; onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null)
-  const logo = useRef<HTMLImageElement>(null)
+  const sticker = useRef<HTMLImageElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const split = useRef<Split>({ tx: 0, ty: 0, bx: 0, by: 0 })
 
@@ -149,14 +143,14 @@ export function Intro({ onArm, onReveal, onDone }: { onArm: () => void; onReveal
           'part',
         )
 
-      // Start once the logo and the title font are ready, or after 1.2 s at the latest.
+      // Start once the sticker and the hero font are ready, or after 1.2 s at the latest.
       const begin = () => {
         if (!live || begun) return
         begun = true
         tl.play()
       }
       gsap.delayedCall(1.2, begin)
-      Promise.all([logo.current?.decode(), document.fonts.load(`800 1em "Mona Sans Variable"`)]).then(begin, begin)
+      Promise.all([sticker.current?.decode(), document.fonts.load(`800 1em "Mona Sans Variable"`)]).then(begin, begin)
 
       // A tap before the hint is kept and cuts as soon as the hint shows. Once the blade moves, taps do nothing.
       const tap = () => {
@@ -201,7 +195,7 @@ export function Intro({ onArm, onReveal, onDone }: { onArm: () => void; onReveal
 
   return (
     <div ref={root} aria-hidden="true" className="fixed inset-0 z-80 cursor-pointer touch-none overflow-hidden select-none">
-      {/* Each bottom piece sits under its top piece until the cut. The bottom logo is painted from the start,
+      {/* Each bottom piece sits under its top piece until the cut. The bottom sticker is painted from the start,
           almost transparent, so revealing it is not a new large paint (it would become the LCP). */}
       <div className="intro-piece intro-bottom bg-yellow" />
       <div className="intro-piece intro-top bg-yellow" />
@@ -210,7 +204,7 @@ export function Intro({ onArm, onReveal, onDone }: { onArm: () => void; onReveal
         <Lockup />
       </div>
       <div className="intro-piece intro-top">
-        <Lockup logo={logo} />
+        <Lockup sticker={sticker} />
       </div>
 
       <p className="intro-hint eyebrow absolute inset-x-0 bottom-[max(2.5rem,14svh)] text-center text-sm text-ink/75 opacity-0">

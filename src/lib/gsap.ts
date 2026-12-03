@@ -7,8 +7,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
 
 export { gsap, ScrollTrigger, SplitText, useGSAP }
 
-/** Media queries for gsap.matchMedia(). */
+/** Media query for gsap.matchMedia(). */
 export const MOTION = '(prefers-reduced-motion: no-preference)'
-export const DESKTOP_MOTION = '(min-width: 64rem) and (prefers-reduced-motion: no-preference)'
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches

@@ -105,37 +105,39 @@ Registration closes on its own at `closesAt`. You do not need to push anything o
 
 ## Add or replace images
 
-Original images are in `assets/`. Never edit them.
+Original images are in `assets/`. Never edit or delete them. The names say what each file is; see `assets/README.md`.
 
 Optimised WebP copies are in `public/images/`. The `npm run images` command makes them. It is not part of `npm run build`, so run it by hand.
 
 ### Replace an image
 
 1. Put the new file in `assets/`.
-2. In `scripts/optimize-images.mjs`, update the matching line. Change the file name, and the crop if needed.
+2. In `scripts/optimize-images.mjs`, update the matching line. Files are referenced by name, so change the name, and the crop if needed.
 3. Run `npm run images`.
 4. If the size changed, update `width`, `height` and `alt` in `src/data/site.ts`.
 5. Run `npm run dev` and check the page.
 
+The script stops with an error if a width would enlarge the source. Lower the width in the script and in `site.ts`.
+
 The photo frame image is a placeholder drawn by the script (`frameMockup`). To use a real photo, replace that line in the script with the new file.
 
-The script also makes two logo cut-outs on a transparent background from the logo artwork: `logo-light` (white, for the dark header) and `logo-ink` (the logo's own navy, red and grey, for the yellow intro).
+The script makes the header logo cut-out on a transparent background (`logo-cse57`, from `brand-cse57-logo.jpeg`) and removes a small grey mark from the university logo's web copy.
 
 ### Add a gallery poster
 
-1. Add the poster number to the poster loop in `scripts/optimize-images.mjs`.
-2. Add a `poster(...)` line to `site.gallery.posters` in `src/data/site.ts`. The alt text must say what the poster reads.
+1. Add the poster's file name to the `posters` list in `scripts/optimize-images.mjs`.
+2. Add a `poster('file-name', alt, square?)` line to `site.gallery.posters` in `src/data/site.ts`. The alt text must say what the poster reads.
 3. Run `npm run images`, then check the page with `npm run dev`.
 
 ### Replace the section photos
 
 The "Section by section" part of the page shows one sample image for all seven sections until real photos are added.
 
-The sample is the Batch 57 collage, `assets/section-photo-sample.jpeg`. The script crops it to 3:2 and makes 800, 1600 and 2400 px copies. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
+The sample is `assets/photo-batch-57-collage.jpeg`, with outputs `batch-57-collage-800/1600/2400.webp`. The script crops it to 3:2 and makes 800, 1600 and 2400 px copies. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
 
 To use a real photo for each section:
 
-1. Add one file per section to `assets/`.
+1. Add one file per section to `assets/`, for example `photo-section-a.jpeg` to `photo-section-g.jpeg`, at least 2400 px wide.
 2. In `scripts/optimize-images.mjs`, add a line for each file, as the `sectionPhoto()` step does.
 3. Run `npm run images`.
 4. In `sectionPhotos.items` in `src/data/site.ts`, set each item's `image` and remove `note: 'Sample image'`.
@@ -169,20 +171,20 @@ After you change the link or the image, paste the URL in the Facebook Sharing De
 ## How the page looks and moves
 
 - Fonts: Mona Sans for titles and text, Instrument Serif italic for a few accent words, Geist Mono for the small `cd ./about` style labels.
-- Colours come from the posters and the CSE57 logo. The page is dark navy. The hero, ticker, numbers, schedule, gallery and footer sit on it directly. The other sections are coloured cards with rounded tops.
+- Colours come from the posters and the CSE57 logo. The page is dark navy. The ticker, numbers, schedule, gallery and footer sit on it directly. The hero is light blue. The other sections are coloured cards with rounded tops.
 - Motion uses GSAP and Lenis (smooth scrolling). The hero background is a small WebGL animation of wavy lines.
-- The ticker and poster rows pause when the mouse is over them. On phones, the numbers and kit rows pause while you press and hold them.
+- The ticker and poster rows pause when the mouse is over them. On phones, the numbers row pauses while you press and hold it. The kit row slides sideways as you scroll, on every screen size.
 - There are no pause buttons.
 - People who turn on "reduce motion" on their phone or computer get a still page. Reduced motion stops all motion.
-- The intro shows once per browser session. A yellow screen with moving white lines shows "Farewell Programme" over the CSE 57 logo. A tap (or about 1.5 seconds) sends a sword slash across the middle, and the screen splits to show the page. Only a tap plays the swish sound, because browsers block sound until you tap. Escape skips the intro.
-- The intro text is `intro.title` and `intro.hint` in `src/data/site.ts`.
+- The intro shows once per browser session. A yellow screen with moving white lines shows the farewell sticker on a white card. A tap (or about 5 seconds) sends a sword slash across the middle, and the screen splits to show the page. Only a tap plays the swish sound, because browsers block sound until you tap. Escape skips the intro.
+- The intro hint text is `intro.hint` in `src/data/site.ts`.
 
 To change colours or fonts, see `src/index.css` and the design rules in `CLAUDE.md`.
 
 ## Project structure
 
 ```
-assets/                       Original images. Never edit.
+assets/                       Original images. Never edit or delete. See assets/README.md.
 public/images/                Optimised WebP images, made by npm run images.
 scripts/optimize-images.mjs   Image pipeline.
 src/data/site.ts              All content.

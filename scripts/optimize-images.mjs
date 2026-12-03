@@ -7,27 +7,39 @@ const SRC = 'assets'
 const OUT = 'public/images'
 const WHITE = '#ffffff'
 
-const asset = (n) =>
-  path.join(SRC, `WhatsApp Image 2026-12-02 at 11.02.47 PM${n ? ` (${n})` : ''}.jpeg`)
+const src = (file) => path.join(SRC, file)
 
 // Each step re-reads the buffer so operations run in the order written.
-async function load(src, { extract, trim, pad } = {}) {
-  let buf = await sharp(src).autoOrient().toBuffer()
+async function load(file, { extract, trim, pad } = {}) {
+  let buf = await sharp(file).autoOrient().toBuffer()
   if (extract) buf = await sharp(buf).extract(extract).toBuffer()
   if (trim) buf = await sharp(buf).trim({ background: WHITE, threshold: 24 }).toBuffer()
   if (pad) buf = await sharp(buf).extend({ ...pad, background: WHITE }).toBuffer()
   return buf
 }
 
-async function webp(buf, name, widths, aspect, fit = 'contain') {
+// Fails on any width that would enlarge the source: fix the widths here and in src/data/site.ts. Alpha is kept.
+async function webp(buf, name, widths, { aspect, fit = 'contain', quality = 80 } = {}) {
+  const { width: srcW, height: srcH } = await sharp(buf).metadata()
   for (const width of widths) {
     const height = aspect ? Math.round(width / aspect) : undefined
+    const scale = height ? (fit === 'cover' ? Math.max : Math.min)(width / srcW, height / srcH) : width / srcW
+    if (scale > 1) throw new Error(`${name}-${width}.webp would enlarge the ${srcW}x${srcH} source`)
     const info = await sharp(buf)
       .resize({ width, height, fit, background: WHITE })
-      .webp({ quality: 80, effort: 6 })
+      .webp({ quality, effort: 6 })
       .toFile(path.join(OUT, `${name}-${width}.webp`))
     console.log(`${name}-${width}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`)
   }
+}
+
+// The official white logo has a grey sparkle mark in one corner. The logo itself is pure white, so drop anything darker.
+async function muLogo() {
+  const { data, info } = await sharp(src('brand-mu-logo-white.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  for (let i = 0; i < data.length; i += 4) {
+    if (Math.max(data[i], data[i + 1], data[i + 2]) < 210) data[i + 3] = 0
+  }
+  return sharp(data, { raw: info }).trim().png().toBuffer()
 }
 
 // Placeholder photo frame: a drawn frame with the CSE57 lockup as the photo.
@@ -44,7 +56,7 @@ async function frameMockup() {
     <rect x="124" y="284" width="552" height="412" fill="none" stroke="#DDE1EA" stroke-width="3"/>
     <rect x="${photo.x - 1}" y="${photo.y - 1}" width="${photo.w + 2}" height="${photo.h + 2}" fill="none" stroke="#D3D8E3" stroke-width="2"/>
   </svg>`
-  const art = await sharp(await load(asset(22), { trim: true }))
+  const art = await sharp(await load(src('art-cse57-campus-lockup.jpeg'), { trim: true }))
     .resize({ width: photo.w, height: photo.h, fit: 'contain', background: WHITE })
     .toBuffer()
   return sharp(Buffer.from(svg))
@@ -55,7 +67,7 @@ async function frameMockup() {
 
 // The logo on a transparent background. pixel(r, g, b) returns [r, g, b, alpha].
 async function logoCutout(pixel) {
-  const { data, info } = await sharp(await load(asset(21), { trim: true }))
+  const { data, info } = await sharp(await load(src('brand-cse57-logo.jpeg'), { trim: true }))
     .toColourspace('srgb')
     .removeAlpha()
     .raw()
@@ -65,14 +77,6 @@ async function logoCutout(pixel) {
   return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer()
 }
 
-// White logo for the dark hero: dark pixels turn white, the red accents stay red.
-const lightLogo = () =>
-  logoCutout((r, g, b) => {
-    const red = r > 150 && r - g > 60 && r - b > 60
-    const alpha = Math.min(255, Math.round((255 - Math.min(r, g, b)) * 1.25))
-    return red ? [r, g, b, alpha] : [255, 255, 255, alpha]
-  })
-
 // The logo's own inks (navy, red, slate), measured from the artwork.
 const INKS = [
   [22, 22, 74],
@@ -80,7 +84,7 @@ const INKS = [
   [98, 98, 122],
 ]
 
-// Logo in its own colours for the yellow intro. Each pixel is read as one ink blended with white:
+// Logo in its own colours on a transparent background. Each pixel is read as one ink blended with white:
 // the ink that explains it best gives the colour, and the blend amount gives the alpha.
 const inkLogo = () =>
   logoCutout((r, g, b) => {
@@ -94,21 +98,21 @@ const inkLogo = () =>
     return best
   })
 
-// Section group photo. Uses assets/section-photo-sample.* if it is there; otherwise a plain drawn stand-in.
+// Section group photo. Uses assets/photo-batch-57-collage.* if it is there; otherwise a plain drawn stand-in.
 async function sectionPhoto() {
-  const file = (await readdir(SRC)).find((f) => /^section-photo-sample\.(png|jpe?g|webp)$/i.test(f))
+  const file = (await readdir(SRC)).find((f) => /^photo-batch-57-collage\.(png|jpe?g|webp)$/i.test(f))
   if (file) return load(path.join(SRC, file))
-  console.log('section-photo-sample not found in assets/, drawing a stand-in')
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067">
-    <rect width="1600" height="1067" fill="#0F0F38"/>
-    <text x="800" y="545" fill="#A9B9F2" font-family="sans-serif" font-size="44" text-anchor="middle">Section group photo</text>
+  console.log('photo-batch-57-collage not found in assets/, drawing a stand-in')
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1600">
+    <rect width="2400" height="1600" fill="#0F0F38"/>
+    <text x="1200" y="816" fill="#A9B9F2" font-family="sans-serif" font-size="66" text-anchor="middle">Section group photo</text>
   </svg>`
   return sharp(Buffer.from(svg)).png().toBuffer()
 }
 
 async function icons() {
   // The "57'" part of the wordmark, on a white square.
-  const mark = await load(asset(21), { extract: { left: 925, top: 270, width: 610, height: 280 }, trim: true })
+  const mark = await load(src('brand-cse57-logo.jpeg'), { extract: { left: 925, top: 270, width: 610, height: 280 }, trim: true })
   const { width, height } = await sharp(mark).metadata()
   const side = Math.round(Math.max(width, height) * 1.18)
   const square = await sharp(mark)
@@ -130,33 +134,51 @@ async function main() {
   await mkdir(OUT, { recursive: true })
 
   // Identity and illustration
-  await webp(await load(asset(), { trim: true, pad: { top: 24, left: 24, right: 24 } }), 'campus', [1280, 2560])
-  await webp(await load(asset(), { extract: { left: 360, top: 820, width: 718, height: 266 }, trim: true }), 'bus', [640, 1280])
-  await webp(await load(asset(21), { trim: true }), 'logo', [320, 640])
-  await webp(await lightLogo(), 'logo-light', [320, 640])
-  await webp(await inkLogo(), 'logo-ink', [640, 960, 1280])
+  await webp(await load(src('art-campus-bus-drawing.jpeg'), { trim: true, pad: { top: 24, left: 24, right: 24 } }), 'campus-drawing', [1280, 2304])
+  await webp(await inkLogo(), 'logo-cse57', [320, 640])
+  await webp(await muLogo(), 'mu-logo-white', [480, 960])
 
   // Kit
-  await webp(await load(asset(24), { trim: true }), 'kit-tshirt', [700, 1400])
+  await webp(await load(src('kit-tshirt.jpeg'), { trim: true }), 'kit-tshirt', [700, 1200])
   const kitPad = { top: 60, bottom: 60, left: 60, right: 60 }
-  await webp(await load(asset(25), { extract: { left: 0, top: 0, width: 800, height: 800 }, trim: true, pad: kitPad }), 'kit-bottle', [400, 800], 4 / 5)
-  await webp(await load(asset(25), { extract: { left: 800, top: 0, width: 800, height: 800 }, trim: true, pad: kitPad }), 'kit-keychain', [400, 800], 4 / 5)
-  await webp(await frameMockup(), 'kit-frame', [400, 800], 4 / 5)
+  const kitSrc = src('kit-bottle-and-keychain.jpeg')
+  await webp(await load(kitSrc, { extract: { left: 0, top: 0, width: 800, height: 800 }, trim: true, pad: kitPad }), 'kit-bottle', [400, 520], { aspect: 4 / 5 })
+  await webp(await load(kitSrc, { extract: { left: 800, top: 0, width: 800, height: 800 }, trim: true, pad: kitPad }), 'kit-keychain', [400, 520], { aspect: 4 / 5 })
+  await webp(await frameMockup(), 'kit-photo-frame', [400, 800], { aspect: 4 / 5 })
 
   // About sticker
-  await webp(await load(asset(4), { trim: true, pad: { top: 40, bottom: 40, left: 40, right: 40 } }), 'sticker', [360, 720])
+  await webp(await load(src('art-farewell-party-sticker.jpeg'), { trim: true, pad: { top: 40, bottom: 40, left: 40, right: 40 } }), 'farewell-sticker', [360, 720, 1080])
 
   // Section group photos (one stand-in for now), cropped to 3:2
-  await webp(await sectionPhoto(), 'section-photo-sample', [800, 1600, 2400], 3 / 2, 'cover')
+  await webp(await sectionPhoto(), 'batch-57-collage', [800, 1600, 2400], { aspect: 3 / 2, fit: 'cover' })
 
-  // Gallery: banners, then posters. (7) and (9) are left out on purpose.
-  for (const n of [2, 15]) await webp(await load(asset(n)), `banner-${n}`, [800, 1600])
-  for (const n of [3, 5, 6, 8, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20]) {
-    await webp(await load(asset(n)), `poster-${n}`, [600])
+  // Campus photos
+  await webp(await load(src('photo-campus-building.jpeg')), 'campus-building', [800, 1600], { quality: 72 })
+
+  // Gallery: banners, then posters. poster-rooster and poster-coming-soon-copy are left out on purpose.
+  for (const name of ['banner-farewell-party-2022-26', 'banner-farewell-party-2027']) {
+    await webp(await load(src(`${name}.jpeg`)), name, [800, 1600])
   }
+  const posters = [
+    'poster-farewell-party-2022-26-square',
+    'poster-note-to-self',
+    'poster-breaking-news',
+    'poster-coming-soon',
+    'poster-registration-going-on',
+    'poster-curtain-reveal',
+    'poster-warning-signs',
+    'poster-time-to-move-on',
+    'poster-9-january',
+    'poster-cse57-2027-square',
+    'poster-cse57-campus-square',
+    'poster-farewell-party-2027-square',
+    'poster-coming-soon-ribbon',
+    'poster-farewell-party-green',
+  ]
+  for (const name of posters) await webp(await load(src(`${name}.jpeg`)), name, [600])
 
   // Link preview image (JPEG for Facebook)
-  await sharp(asset(2))
+  await sharp(src('banner-farewell-party-2022-26.jpeg'))
     .resize(1200, 630, { fit: 'cover', position: 'right' })
     .jpeg({ quality: 85, mozjpeg: true })
     .toFile(path.join('public', 'og-image.jpg'))

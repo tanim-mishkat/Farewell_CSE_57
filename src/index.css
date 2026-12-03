@@ -209,44 +209,74 @@
   .btn:active {
     scale: 0.98;
   }
+  .btn > svg {
+    transition: translate 200ms var(--ease-out-expo);
+  }
+  .btn:hover > svg {
+    translate: 3px 0;
+  }
   .btn-primary {
     background: var(--color-blue);
     color: var(--color-white);
   }
   .btn-primary:hover {
-    background: var(--color-ink);
-  }
-  .btn-ghost {
-    border-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
+    background: var(--color-yellow);
     color: var(--color-ink);
   }
-  .btn-ghost:hover {
+  /* Outline button on light backgrounds */
+  .btn-outline {
     border-color: var(--color-ink);
-    background: var(--color-white);
+    color: var(--color-ink);
+  }
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: var(--color-white);
   }
   .btn-ink {
     background: var(--color-ink);
     color: var(--color-white);
   }
   .btn-ink:hover {
-    background: var(--color-blue);
+    background: var(--color-yellow);
+    color: var(--color-ink);
   }
   .btn-yellow {
+    border-color: var(--color-ink);
     background: var(--color-yellow);
     color: var(--color-ink);
   }
   .btn-yellow:hover {
     background: var(--color-white);
   }
-  /* Outline button on dark backgrounds */
-  .btn-light {
-    border-color: color-mix(in srgb, var(--color-white) 40%, transparent);
+  /* Text link that is a call to action */
+  .link {
+    color: var(--color-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition:
+      color 200ms,
+      text-decoration-color 200ms;
+  }
+  .link:hover {
+    color: var(--color-ink);
+  }
+  .on-dark .link,
+  .on-blue .link {
     color: var(--color-white);
   }
-  .btn-light:hover {
-    border-color: var(--color-white);
-    background: var(--color-white);
+  .on-dark .link:hover,
+  .on-blue .link:hover {
+    color: var(--color-yellow);
+    text-decoration-color: var(--color-yellow);
+  }
+  .on-light .link {
+    color: var(--color-blue);
+  }
+  .on-light .link:hover {
     color: var(--color-ink);
+    text-decoration-color: currentColor;
   }
 
   /* Values still waiting on organisers, e.g. {phone} */
@@ -271,18 +301,6 @@
   .halftone {
     background-image: radial-gradient(circle, currentColor 1.4px, transparent 1.6px);
     background-size: 16px 16px;
-  }
-
-  /* The campus drawing, inverted into faint light lines on dark sections */
-  .ghost-art {
-    filter: invert(1) grayscale(1);
-    mix-blend-mode: screen;
-    opacity: 0.09;
-    pointer-events: none;
-    user-select: none;
-  }
-  .ghost-art.is-strong {
-    opacity: 0.2;
   }
 
   .skip-link {
@@ -315,23 +333,6 @@
   background: color-mix(in srgb, var(--color-paper) 94%, transparent);
   border-color: color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
-/* Over the dark hero: light logo and text until the first scroll */
-.site-header:not([data-scrolled='true']) {
-  color: var(--color-white);
-}
-.site-header:not([data-scrolled='true']) :focus-visible {
-  outline-color: var(--color-yellow);
-}
-.site-header .logo-light,
-.site-header:not([data-scrolled='true']) .logo-dark {
-  display: none;
-}
-.site-header:not([data-scrolled='true']) .logo-light {
-  display: block;
-}
-.site-header:not([data-scrolled='true']) .nav-link:hover {
-  color: var(--color-yellow);
-}
 
 /* Hero title: "Commit" sits on a yellow block that sweeps in */
 .commit-chip {
@@ -349,9 +350,9 @@
   background: var(--color-yellow);
   transform-origin: left;
 }
-.hero-title .hw-mask {
-  padding: 0 0.08em 0.1em;
-  margin: 0 -0.08em -0.1em;
+/* Split letters lose kerning; with it off for the whole title, revert() moves nothing */
+.hero-title {
+  font-kerning: none;
 }
 .footer-title .word-mask,
 .reveal-lines .rl-mask {
@@ -492,16 +493,36 @@
   transform: scale(1.15);
 }
 
-/* Section photo and bus cards fade in when they change */
-.photo-in {
-  animation: photo-in 700ms var(--ease-out-expo) both;
-}
-@keyframes photo-in {
-  from {
-    opacity: 0;
-    transform: scale(1.025);
+/* Kit row: GSAP pins it and slides the track. Under reduced motion it scrolls by hand with snap.
+   The first card lines up with the .shell content edge; the track padding keeps the same gap at the end. */
+.kit-viewport {
+  --kit-pad: 1.25rem;
+  --kit-edge: max(var(--kit-pad), calc((100% - 82rem) / 2 + var(--kit-pad)));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--kit-edge);
+  @media (width >= 48rem) {
+    --kit-pad: 2.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    overflow-x: clip;
+    scroll-snap-type: none;
   }
 }
+.kit-track {
+  padding-inline: var(--kit-edge);
+}
+
+/* Giant faint section letter behind the section photos. A fill, not an outline: a stroke on the variable
+   font draws its overlapping contours (lines through E and G). */
+.section-letter {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 110%;
+  line-height: 0.8;
+  color: color-mix(in srgb, var(--color-ink) 5%, transparent);
+}
+
 .rise-in {
   animation: rise-in 650ms var(--ease-out-expo) both;
 }
@@ -520,7 +541,6 @@
   .digit-out {
     display: none;
   }
-  .photo-in,
   .rise-in {
     animation: none;
   }
@@ -531,16 +551,11 @@
     transform: none !important;
   }
   /* Rows that loop on their own scroll sideways by hand instead. */
-  .kit-track {
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory !important;
-  }
   .ticker-track > ul[aria-hidden='true'],
   .loop-copy {
     display: none;
   }
   .loop-row,
-  .kit-viewport,
   .numbers-viewport {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -550,12 +565,6 @@
 /* Still rows on phones: keep the first card off the screen edge. */
 @media (prefers-reduced-motion: reduce) and (width < 48rem) {
   .numbers-viewport {
-    padding-inline: 1.25rem;
-    scroll-padding-inline: 1.25rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) and (width < 64rem) {
-  .kit-viewport {
     padding-inline: 1.25rem;
     scroll-padding-inline: 1.25rem;
   }

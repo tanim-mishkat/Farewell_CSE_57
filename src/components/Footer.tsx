@@ -14,7 +14,7 @@ import { Value } from './Value'
 const heading = 'font-mono text-xs text-periwinkle-light'
 
 export function Footer({ open }: { open: boolean }) {
-  const { event, registration, crs, socials, credit, images } = site
+  const { event, registration, crs, socials, department, credit, images } = site
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
@@ -37,7 +37,6 @@ export function Footer({ open }: { open: boolean }) {
 
   return (
     <footer id="footer" ref={root} className="on-dark relative isolate overflow-hidden bg-night text-white">
-      <Picture image={images.campus} sizes="80rem" className="ghost-art hidden md:block absolute top-24 right-[-12rem] -z-10 w-[80rem] max-w-none" />
       <div className="shell pt-28 pb-10 md:pt-40">
         <p className="kicker" aria-hidden="true">
           git push origin farewell
@@ -64,7 +63,7 @@ export function Footer({ open }: { open: boolean }) {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 font-semibold underline underline-offset-4 hover:text-yellow"
+                    className="link inline-flex items-center gap-2.5"
                   >
                     <FacebookIcon />
                     {s.label}
@@ -108,7 +107,12 @@ export function Footer({ open }: { open: boolean }) {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/60">
+        <div className="mt-20 flex flex-col gap-5 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between md:gap-10">
+          <Picture image={images.muLogo} sizes="(min-width: 48rem) 12rem, 9rem" className="h-10 w-auto self-start md:h-14" />
+          <p className="text-sm text-white/70">{department}</p>
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm text-white/60">
           <p>{credit}</p>
           <p className="font-mono">HEAD -&gt; main</p>
         </div>

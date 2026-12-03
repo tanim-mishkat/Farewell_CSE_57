@@ -30,10 +30,10 @@ const img = (name: string, widths: number[], width: number, height: number, alt:
   height,
   alt,
 })
-const poster = (n: number, alt: string, square = false) => img(`poster-${n}`, [600], 600, square ? 600 : 800, alt)
+const poster = (name: string, alt: string, square = false) => img(name, [600], 600, square ? 600 : 800, alt)
 const member = (name: string, section: string): Member => ({ name, section: `57${section}` })
 // Stand-in for every section until the real group photos arrive.
-const sectionPhoto = img('section-photo-sample', [800, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
+const sectionPhoto = img('batch-57-collage', [800, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
 
 export const site = {
   meta: {
@@ -61,7 +61,7 @@ export const site = {
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Metropolitan+University+Sylhet',
   },
 
-  intro: { title: 'Farewell Programme', hint: 'Tap to open' },
+  intro: { hint: 'Tap to open' },
 
   // Who it is for and why it matters. Date, place and fee have their own sections.
   about: {
@@ -110,10 +110,10 @@ export const site = {
 
   kit: {
     items: [
-      { name: 'Custom T-shirt, for signing', image: img('kit-tshirt', [700, 1400], 1400, 743, 'White CSE 57 T-shirt, front and back, with the logo and campus print.') },
-      { name: 'Water bottle', image: img('kit-bottle', [400, 800], 800, 1000, 'White water bottle with the CSE 57 logo.') },
-      { name: 'Keychain', image: img('kit-keychain', [400, 800], 800, 1000, 'Round keychain with the CSE 57 logo.') },
-      { name: 'Photo frame', image: img('kit-frame', [400, 800], 800, 1000, 'Photo frame with the CSE 57 logo inside.'), note: 'Sample image' },
+      { name: 'Custom T-shirt, for signing', image: img('kit-tshirt', [700, 1200], 1200, 636, 'White CSE 57 T-shirt, front and back, with the logo and campus print.') },
+      { name: 'Water bottle', image: img('kit-bottle', [400, 520], 520, 650, 'White water bottle with the CSE 57 logo.') },
+      { name: 'Keychain', image: img('kit-keychain', [400, 520], 520, 650, 'Round keychain with the CSE 57 logo.') },
+      { name: 'Photo frame', image: img('kit-photo-frame', [400, 800], 800, 1000, 'Photo frame with the CSE 57 logo inside.'), note: 'Sample image' },
     ],
     extras: 'Chocolates and other souvenirs',
     lead: 'Every registration comes with this farewell kit, plus chocolates and other souvenirs.',
@@ -174,24 +174,24 @@ export const site = {
   gallery: {
     lead: 'Posters from the farewell campaign.',
     banners: [
-      img('banner-2', [800, 1600], 1600, 600, 'Banner: Farewell Party, The Last Commit, 2022-26, CSE 57, with the campus and a university bus.'),
-      img('banner-15', [800, 1600], 1600, 600, 'Banner: Farewell Party 2027, CSE 57, with the campus and a university bus.'),
+      img('banner-farewell-party-2022-26', [800, 1600], 1600, 600, 'Banner: Farewell Party, The Last Commit, 2022-26, CSE 57, with the campus and a university bus.'),
+      img('banner-farewell-party-2027', [800, 1600], 1600, 600, 'Banner: Farewell Party 2027, CSE 57, with the campus and a university bus.'),
     ],
     posters: [
-      poster(3, 'Sticker: Farewell Party, The Last Commit, 2022-26, Metropolitan University CSE 57.', true),
-      poster(8, 'Poster: Farewell Party, The Last Commit, coming soon.'),
-      poster(19, 'Poster: Farewell Party, coming soon.'),
-      poster(14, 'Poster: Farewell Party, The Last Commit, 9 January.'),
-      poster(10, 'Poster: Attention please. Registration going on. Join us.'),
-      poster(12, 'Poster: two warning signs. Farewell mode on. Mental health off.'),
-      poster(13, 'Poster: farewell sign, time to move on.'),
-      poster(5, 'Poster: a note to self that says do not quit.'),
-      poster(6, 'Poster in Bangla: breaking news, the whole of Batch 57 is waiting for news about the farewell.'),
-      poster(11, 'Poster: stage curtains opening on the farewell poster and the campus.'),
-      poster(16, 'Poster: Farewell Party 2027 with the CSE 57 logo, campus and bus.', true),
-      poster(18, 'Sticker: Farewell Party 2027, Metropolitan University CSE 57.', true),
-      poster(17, 'The CSE 57 logo with the campus building and a university bus.', true),
-      poster(20, 'Poster: Farewell Party in green, with the CSE 57 logo, campus and bus.'),
+      poster('poster-farewell-party-2022-26-square', 'Sticker: Farewell Party, The Last Commit, 2022-26, Metropolitan University CSE 57.', true),
+      poster('poster-coming-soon', 'Poster: Farewell Party, The Last Commit, coming soon.'),
+      poster('poster-coming-soon-ribbon', 'Poster: Farewell Party, coming soon.'),
+      poster('poster-9-january', 'Poster: Farewell Party, The Last Commit, 9 January.'),
+      poster('poster-registration-going-on', 'Poster: Attention please. Registration going on. Join us.'),
+      poster('poster-warning-signs', 'Poster: two warning signs. Farewell mode on. Mental health off.'),
+      poster('poster-time-to-move-on', 'Poster: farewell sign, time to move on.'),
+      poster('poster-note-to-self', 'Poster: a note to self that says do not quit.'),
+      poster('poster-breaking-news', 'Poster in Bangla: breaking news, the whole of Batch 57 is waiting for news about the farewell.'),
+      poster('poster-curtain-reveal', 'Poster: stage curtains opening on the farewell poster and the campus.'),
+      poster('poster-cse57-2027-square', 'Poster: Farewell Party 2027 with the CSE 57 logo, campus and bus.', true),
+      poster('poster-farewell-party-2027-square', 'Sticker: Farewell Party 2027, Metropolitan University CSE 57.', true),
+      poster('poster-cse57-campus-square', 'The CSE 57 logo with the campus building and a university bus.', true),
+      poster('poster-farewell-party-green', 'Poster: Farewell Party in green, with the CSE 57 logo, campus and bus.'),
     ],
   },
 
@@ -297,17 +297,18 @@ export const site = {
     },
   ],
 
+  department: 'Department of CSE, Metropolitan University, Sylhet',
   credit: 'Built by CSE 57',
 
   images: {
-    logo: img('logo', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
-    logoLight: img('logo-light', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
-    logoInk: img('logo-ink', [640, 960, 1280], 1280, 287, 'CSE 57, Metropolitan University'),
+    logo: img('logo-cse57', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
+    // Decorative: the department line next to it names the university.
+    muLogo: img('mu-logo-white', [480, 960], 960, 282, ''),
     campus: {
-      ...img('campus', [1280, 2560], 2560, 814, 'Drawing of the Metropolitan University building with a university bus in front.'),
+      ...img('campus-drawing', [1280, 2304], 2304, 733, 'Drawing of the Metropolitan University building with a university bus in front.'),
       sizes: '(min-width: 76rem) 70rem, 100vw',
     },
-    bus: img('bus', [640, 1280], 1280, 471, 'Drawing of a Metropolitan University bus.'),
-    sticker: img('sticker', [360, 720], 720, 635, 'Farewell Party sticker: The Last Commit, 2022-26, Metropolitan University CSE 57.'),
+    campusBuilding: img('campus-building', [800, 1600], 1600, 947, 'Metropolitan University campus building'),
+    sticker: img('farewell-sticker', [360, 720, 1080], 1080, 952, 'Farewell Party sticker: The Last Commit, 2022-26, Metropolitan University CSE 57.'),
   },
 } satisfies Site

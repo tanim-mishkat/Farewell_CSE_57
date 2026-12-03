@@ -1,0 +1,34 @@
+# assets
+
+Original source images. Never edit or delete them. `npm run images` (`scripts/optimize-images.mjs`) makes the web copies in `public/images/`.
+
+Names say what each file is. The prefix gives the group: `art-`, `banner-`, `brand-`, `kit-`, `photo-`, `poster-`. Keep this pattern for new files.
+
+## Organiser artwork
+| File | What it is | Used for |
+|---|---|---|
+| `art-campus-bus-drawing.jpeg` | Campus building and university bus drawing | Hero (in colour) |
+| `art-farewell-party-sticker.jpeg` | "Farewell Party, The Last Commit" sticker | Intro and About |
+| `art-cse57-campus-lockup.jpeg` | CSE 57 logo under the campus and bus | Photo frame kit mockup |
+| `art-cse57-campus-lockup-cap-left.jpeg` | Same, graduation cap on the left | Not used |
+| `art-cse57-campus-lockup-cap-top.jpeg` | Same, graduation cap on top | Not used |
+| `banner-farewell-party-2022-26.jpeg` | Wide banner, 2022-26 | Gallery; link preview image (`og-image.jpg`) |
+| `banner-farewell-party-2027.jpeg` | Wide banner, 2027 | Gallery |
+| `brand-cse57-logo.jpeg` | CSE 57 logo | Header logo; favicons |
+| `kit-tshirt.jpeg` | T-shirt, front and back (final print, with cap) | Kit |
+| `kit-tshirt-no-cap.jpeg` | Earlier T-shirt version without the cap | Not used |
+| `kit-bottle-and-keychain.jpeg` | Water bottle and keychain on one sheet | Kit (cut in two) |
+| `photo-batch-57-collage.jpeg` | Batch 57 collage | Section by section (sample for every section) |
+| `poster-*.jpeg` | Announcement posters, named by their message | Gallery |
+| `poster-rooster.jpeg` | Poster with a cartoon rooster | Not used (looks like a known character) |
+| `poster-coming-soon-copy.jpeg` | Exact copy of `poster-coming-soon.jpeg` | Not used |
+
+## Downloaded (owner's request, 2026-12-03)
+Owned by Metropolitan University, from its official website.
+
+| File | Source | Used for |
+|---|---|---|
+| `brand-mu-logo-white.png` | https://metrouni.edu.bd/frontend/logo/logo_white.png | Footer sign-off |
+| `photo-campus-building.jpeg` | https://metrouni.edu.bd/uploads/2023/05/MU-Building.jpg | Venue |
+
+No photos of people, except ones the owner supplies (owner decision, 2026-12-03).

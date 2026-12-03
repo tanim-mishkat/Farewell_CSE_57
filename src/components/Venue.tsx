@@ -68,14 +68,14 @@ export function Venue() {
   ]
   const [active, setActive] = useState(0)
 
-  // The bus drawing drifts with scroll; the route panel rises in once.
+  // The campus photo drifts with scroll; the route panel rises in once.
   useGSAP(
     () => {
       if (!near) return
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
         gsap.from('.bus-panel', { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.bus-panel', start: 'top 88%', once: true } })
-        gsap.fromTo('.venue-bus', { xPercent: -12 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.venue-bus', start: 'top bottom', end: 'bottom top', scrub: true } })
+        gsap.fromTo('.venue-photo', { xPercent: -4 }, { xPercent: 4, ease: 'none', scrollTrigger: { trigger: '.venue-photo', start: 'top bottom', end: 'bottom top', scrub: true } })
       })
     },
     { scope: root, dependencies: [near] },
@@ -99,7 +99,7 @@ export function Venue() {
             </MagneticLink>
           </div>
           <div className="tile overflow-hidden rounded-[1.75rem] lg:col-span-6">
-            <Picture image={images.bus} sizes="(min-width: 64rem) 38rem, 92vw" className="venue-bus block w-full scale-110" />
+            <Picture image={images.campusBuilding} sizes="(min-width: 64rem) 42rem, 92vw" className="venue-photo block aspect-[4/3] w-full scale-110 object-cover" />
           </div>
         </div>
 
@@ -112,7 +112,7 @@ export function Venue() {
                 {!isPlaceholder(buses.updatesUrl) && (
                   <>
                     {' '}
-                    <a href={buses.updatesUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue underline underline-offset-4 hover:text-ink">
+                    <a href={buses.updatesUrl} target="_blank" rel="noopener noreferrer" className="link">
                       Check the Facebook page for updates
                     </a>
                     .

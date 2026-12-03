@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0F0F38" />
+    <meta name="theme-color" content="#E2EDFF" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -14,16 +14,16 @@
     </style>
     <script>
       // When the intro will play (same rule and key as INTRO_KEY in src/App.tsx), paint its yellow and
-      // fetch its logo before the app loads. The sizes match LOGO_SIZES in src/components/Intro.tsx.
+      // fetch its sticker before the app loads. The sizes match STICKER_SIZES in src/components/Intro.tsx.
       try {
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('tlc-intro-seen') !== '1') {
           document.documentElement.classList.add('intro-boot')
-          var logo = document.createElement('link')
-          logo.rel = 'preload'
-          logo.as = 'image'
-          logo.setAttribute('imagesrcset', '/images/logo-ink-640.webp 640w, /images/logo-ink-960.webp 960w, /images/logo-ink-1280.webp 1280w')
-          logo.setAttribute('imagesizes', '(min-width: 66rem) 58rem, 88vw')
-          document.head.appendChild(logo)
+          var sticker = document.createElement('link')
+          sticker.rel = 'preload'
+          sticker.as = 'image'
+          sticker.setAttribute('imagesrcset', '/images/farewell-sticker-360.webp 360w, /images/farewell-sticker-720.webp 720w, /images/farewell-sticker-1080.webp 1080w')
+          sticker.setAttribute('imagesizes', '(min-width: 40rem) 30rem, 76vw')
+          document.head.appendChild(sticker)
         }
       } catch (e) {}
     </script>
