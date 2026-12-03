@@ -2,17 +2,15 @@
 
 The Last Commit is the farewell programme website for CSE Batch 57, Sections A to G, Department of CSE, Metropolitan University, Sylhet.
 
-It is a static site with no backend. Organisers handle registration and payment through the payment numbers and the Google Form.
+It is a static site with no backend. The site shows the facts and links to the Google Form. Organisers handle registration and payment.
 
 Live site: https://lastcommit.netlify.app
 
-Every push to `main` on GitHub updates the live site automatically.
-
-Status: the design, content and section layout were approved on 3 December 2026. Changes from here are small fixes and polish, plus organiser content as it arrives.
+Status: the design, content and section layout were approved on 3 December 2026. Changes from here are small fixes, polish and organiser content as it arrives.
 
 ## Run it on your computer
 
-You need Node.js 22 or newer and npm.
+You need Node.js 22. The version is in `.nvmrc`. npm comes with Node.js.
 
 1. Open a terminal in VS Code. Go to Terminal, then New Terminal.
 2. Run `git clone https://github.com/tanim-mishkat/Farewell_CSE_57.git`
@@ -31,49 +29,39 @@ These are the npm scripts in `package.json`.
 | `npm run lint` | Runs ESLint. Warnings count as errors. |
 | `npm run images` | Rebuilds `public/images/` from `assets/`. Run by hand. |
 
-## Edit the content
+## Change text, dates and links
 
-All content is in `src/data/site.ts`. You do not need to change any other file for text, dates or links.
+All text, dates and links are in `src/data/site.ts`. You do not need to change any other file for these.
 
-### Key facts
+| To change | Where in `src/data/site.ts` |
+|---|---|
+| Event date and time | `startsAt`, `endsAt` |
+| Registration fee | `fee` |
+| Registration deadline | `closesAt` |
+| Google Form link | `formUrl` |
+| Confirmed list link | `confirmedListUrl` |
+| Exact spot on campus | `spot` |
+| Programme schedule | `schedule.items` |
+| Bus routes | `buses` |
+| Committee | `committee.teams` |
+| Section CRs and phone numbers | `crs` |
+| FAQ | `faq` |
+| About text | `about` |
+| Scrolling ticker lines | `ticker` |
+| Facebook page | `facebookPage` |
 
-The top of the file has the key facts.
+Notes:
 
-- `startsAt` and `endsAt`: start and end of the programme.
-- `opensAt`: when registration opens.
-- `closesAt`: when registration closes. See the next section.
-- `fee`: the registration fee.
-- `formUrl`: the Google Form link.
-- `confirmedListUrl`: the organisers' Google Sheet of confirmed payments. `confirmedNote` is the sentence shown with it.
-- `facebookPage`: the Facebook page for updates.
-- `spot`: the exact place on campus.
+- Dates are ISO strings, for example `'2027-01-09T11:00:00+06:00'`. The `+06:00` part means Bangladesh time. The site always shows Dhaka time.
+- A value written as `{Like this}` is a placeholder. The page shows it in a dashed "to fill" style, and hides copy buttons and links for it. To fill it, replace the whole string, braces included.
+- To mark a key detail, wrap it in double asterisks, for example `**Everyone is welcome.**`. The page shows it with a yellow marker. Use one or two per paragraph. Use it only in About paragraphs, Register steps, the confirmed list note, the bus note and FAQ answers. Do not use it in headings, the schedule, the kit list, the ticker or `about` statement.
+- Each bus lists its stops in travel order. `'Campus'` is the last stop on a bus to campus, and the first stop on a return bus.
 
-Dates are ISO strings, for example `'2027-01-09T11:00:00+06:00'`. The `+06:00` part means Bangladesh time. The site always shows Dhaka time.
-
-### Placeholders
-
-A value written as `{Like this}` is a placeholder.
-
-- The page shows it in a dashed "to fill" style.
-- Copy buttons and links are hidden for it.
-- To fill it, replace the whole string, braces included.
-
-These values are still placeholder or not final:
+These values are still placeholders or not final:
 
 1. Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
 2. Section photos: all seven sections use one sample image. See "Replace the section photos" below.
 3. Guests: the FAQ ("Who can join?" and the fee answer) says registration and the fee are for CSE Batch 57 students. The organisers have not confirmed this yet.
-
-Other content to know about:
-
-- About: `about.statement` (one large opening line) and `about.paragraphs` (two short paragraphs).
-- Ticker: `site.ticker`, the short lines that scroll.
-- Schedule: `schedule.items`. Add `detail` to an item for a short second line.
-- Section photos: `sectionPhotos`, with `lead` and one item per section (`image` and `note`).
-- Committee: `committee.teams`, one entry per team, with each member's name and section. The site shows no committee phone numbers.
-- Section CRs: `crs`, one row per section. Phone numbers become tap-to-call links.
-- Socials: `socials` has one entry, the Facebook page.
-- Bus routes: each bus lists its stops in travel order, with `'Campus'` as the last stop (to campus) or the first stop (return).
 
 After you edit:
 
@@ -103,31 +91,33 @@ Then commit and push to `main`. Netlify updates the live site.
 
 Registration closes on its own at `closesAt`. You do not need to push anything on the day.
 
-## Add or replace images
+## Change images
 
-Original images are in `assets/`. Never edit or delete them. The names say what each file is; see `assets/README.md`.
+Original images are in `assets/`. Never edit or delete them. The file names say what each file is. `assets/README.md` lists every file.
 
-Optimised WebP copies are in `public/images/`. The `npm run images` command makes them. It is not part of `npm run build`, so run it by hand.
+Optimised WebP copies are in `public/images/`. The site uses these copies.
+
+`npm run images` makes the copies from the originals. Run it by hand after you add or change an original. It is not part of `npm run build`. The script stops with an error if a width would be bigger than the original image. If that happens, lower the width in the script and in `src/data/site.ts`.
+
+Each file name starts with a group prefix: `art-`, `banner-`, `brand-`, `kit-`, `photo-` or `poster-`. Keep this pattern for new files.
 
 ### Replace an image
 
-1. Put the new file in `assets/`.
-2. In `scripts/optimize-images.mjs`, update the matching line. Files are referenced by name, so change the name, and the crop if needed.
+1. Add the new original to `assets/`. Give it the right prefix, and list it in `assets/README.md`.
+2. In `scripts/optimize-images.mjs`, change the line for the old file so it points to the new file name.
 3. Run `npm run images`.
-4. If the size changed, update `width`, `height` and `alt` in `src/data/site.ts`.
+4. If the size changed, update `width`, `height` and `alt` for that image in `src/data/site.ts`.
 5. Run `npm run dev` and check the page.
 
-The script stops with an error if a width would enlarge the source. Lower the width in the script and in `site.ts`.
-
 The photo frame image is a placeholder drawn by the script (`frameMockup`). To use a real photo, replace that line in the script with the new file.
-
-The script makes the header logo cut-out on a transparent background (`logo-cse57`, from `brand-cse57-logo.jpeg`) and removes a small grey mark from the university logo's web copy.
 
 ### Add a gallery poster
 
 1. Add the poster's file name to the `posters` list in `scripts/optimize-images.mjs`.
 2. Add a `poster('file-name', alt, square?)` line to `site.gallery.posters` in `src/data/site.ts`. The alt text must say what the poster reads.
 3. Run `npm run images`, then check the page with `npm run dev`.
+
+Posters are 600 px wide. They are tall (3:4) or square.
 
 ### Replace the section photos
 
@@ -137,18 +127,23 @@ The sample is `assets/photo-batch-57-collage.jpeg`, with outputs `batch-57-colla
 
 To use a real photo for each section:
 
-1. Add one file per section to `assets/`, for example `photo-section-a.jpeg` to `photo-section-g.jpeg`, at least 2400 px wide.
+1. Add one file per section to `assets/`, for example `photo-section-a.jpeg` to `photo-section-g.jpeg`. Each should be at least 2400 px wide. The script crops it to 3:2.
 2. In `scripts/optimize-images.mjs`, add a line for each file, as the `sectionPhoto()` step does.
 3. Run `npm run images`.
 4. In `sectionPhotos.items` in `src/data/site.ts`, set each item's `image` and remove `note: 'Sample image'`.
 
-## Deploy to Netlify
+### Change a logo
 
-The site is live at https://lastcommit.netlify.app. The Netlify project `lastcommit` is connected to this GitHub repo.
+- The CSE 57 logo comes from `assets/brand-cse57-logo.jpeg`. The script makes the ink logo (header and intro), the white logo (phone menu and footer) and the favicons from it. To use a new logo, add the new original with the `brand-` prefix, point every `brand-cse57-logo.jpeg` line in the script to it (search the script for the file name), then run `npm run images`.
+- The university logo comes from `assets/brand-mu-logo.svg`. The script makes the footer copy from it: the English part only, recoloured for the dark footer (navy to white, grey to light periwinkle, red kept).
 
-**Every push to `main` deploys automatically.** Netlify runs `npm run build` and publishes `dist/`. There is nothing else to do.
+## Publish
+
+**Every push to `main` deploys automatically.** Netlify runs `npm run build` and publishes `dist/`. This takes about a minute. There is nothing else to do.
 
 To check a deploy, open the project in Netlify and look at Deploys.
+
+After you change the link or the image, paste the URL in the Facebook Sharing Debugger at https://developers.facebook.com/tools/debug/. Click "Scrape Again".
 
 ### Set it up again (only if the project is ever deleted)
 
@@ -164,16 +159,17 @@ To check a deploy, open the project in Netlify and look at Deploys.
 3. Set `site.meta.url` in `src/data/site.ts` to the new address, for example `https://example.com`.
 4. Push to `main`. Link previews and search results then use the new address.
 
-### Facebook preview
-
-After you change the link or the image, paste the URL in the Facebook Sharing Debugger at https://developers.facebook.com/tools/debug/. Click "Scrape Again".
-
 ## How the page looks and moves
 
 - Fonts: Mona Sans for titles and text, Instrument Serif italic for a few accent words, Geist Mono for the small `cd ./about` style labels.
-- Colours come from the posters and the CSE57 logo. The page is dark navy. The ticker, numbers, schedule, gallery and footer sit on it directly. The hero is light blue. The other sections are coloured cards with rounded tops.
+- Colours come from the posters and the CSE 57 logo. The page is dark navy. The ticker, numbers, schedule, gallery and footer sit on it directly. The hero is light blue. The other sections are coloured cards with rounded tops.
+- Venue, Committee and FAQ have soft colour washes that drift slowly. Committee is a blue card with a faint drawing of the campus at the bottom.
+- Key details have a yellow marker.
+- On a computer, the menu links sit in the header. On a phone, the menu button opens a full-screen menu. It has numbered links, and a Register button while registration is open.
+- A round yellow back-to-top button appears at the bottom right after the first screen.
+- The footer stays dark to the end. It shows the CSE 57 logo, "Built by CSE 57" and the department line, then the English university logo at full width.
 - Motion uses GSAP and Lenis (smooth scrolling). The hero background is a small WebGL animation of wavy lines.
-- The ticker and poster rows pause when the mouse is over them. On phones, the numbers row pauses while you press and hold it. The kit row slides sideways as you scroll, on every screen size.
+- The ticker and poster rows pause when the mouse is over them. On phones, the numbers row pauses while you press and hold it. The kit row slides sideways as you scroll, on every screen size. The washes stop moving when their section is off screen.
 - There are no pause buttons.
 - People who turn on "reduce motion" on their phone or computer get a still page. Reduced motion stops all motion.
 - The intro shows once per browser session. A yellow screen with moving white lines shows the farewell sticker on a white card. A tap (or about 5 seconds) sends a sword slash across the middle, and the screen splits to show the page. Only a tap plays the swish sound, because browsers block sound until you tap. Escape skips the intro.
@@ -189,16 +185,20 @@ public/images/                Optimised WebP images, made by npm run images.
 scripts/optimize-images.mjs   Image pipeline.
 src/data/site.ts              All content.
 src/data/types.ts             Content types.
-src/components/               One component per section.
+src/components/               One component per section, plus Flow (washes), Rich (key details),
+                              MobileMenu (phone menu) and BackToTop.
 src/components/fx/            The WebGL wave-line shader (hero and intro).
 src/lib/                      Helpers: formatting, event phase, placeholders, GSAP setup, press-and-hold and tab keys, intro sound.
 src/hooks/                    React hooks: smooth scroll, lazy animation setup, clock.
 src/index.css                 Style tokens and animations.
 vite.config.ts                Build config. Adds SEO and link-preview tags.
+README.md                     This file.
 HANDOVER.md                   Current status and next steps.
 CLAUDE.md                     Project rules.
+CONTRIBUTING.md               How to help with the site.
+AGENTS.md                     Pointer for other AI agents.
 ```
 
-## For the next developer
+## Working with others
 
-Read `HANDOVER.md` first. It has the current status, next steps, the organiser facts, every decision with its reason, the architecture, lessons learned and how to verify a change. Then read `CLAUDE.md` for the project rules.
+To help with the site, read `CONTRIBUTING.md`. `HANDOVER.md` has the current status and next steps. `CLAUDE.md` has the project rules.

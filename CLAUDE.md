@@ -37,24 +37,24 @@ All scripts must stay cross-platform (the owner uses Windows). Use plain Node, n
 - **Motion**: plugins registered once in `src/lib/gsap.ts`; smooth scroll in `src/hooks/useSmoothScroll.ts`; hero shader in `src/components/fx/WaveField.tsx`.
 
 ## Assets rule
-Never edit or delete the originals in `assets/`. Names are descriptive, with a group prefix (`art-`, `banner-`, `brand-`, `kit-`, `photo-`, `poster-`); keep the pattern for new files and list them in `assets/README.md`. Make optimised copies with the image script. No photos of people unless the owner supplies them.
+Never edit or delete the originals in `assets/`. Names are descriptive, with a group prefix (`art-`, `banner-`, `brand-`, `kit-`, `photo-`, `poster-`); keep the pattern for new files and list them in `assets/README.md`. Make optimised copies with the image script. No photos of people unless the owner supplies them. Gallery images switch to eager once the gallery is near (`useNearView`), because lazy images in an overflow-clipped row never load until they enter the clip.
 
 ## Facts
 - Never invent facts. Use only what the organisers gave (see HANDOVER.md, "Source of truth"). If something is unknown, use a `{placeholder}` or leave the section out.
 - If a source contradicts itself (two numbers for one person), do not pick one: use a `{placeholder}`, add a row to "Waiting on organisers", and tell the owner.
 - Dates are ISO strings with `+06:00`, always shown in Asia/Dhaka time.
-- One home per fact. Each fact appears in one section only: date, time and venue in the hero; exact spot and buses in Venue; fee and deadline in Register (the Numbers band also shows the fee as a stat). The FAQ may answer anything. Deliberate echoes: the footer sign-off names the date and, next to the university logo, the department, university and city; Venue names the campus. Do not repeat them anywhere else.
+- One home per fact. Each fact appears in one section only: date, time and venue in the hero; exact spot and buses in Venue; fee and deadline in Register (the Numbers band also shows the fee as a stat). The FAQ may answer anything. Deliberate echoes: the footer names the date and the sign-off row names the department, university and city; Venue names the campus. Do not repeat them anywhere else.
 - The Facebook page is the only social channel. No group, no Instagram.
 
 ## Design rules (short)
 Approved and final (owner, 2026-12-03): premium, smooth, award-level feel, with more colour. No plain white page background. The rules below describe the approved site; keep them.
 - Palette, from the posters and logo (paper is a warm neutral for light cards): ink `#16164A`, night `#0F0F38`, blue `#014EB8`, periwinkle `#4B6DCE` (light `#A9B9F2` for small text on night), yellow `#FECD06`, paper `#F6F3EC`, sky `#E2EDFF`, slate `#55566C`. Yellow is never text on light backgrounds. Butter, mist, lilac and green were removed.
-- The page is night. Night sections (ticker, numbers, schedule, gallery, footer) are the page itself; the coloured sections are cards with rounded tops (`card-top`). Committee continues the Venue card. Section order and colours: Hero sky, Ticker night, About yellow, Numbers night, Included paper, Register blue, Schedule night, Batch paper, Gallery night, Venue sky, Committee sky, FAQ paper, Footer night.
-- The hero is sky (light blue) and centred, with ink text and the campus drawing in full colour. The header is ink over the hero and turns to a paper bar after the first scroll.
+- The page is night. Night sections (ticker, numbers, schedule, gallery, footer) are the page itself; the coloured sections are cards with rounded tops (`card-top`). Section order and colours: Hero sky, Ticker night, About yellow, Numbers night, Included paper, Register blue, Schedule night, Batch paper, Gallery night, Venue sky (wash), Committee blue (own card, wash, negative campus drawing), FAQ paper (wash), Footer night, all the way down: the sign-off row (white CSE 57 logo, "Built by CSE 57", department line), then the English university logo, reversed for night (white, red, periwinkle-light), at full width. No paper panel and no Bangla line (owner, round 4).
+- The hero is sky (light blue) and centred, with ink text and the campus drawing in full colour. The header is ink over the hero and turns to a paper bar after the first scroll. Desktop nav links are pills that turn yellow with ink text on hover (never white text on yellow). Below `lg` (64rem) the logo is centred, the menu button is on the right and there is no Register button. The menu is the full-screen `MobileMenu.tsx` dialog.
 - Buttons: `.btn-yellow` is the primary; `.btn-outline` the secondary; `.btn-primary` and `.btn-ink` turn yellow with ink text on hover; text links use `.link`.
 - Fonts: Mona Sans Variable for display and body (headings weight 600 to 800, tight letter-spacing), Instrument Serif italic (a few accent words only), Geist Mono (git-style labels and lines).
 - Terminal-style kickers (`cd ./about`) above section titles; the git theme stays light.
-- Avoid: glassmorphism, glow, emoji icons, gradient text, heavy shadows. One exception: the intro's sword-slash sparkle (a soft white halo and band), because the owner asked for a "starlight sparkle" and plain white does not show on yellow.
+- Avoid: glassmorphism, glow, emoji icons, gradient text, heavy shadows. Soft colour washes are allowed only through `Flow.tsx` (owner request, round 4). One exception: the intro's sword-slash sparkle (a soft white halo and band), because the owner asked for a "starlight sparkle" and plain white does not show on yellow.
 - One WebGL shader (`fx/WaveField.tsx`). The hero's canvas starts once the title has settled, and pauses off screen. The intro has its own canvas while it runs and releases it at the end. Never add a third.
 
 ## Motion rules
@@ -68,13 +68,16 @@ Approved and final (owner, 2026-12-03): premium, smooth, award-level feel, with 
 - An image with `mix-blend-mode` must be animated itself; a transformed or faded wrapper breaks the blend (white box).
 - No pause buttons. This is an owner decision (2026-12-03) that overrides the earlier WCAG 2.2.2 rule. Do not add them back unless the owner asks. The mitigations: mouse hover pauses the ticker and poster wall, press and hold pauses the numbers marquee, the poster wall stops off screen, and reduced motion stops all motion.
 - CSS marquees: set `--animate-marquee` in an `@theme inline` block (a theme variable that points at another variable does not work per element). Set speed per element with `[--marquee-duration:Ns]`. Each track holds two identical halves; the second is `.loop-copy` (aria-hidden). No padding or gap; use right margins on cards. Under reduced motion the copies hide and the rows scroll by hand.
-- After motion changes, run Lighthouse mobile 3 times and take the median. Baseline (after fine-tune round 3, clean server, quiet machine): performance median 74 (this build ran 73 to 75; the build before it 77 to 83 in the same rounds), accessibility, best practices and SEO 100. Do not let any of them drop; accessibility must stay 100. The owner's Console Ninja extension hooks Vite servers started in the project folder: there, performance reads lower and best practices 96. For a fair A/B, serve both builds from outside it (see HANDOVER.md, Lessons learned).
+- After motion changes, run Lighthouse mobile 3 times and take the median. Baseline (after fine-tune round 4, clean servers, 6 interleaved rounds): performance median 63 (the round-3 build read 68 in the same rounds; 74 when it shipped on a quieter machine), accessibility, best practices and SEO 100. Always compare against the previous build in the same rounds, not against an old number. Do not let any of them drop; accessibility must stay 100. The owner's Console Ninja extension hooks Vite servers started in the project folder: there, performance reads lower and best practices 96. For a fair A/B, serve both builds from outside it (see HANDOVER.md, Lessons learned).
+- `Flow.tsx` (the Venue, Committee and FAQ washes): CSS only, never a canvas. Animate transform only. Runs only while on screen (`data-on`). Static and spread out under reduced motion. Keep the alpha caps in `index.css`: they hold text contrast.
+- Back to top (`BackToTop.tsx`): bottom right, below the menu. It must stay shown at the very bottom of the page, so it compares the scroll position and does not use a range toggle. The footer logo keeps bottom room at every width so the button does not cover it. The free-plan Netlify badge may sit in the same corner; the owner said to ignore it (2026-12-03).
 
 ## Writing rules (short)
 - Simple, common words. Short sentences. One idea per sentence.
 - Descriptive copy is in the third person ("The Last Commit is..."). Never "we" or "our". Instructions may address the reader ("Pay the fee").
 - No slogans, no fluff, no em dashes, no urgency lines.
 - Sentence case. Plain text only (no Unicode bold letters).
+- Key details: wrap one or two per paragraph in `**text**`. `Rich.tsx` (or `Value.tsx`) shows them as a highlight. Use it only in strings those components render. Never mark `meta`, `ticker`, `about.statement`, headings, schedule or kit strings.
 
 ## Session workflow
 - Start with HANDOVER.md ("Start here", then "Next steps" item 1). It also has the organiser facts, decisions, architecture and lessons learned.
