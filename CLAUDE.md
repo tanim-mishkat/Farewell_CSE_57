@@ -6,7 +6,7 @@ Standing rules for every session in this repo. Read `HANDOVER.md` first. Update 
 "The Last Commit", the farewell programme website for CSE Batch 57 (Sections A to G), Department of CSE, Metropolitan University, Sylhet.
 - Live: https://lastcommit.netlify.app (keep this address until the owner buys a custom domain).
 - Readers: batchmates opening the link from Facebook on phones; many are not native English speakers.
-- Phase: **fine-tuning**. The owner approved all design, content and section design on 2026-12-03 (baseline `1829757`). Keep changes small. Do not restructure sections or change the section order, colours, palette, fonts, layouts, intro or approved copy unless the owner asks for that exact change. See HANDOVER.md, "Fine-tuning phase".
+- Phase: **fine-tuning**. The owner approved all design, content and section design on 2026-12-03 (baseline `1829757`; fine-tune rounds 3 and 4 were owner requests and are part of it, so the live site is the target). Keep changes small. Do not restructure sections or change the section order, colours, palette, fonts, layouts, intro or approved copy unless the owner asks for that exact change. See HANDOVER.md, "Fine-tuning phase".
 
 ## Scope
 - Frontend only. A static site. No backend, database, API, serverless functions, auth, CMS or env vars.
@@ -69,6 +69,7 @@ Approved and final (owner, 2026-12-03): premium, smooth, award-level feel, with 
 - No pause buttons. This is an owner decision (2026-12-03) that overrides the earlier WCAG 2.2.2 rule. Do not add them back unless the owner asks. The mitigations: mouse hover pauses the ticker and poster wall, press and hold pauses the numbers marquee, the poster wall stops off screen, and reduced motion stops all motion.
 - CSS marquees: set `--animate-marquee` in an `@theme inline` block (a theme variable that points at another variable does not work per element). Set speed per element with `[--marquee-duration:Ns]`. Each track holds two identical halves; the second is `.loop-copy` (aria-hidden). No padding or gap; use right margins on cards. Under reduced motion the copies hide and the rows scroll by hand.
 - After motion changes, run Lighthouse mobile 3 times and take the median. Baseline (after fine-tune round 4, clean servers, 6 interleaved rounds): performance median 63 (the round-3 build read 68 in the same rounds; 74 when it shipped on a quieter machine), accessibility, best practices and SEO 100. Always compare against the previous build in the same rounds, not against an old number. Do not let any of them drop; accessibility must stay 100. The owner's Console Ninja extension hooks Vite servers started in the project folder: there, performance reads lower and best practices 96. For a fair A/B, serve both builds from outside it (see HANDOVER.md, Lessons learned).
+- The `**` highlight sweeps with `animation-timeline: view()`. Wrap such text on light sections in `overflow-clip`, never `overflow-hidden`: a scroll container captures the timeline and the sweep stops following the page.
 - `Flow.tsx` (the Venue, Committee and FAQ washes): CSS only, never a canvas. Animate transform only. Runs only while on screen (`data-on`). Static and spread out under reduced motion. Keep the alpha caps in `index.css`: they hold text contrast.
 - Back to top (`BackToTop.tsx`): bottom right, below the menu. It must stay shown at the very bottom of the page, so it compares the scroll position and does not use a range toggle. The footer logo keeps bottom room at every width so the button does not cover it. The free-plan Netlify badge may sit in the same corner; the owner said to ignore it (2026-12-03).
 
@@ -89,3 +90,4 @@ Approved and final (owner, 2026-12-03): premium, smooth, award-level feel, with 
 - Small focused components, clear names, no dead or commented-out code.
 - No state libraries or UI kits. GSAP and Lenis are the animation stack; do not add others (no Three.js unless a real 3D need appears).
 - Accessible: semantic HTML, keyboard support, visible focus, alt text, good contrast.
+- Dialogs (the phone menu): while open, make the page siblings `inert` (skip ones already inert) and trap Tab. Restore focus only after `inert` is lifted: `focus()` on an inert element fails silently.

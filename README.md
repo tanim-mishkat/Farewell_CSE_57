@@ -6,7 +6,7 @@ It is a static site with no backend. The site shows the facts and links to the G
 
 Live site: https://lastcommit.netlify.app
 
-Status: the design, content and section layout were approved on 3 December 2026. Changes from here are small fixes, polish and organiser content as it arrives.
+Status: the design, content and section layout were approved on 3 December 2026. The latest polish round went live on 4 December 2026. Changes from here are small fixes, polish and organiser content as it arrives. `HANDOVER.md` has the full status and next steps.
 
 ## Run it on your computer
 
@@ -134,7 +134,7 @@ To use a real photo for each section:
 
 ### Change a logo
 
-- The CSE 57 logo comes from `assets/brand-cse57-logo.jpeg`. The script makes the ink logo (header and intro), the white logo (phone menu and footer) and the favicons from it. To use a new logo, add the new original with the `brand-` prefix, point every `brand-cse57-logo.jpeg` line in the script to it (search the script for the file name), then run `npm run images`.
+- The CSE 57 logo comes from `assets/brand-cse57-logo.jpeg`. The script makes the ink logo (header), the white logo (phone menu and footer) and the favicons from it. To use a new logo, add the new original with the `brand-` prefix, point every `brand-cse57-logo.jpeg` line in the script to it (search the script for the file name), then run `npm run images`.
 - The university logo comes from `assets/brand-mu-logo.svg`. The script makes the footer copy from it: the English part only, recoloured for the dark footer (navy to white, grey to light periwinkle, red kept).
 
 ## Publish
@@ -158,6 +158,7 @@ After you change the link or the image, paste the URL in the Facebook Sharing De
 2. Follow the DNS steps that Netlify shows.
 3. Set `site.meta.url` in `src/data/site.ts` to the new address, for example `https://example.com`.
 4. Push to `main`. Link previews and search results then use the new address.
+5. Check the bottom-right corner of the live site. If the "Powered by Netlify" badge still covers the back-to-top button, see `HANDOVER.md`, Next steps item 2(d).
 
 ## How the page looks and moves
 

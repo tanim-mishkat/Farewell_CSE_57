@@ -48,7 +48,7 @@ Full rules are in `CLAUDE.md`. The main ones:
 
 ## Using an AI coding agent
 
-- Tell your agent: "Read CLAUDE.md, then HANDOVER.md, before changing anything."
+- Tell your agent: "Read CLAUDE.md, then HANDOVER.md, before changing anything. Start at 'Start here' and 'Next steps' item 1 in HANDOVER.md."
 - Claude Code reads `CLAUDE.md` by itself.
 - Other agents read `AGENTS.md`, which points to the same files.
 

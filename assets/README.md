@@ -14,7 +14,7 @@ Names say what each file is. The prefix gives the group: `art-`, `banner-`, `bra
 | `art-cse57-campus-lockup-cap-top.jpeg` | Same, graduation cap on top | Not used |
 | `banner-farewell-party-2022-26.jpeg` | Wide banner, 2022-26 | Gallery; link preview image (`og-image.jpg`) |
 | `banner-farewell-party-2027.jpeg` | Wide banner, 2027 | Gallery |
-| `brand-cse57-logo.jpeg` | CSE 57 logo | Header logo; favicons |
+| `brand-cse57-logo.jpeg` | CSE 57 logo | Header logo (ink); white logo in the phone menu and footer sign-off; favicons |
 | `kit-tshirt.jpeg` | T-shirt, front and back (final print, with cap) | Kit |
 | `kit-tshirt-no-cap.jpeg` | Earlier T-shirt version without the cap | Not used |
 | `kit-bottle-and-keychain.jpeg` | Water bottle and keychain on one sheet | Kit (cut in two) |
@@ -24,7 +24,7 @@ Names say what each file is. The prefix gives the group: `art-`, `banner-`, `bra
 | `poster-coming-soon-copy.jpeg` | Exact copy of `poster-coming-soon.jpeg` | Not used |
 
 ## Downloaded (owner's request, 2026-12-03)
-Owned by Metropolitan University, from its official website.
+Owned by Metropolitan University. The PNG and the photo come from its official website; the SVG comes from Wikimedia Commons (source in the table).
 
 | File | Source | Used for |
 |---|---|---|
