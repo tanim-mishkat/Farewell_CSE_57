@@ -31,7 +31,9 @@ const img = (name: string, widths: number[], width: number, height: number, alt:
   alt,
 })
 const poster = (n: number, alt: string, square = false) => img(`poster-${n}`, [600], 600, square ? 600 : 800, alt)
-const member = (name: string, section: string, phone?: string): Member => ({ name, section: `57${section}`, phone })
+const member = (name: string, section: string): Member => ({ name, section: `57${section}` })
+// Stand-in for every section until the real group photos arrive.
+const sectionPhoto = img('section-photo-sample', [800, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
 
 export const site = {
   meta: {
@@ -51,7 +53,6 @@ export const site = {
   event: {
     name: 'The Last Commit',
     tagline: 'CSE 57 Farewell Programme',
-    commitLine: 'git commit -m "farewell, batch 57"',
     startsAt,
     endsAt,
     venue: 'Metropolitan University campus',
@@ -60,20 +61,16 @@ export const site = {
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Metropolitan+University+Sylhet',
   },
 
-  // A quick introduction for anyone new to the event.
+  // Who it is for and why it matters. Date, place and fee have their own sections.
   about: {
-    statement: [
-      'The Last Commit is the farewell party of CSE Batch 57 at Metropolitan University, Sylhet.',
-      `Every graduating student of Sections ${sectionRange} can join.`,
-      `It takes place on ${formatDate(startsAt, { weekday: true })}, from ${formatTime(startsAt)} to ${formatTime(endsAt)}, on the university campus.`,
-    ],
-    facts: [
-      { label: 'Who', value: `All graduating students of CSE Batch 57, Sections ${sectionRange}` },
-      { label: 'When', value: `${formatDate(startsAt, { weekday: true })}, ${formatTime(startsAt)} to ${formatTime(endsAt)}` },
-      { label: 'Where', value: 'Metropolitan University campus, Sylhet' },
-      { label: 'Register by', value: formatDeadline(closesAt) },
+    statement: 'Years of classes, labs, late nights and friendships come down to one last day together.',
+    paragraphs: [
+      `The Last Commit is the farewell of CSE Batch 57, Sections ${sectionRange}, at Metropolitan University, Sylhet. Teachers share their words. Friends share a meal and sign each other's T-shirts. The day ends with photos and performances to remember.`,
+      'Everyone is welcome. Teachers, officials, seniors, juniors and friends from every department are invited to celebrate with Batch 57 and say goodbye together.',
     ],
   },
+
+  ticker: ['The Last Commit', 'CSE Batch 57', `Sections ${sectionRange}`, 'Everyone is welcome', 'Metropolitan University, Sylhet', `Farewell ${startsAt.slice(0, 4)}`],
 
   registration: {
     fee,
@@ -121,10 +118,10 @@ export const site = {
   },
 
   numbers: [
-    { value: 57, label: 'Batch', note: 'CSE, Metropolitan University' },
-    { value: sections.length, label: 'Sections', note: `${sectionRange}` },
-    { value: (Date.parse(endsAt) - Date.parse(startsAt)) / 3_600_000, label: 'Hours', note: `${formatTime(startsAt)} to ${formatTime(endsAt)}` },
-    { value: fee, label: 'BDT fee', note: 'Kit, food, photos and transport' },
+    { value: 57, label: 'CSE batch', icon: 'batch' },
+    { value: sections.length, label: 'Sections', icon: 'sections' },
+    { value: (Date.parse(endsAt) - Date.parse(startsAt)) / 3_600_000, label: 'Hours', icon: 'hours' },
+    { value: fee, label: 'BDT fee', icon: 'fee' },
   ],
 
   included: [
@@ -167,6 +164,11 @@ export const site = {
     ],
   },
 
+  sectionPhotos: {
+    lead: 'Group photos of every section of Batch 57.',
+    items: sections.map((section) => ({ section, image: sectionPhoto, note: 'Sample image' })),
+  },
+
   gallery: {
     lead: 'Posters from the farewell campaign.',
     banners: [
@@ -191,58 +193,57 @@ export const site = {
     ],
   },
 
-  // From the organisers' committee list. The owner confirmed these phone numbers are public.
+  // From the organisers' committee list. Names and sections only; phone numbers are for section CRs.
   committee: {
     lead: 'Batch 57 students organise the programme. These are the coordinators of each team.',
     teams: [
-      { name: 'Treasurer', members: [member('Ahmed', 'E', '01314728637'), member('Subroto Chanda Shuvo', 'E', '01312672210')] },
+      { name: 'Treasurer', members: [member('Ahmed', 'E'), member('Subroto Chanda Shuvo', 'E')] },
       {
         name: 'Registration',
         members: [
-          member('Md. Tahmid Ahmed Habib', 'D', '01784662469'),
-          member('Mostafizur Rahman', 'C', '01774500252'),
-          member('Sudipto Dey Himel', 'F', '01304823505'),
-          member('Aninda Paul Joy', 'B', '01795924826'),
-          member('Shabbir Rahman', 'B', '01782469481'),
+          member('Md. Tahmid Ahmed Habib', 'D'),
+          member('Mostafizur Rahman', 'C'),
+          member('Sudipto Dey Himel', 'F'),
+          member('Aninda Paul Joy', 'B'),
+          member('Shabbir Rahman', 'B'),
         ],
       },
       {
         name: 'Programme',
-        members: [member('Mahinur Rahman Pamel', 'D', '01728641748'), member('Fatema Zinnah Orpa', 'B', '01327057750'), member('Asad Rahman', 'A', '01911956501')],
+        members: [member('Mahinur Rahman Pamel', 'D'), member('Fatema Zinnah Orpa', 'B'), member('Asad Rahman', 'A')],
       },
       {
         name: 'Cultural',
         members: [
-          member('Ihfaz Ahmed', 'A', '01776494264'),
-          member('Priom Chowdhury', 'E', '01795165023'),
-          member('Sajib Purno', 'E', '01306909153'),
-          member('Rajarshi Das Rachi', 'F', '01312512277'),
+          member('Ihfaz Ahmed', 'A'),
+          member('Priom Chowdhury', 'E'),
+          member('Sajib Purno', 'E'),
+          member('Rajarshi Das Rachi', 'F'),
         ],
       },
-      { name: 'Media and documentation', members: [member('Junak', 'C', '01765216832'), member('Sajib Purno', 'E', '01306909153')] },
+      { name: 'Media and documentation', members: [member('Junak', 'C'), member('Sajib Purno', 'E')] },
       {
         name: 'Stage and decoration',
-        members: [member('Junak', 'C', '01765216832'), member('Joynal Abedin Qureshi', 'E', '01772280698'), member('Asad Rahman', 'A', '01911956501')],
+        members: [member('Junak', 'C'), member('Joynal Abedin Qureshi', 'E'), member('Asad Rahman', 'A')],
       },
       {
         name: 'Food and hospitality',
-        members: [member('Tahria Jannath Chowdhury', 'F', '01301733145'), member('Abu Sufian', 'E', '01741197388'), member('Jahid Hasan', 'C', '01779481868')],
+        members: [member('Tahria Jannath Chowdhury', 'F'), member('Abu Sufian', 'E'), member('Jahid Hasan', 'C')],
       },
       {
         name: 'Kit arrangement',
-        members: [member('Tahria Jannath Chowdhury', 'F', '01301733145'), member('Sarwar Ahmed Emran', 'E', '01936931401'), member('Sajib Purno', 'E', '01306909153')],
+        members: [member('Tahria Jannath Chowdhury', 'F'), member('Sarwar Ahmed Emran', 'E'), member('Sajib Purno', 'E')],
       },
       {
         name: 'Discipline and management',
-        members: [member('Md. Tanimur Rahman Mishkat', 'F', '01748022270'), member('Abdur Razzak', 'F', '01309621207'), member('Md. Tahmid Ahmed Habib', 'D', '01784662469')],
+        members: [member('Md. Tanimur Rahman Mishkat', 'F'), member('Abdur Razzak', 'F'), member('Md. Tahmid Ahmed Habib', 'D')],
       },
-      // The list gives Shifat two different numbers. Waiting on the right one (see HANDOVER).
-      { name: 'Transport and logistics', members: [member('Shifat Md. Muhtamim Rahman', 'D', '{phone}')] },
+      { name: 'Transport and logistics', members: [member('Shifat Md. Muhtamim Rahman', 'D')] },
       {
         name: 'Invitation and guest management',
-        members: [member('Khubayeb Ahmed Sahil', 'C', '01689857910'), member('Shifat Md. Muhtamim Rahman', 'D', '{phone}')],
+        members: [member('Khubayeb Ahmed Sahil', 'C'), member('Shifat Md. Muhtamim Rahman', 'D')],
       },
-      { name: 'Design', members: [member('Tanoy Acharjee', 'C', '01788715732')] },
+      { name: 'Design', members: [member('Tanoy Acharjee', 'C')] },
     ],
   },
 
@@ -257,14 +258,15 @@ export const site = {
     { section: 'G', name: 'Md. Tanimur Rahman Mishkat', phone: '01748022270' },
   ],
 
-  socials: [
-    { label: 'Facebook page', url: facebookPage },
-    { label: 'Facebook group', url: '{Facebook group link}' },
-  ],
+  // The only official channel.
+  socials: [{ label: 'Facebook page', url: facebookPage }],
 
   faq: [
-    { question: 'Who can join?', answer: `Graduating students of CSE Batch 57, Sections ${sectionRange}.` },
-    { question: 'How much is the registration fee?', answer: `${formatFee(fee)}.` },
+    {
+      question: 'Who can join?',
+      answer: `Everyone from the university is welcome: teachers, officials, seniors, juniors and students of other departments. Registration and the fee are for CSE Batch 57 students, Sections ${sectionRange}.`,
+    },
+    { question: 'How much is the registration fee?', answer: `${formatFee(fee)}. It covers the farewell kit, food, photos and transport.` },
     { question: 'What is the last date to pay?', answer: `${formatDeadline(closesAt)}, Bangladesh time.` },
     { question: 'How can I pay?', answer: 'By bKash, Nagad, bank transfer, or in cash through your section CR.' },
     {
@@ -277,13 +279,19 @@ export const site = {
       answer: confirmedNote,
       link: { label: 'Open the confirmed list', url: confirmedListUrl },
     },
+    { question: 'What is in the farewell kit?', answer: 'A custom T-shirt for signing, a water bottle, a keychain, a photo frame, chocolates and other souvenirs.' },
     {
       question: 'When and where is the programme?',
-      answer: `${formatDate(startsAt)}, ${formatTime(startsAt)} to ${formatTime(endsAt)}, on the Metropolitan University campus. Place: ${spot}.`,
+      answer: `${formatDate(startsAt, { weekday: true })}, ${formatTime(startsAt)} to ${formatTime(endsAt)}. Place: ${spot}, Metropolitan University campus, Sylhet.`,
     },
     {
       question: 'Is there transport?',
       answer: 'Yes. University buses run to campus and back. See the proposed routes and times under Getting there.',
+    },
+    {
+      question: 'Where can I get updates?',
+      answer: 'The organisers post updates on the Facebook page.',
+      link: { label: 'Open the Facebook page', url: facebookPage },
     },
   ],
 
@@ -291,6 +299,7 @@ export const site = {
 
   images: {
     logo: img('logo', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
+    logoLight: img('logo-light', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),
     campus: {
       ...img('campus', [1280, 2560], 2560, 814, 'Drawing of the Metropolitan University building with a university bus in front.'),
       sizes: '(min-width: 76rem) 70rem, 100vw',

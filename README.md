@@ -50,7 +50,7 @@ Dates are ISO strings, for example `'2027-01-09T11:00:00+06:00'`. The `+06:00` p
 
 ### Placeholders
 
-A value written as `{Like this}` is a placeholder. Examples: `{phone}`, `{Facebook group link}`.
+A value written as `{Like this}` is a placeholder.
 
 - The page shows it in a dashed "to fill" style.
 - Copy buttons and links are hidden for it.
@@ -58,15 +58,18 @@ A value written as `{Like this}` is a placeholder. Examples: `{phone}`, `{Facebo
 
 These values are still placeholder or not final:
 
-1. One committee phone number (Shifat): the two `{phone}` entries in `committee.teams`
-2. Facebook group link: the second entry in `socials`
-3. Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
+1. Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
+2. Section photos: all seven sections use one sample image. See "Replace the section photos" below.
 
 Other content to know about:
 
+- About: `about.statement` (one large opening line) and `about.paragraphs` (two short paragraphs).
+- Ticker: `site.ticker`, the short lines that scroll.
 - Schedule: `schedule.items`. Add `detail` to an item for a short second line.
-- Committee: `committee.teams`, one entry per team. Phone numbers become tap-to-call links.
-- Section CRs: `crs`, one row per section.
+- Section photos: `sectionPhotos`, with `lead` and one item per section (`image` and `note`).
+- Committee: `committee.teams`, one entry per team, with each member's name and section. The site shows no committee phone numbers.
+- Section CRs: `crs`, one row per section. Phone numbers become tap-to-call links.
+- Socials: `socials` has one entry, the Facebook page.
 - Bus routes: each bus lists its stops in travel order, with `'Campus'` as the last stop (to campus) or the first stop (return).
 
 After you edit:
@@ -91,9 +94,7 @@ After the closing time:
 
 - The register section shows "Registration is closed". The "Check the confirmed list" link stays.
 - All register buttons and form links hide automatically.
-- The hero and the ticker say registration is closed.
 - The deadline in the FAQ changes too, because it reads the same value.
-- Known gap: the About section still shows its "Register by" card. See HANDOVER.md, Next steps.
 
 Then commit and push to `main`. Netlify updates the live site.
 
@@ -120,6 +121,19 @@ The photo frame image is a placeholder drawn by the script (`frameMockup`). To u
 1. Add the poster number to the poster loop in `scripts/optimize-images.mjs`.
 2. Add a `poster(...)` line to `site.gallery.posters` in `src/data/site.ts`. The alt text must say what the poster reads.
 3. Run `npm run images`, then check the page with `npm run dev`.
+
+### Replace the section photos
+
+The "Section by section" part of the page shows one sample image for all seven sections until real photos are added.
+
+The sample is the Batch 57 collage, `assets/section-photo-sample.jpeg`. The script crops it to 3:2 and makes 800, 1600 and 2400 px copies. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
+
+To use a real photo for each section:
+
+1. Add one file per section to `assets/`.
+2. In `scripts/optimize-images.mjs`, add a line for each file, as the `sectionPhoto()` step does.
+3. Run `npm run images`.
+4. In `sectionPhotos.items` in `src/data/site.ts`, set each item's `image` and remove `note: 'Sample image'`.
 
 ## Deploy to Netlify
 
@@ -149,11 +163,13 @@ After you change the link or the image, paste the URL in the Facebook Sharing De
 
 ## How the page looks and moves
 
-- Fonts: Bricolage Grotesque for big titles, Instrument Serif italic for a few accent words, Geist for text, Geist Mono for the small `cd ./about` style labels.
-- Colours come from the posters and the CSE57 logo. Each section is a coloured card on a navy page.
+- Fonts: Mona Sans for titles and text, Instrument Serif italic for a few accent words, Geist Mono for the small `cd ./about` style labels.
+- Colours come from the posters and the CSE57 logo. The page is navy, and each section is a coloured card. The hero is dark.
 - Motion uses GSAP and Lenis (smooth scrolling). The hero background is a small WebGL animation of wavy lines.
-- People who turn on "reduce motion" on their phone or computer get a still page. The moving ticker and poster rows also have pause buttons.
-- A short intro plays once per visit.
+- The ticker and poster rows pause when the mouse is over them. On phones, the numbers and kit rows pause while you press and hold them.
+- There are no pause buttons.
+- People who turn on "reduce motion" on their phone or computer get a still page. Reduced motion stops all motion.
+- A short yellow intro wipes up once per browser session.
 
 To change colours or fonts, see `src/index.css` and the design rules in `CLAUDE.md`.
 

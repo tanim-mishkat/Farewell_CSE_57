@@ -1,49 +1,59 @@
-import { useRef } from 'react'
+import { useId, useRef, useState } from 'react'
 import { site } from '../data/site'
 import type { BusRoute } from '../data/types'
-import { formatDate, formatTime } from '../lib/format'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
+import { onTabKey } from '../lib/interaction'
 import { isPlaceholder } from '../lib/placeholder'
 import { cx } from '../lib/cx'
-import { ArrowIcon, ExternalIcon } from './icons'
+import { ArrowIcon, ClockIcon, ExternalIcon } from './icons'
 import { MagneticLink } from './MagneticLink'
 import { Picture } from './Picture'
 import { SectionHeading } from './SectionHeading'
 
-type Direction = 'to' | 'from'
-
-/** One bus: its time and its stops in order, with the campus stop marked. */
-function RouteCard({ route, direction }: { route: BusRoute; direction: Direction }) {
-  const campusAt = direction === 'to' ? route.stops.length - 1 : 0
+/** One bus: time, where it starts and ends, then every stop on a line. Campus is marked in yellow. */
+function RouteCard({ route, index, toCampus }: { route: BusRoute; index: number; toCampus: boolean }) {
+  const first = route.stops[0]
+  const last = route.stops.at(-1)
+  const lastIndex = route.stops.length - 1
+  // Campus is the last stop on the way in and the first on the way back.
+  const campusAt = toCampus ? lastIndex : 0
   return (
-    <li className="bus-card flex flex-col gap-4 rounded-[1.5rem] bg-white p-6">
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="font-display text-2xl font-bold [font-stretch:86%]">{route.name}</p>
-        <p className="rounded-full bg-sky px-3 py-1 font-mono text-sm whitespace-nowrap">{route.time}</p>
+    <li
+      style={{ animationDelay: `${index * 70}ms` }}
+      className="rise-in flex w-[82vw] max-w-[22rem] flex-none snap-start flex-col rounded-[1.5rem] bg-white p-6 md:w-auto md:max-w-none"
+    >
+      <div className="flex items-center justify-between gap-4">
+        <p className="font-mono text-xs tracking-[0.14em] text-slate uppercase">{route.name}</p>
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-sm font-semibold whitespace-nowrap text-white tabular-nums">
+          <ClockIcon width={15} height={15} />
+          {route.time}
+        </p>
       </div>
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
-        {route.stops.map((stop, i) => (
-          <li key={`${i}-${stop}`} className="flex items-center gap-1.5">
-            {i > 0 && <ArrowIcon width={14} height={14} className="flex-none text-slate" />}
-            <span className={cx(i === campusAt && 'rounded-full bg-yellow px-2.5 py-0.5 font-semibold')}>{stop}</span>
-          </li>
-        ))}
+      <p className="mt-4 flex flex-wrap items-center gap-x-2 font-display text-xl leading-tight font-semibold tracking-[-0.02em]">
+        {first}
+        <ArrowIcon width={18} height={18} className="text-blue" />
+        {last}
+      </p>
+      <ol className="relative mt-5 space-y-0.5 before:absolute before:top-3 before:bottom-3 before:left-[0.4375rem] before:w-0.5 before:rounded-full before:bg-blue/20">
+        {route.stops.map((stop, i) => {
+          const end = i === 0 || i === lastIndex
+          const campus = i === campusAt
+          return (
+            <li key={`${i}-${stop}`} className="relative flex min-h-8 items-center pl-7">
+              <span
+                aria-hidden="true"
+                className={cx(
+                  'absolute left-0 size-4 rounded-full border-2',
+                  campus ? 'border-yellow bg-yellow' : end ? 'border-blue bg-blue' : 'border-blue/40 bg-white',
+                )}
+              />
+              <span className={cx(campus ? 'rounded-full bg-yellow px-2.5 py-0.5 font-semibold' : end ? 'font-semibold' : 'text-ink/75')}>{stop}</span>
+            </li>
+          )
+        })}
       </ol>
     </li>
-  )
-}
-
-function RouteGroup({ title, routes, direction }: { title: string; routes: readonly BusRoute[]; direction: Direction }) {
-  return (
-    <div className="bus-group mt-10">
-      <h4 className="font-mono text-sm text-slate">{title}</h4>
-      <ul className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4">
-        {routes.map((route) => (
-          <RouteCard key={route.name} route={route} direction={direction} />
-        ))}
-      </ul>
-    </div>
   )
 }
 
@@ -51,23 +61,20 @@ export function Venue() {
   const { event, buses, images } = site
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
+  const id = useId()
+  const directions = [
+    { label: 'To campus', routes: buses.toCampus },
+    { label: 'Return', routes: buses.fromCampus },
+  ]
+  const [active, setActive] = useState(0)
 
-  // Bus cards rise in, one group at a time; the bus drawing drifts with scroll.
+  // The bus drawing drifts with scroll; the route panel rises in once.
   useGSAP(
     () => {
       if (!near) return
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
-        gsap.utils.toArray<HTMLElement>('.bus-group').forEach((group) => {
-          gsap.from(group.querySelectorAll('.bus-card'), {
-            y: 50,
-            opacity: 0,
-            duration: 1,
-            ease: 'expo.out',
-            stagger: 0.08,
-            scrollTrigger: { trigger: group, start: 'top 85%', once: true },
-          })
-        })
+        gsap.from('.bus-panel', { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.bus-panel', start: 'top 88%', once: true } })
         gsap.fromTo('.venue-bus', { xPercent: -12 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.venue-bus', start: 'top bottom', end: 'bottom top', scrub: true } })
       })
     },
@@ -75,20 +82,17 @@ export function Venue() {
   )
 
   return (
-    <section id="venue" ref={root} aria-labelledby="venue-title" className="card-top bg-mist pt-24 pb-16 md:pt-36 md:pb-24">
+    <section id="venue" ref={root} aria-labelledby="venue-title" className="card-top bg-sky pt-24 pb-16 md:pt-36 md:pb-24">
       <div className="shell">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionHeading id="venue-title" kicker="cd ./venue">
               Getting there
             </SectionHeading>
-            <p className="mt-8 font-display text-3xl leading-tight font-bold [font-stretch:88%] md:text-4xl">
+            <p className="mt-8 font-display text-3xl leading-tight font-bold tracking-[-0.03em] md:text-4xl">
               {event.venue}, {event.city}
             </p>
-            <p className="mt-3 text-lg font-semibold">{event.spot}</p>
-            <p className="mt-1 text-slate">
-              {formatDate(event.startsAt, { weekday: true })}, {formatTime(event.startsAt)} to {formatTime(event.endsAt)}
-            </p>
+            <p className="mt-3 text-lg text-ink/80">{event.spot}</p>
             <MagneticLink href={event.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-8">
               Open in Google Maps
               <ExternalIcon />
@@ -99,24 +103,66 @@ export function Venue() {
           </div>
         </div>
 
-        <div className="mt-20 border-t border-ink/10 pt-14 md:mt-28">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-            <h3 className="h3">University buses</h3>
-            <p className="max-w-xl text-slate">
-              {buses.note}
-              {!isPlaceholder(buses.updatesUrl) && (
-                <>
-                  {' '}
-                  <a href={buses.updatesUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue underline underline-offset-4 hover:text-ink">
-                    Check the Facebook page for updates
-                  </a>
-                  .
-                </>
-              )}
-            </p>
+        <div className="bus-panel mt-20 md:mt-28">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <div>
+              <h3 className="h3">University buses</h3>
+              <p className="mt-2 max-w-xl text-slate">
+                {buses.note}
+                {!isPlaceholder(buses.updatesUrl) && (
+                  <>
+                    {' '}
+                    <a href={buses.updatesUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue underline underline-offset-4 hover:text-ink">
+                      Check the Facebook page for updates
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+            </div>
+            <div role="tablist" aria-label="Bus direction" className="grid w-full grid-cols-2 gap-1 rounded-full bg-white p-1.5 sm:w-auto">
+              {directions.map((d, i) => {
+                const selected = i === active
+                return (
+                  <button
+                    key={d.label}
+                    type="button"
+                    role="tab"
+                    id={`${id}-tab-${i}`}
+                    aria-selected={selected}
+                    aria-controls={`${id}-panel`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setActive(i)}
+                    onKeyDown={(e) => onTabKey(e, i, directions.length, setActive)}
+                    className={cx(
+                      'flex items-center justify-center gap-2 rounded-full px-5 py-3 font-display font-semibold whitespace-nowrap transition-colors duration-300 sm:px-6',
+                      selected ? 'bg-ink text-white' : 'text-ink/65 hover:text-ink',
+                    )}
+                  >
+                    <ArrowIcon width={16} height={16} className={cx(i === 1 && 'rotate-180', selected && 'text-yellow')} />
+                    {d.label}
+                    <span className={cx('text-sm font-normal', selected ? 'text-white/70' : 'text-slate')}>
+                      {d.routes.length}
+                      <span className="sr-only"> buses</span>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
-          <RouteGroup title="To campus" routes={buses.toCampus} direction="to" />
-          <RouteGroup title="Return" routes={buses.fromCampus} direction="from" />
+
+          <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`}>
+            <ul
+              key={active}
+              tabIndex={0}
+              aria-label={`${directions[active].label} buses`}
+              className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] md:overflow-visible md:px-0 md:pb-0"
+            >
+              {directions[active].routes.map((route, i) => (
+                <RouteCard key={route.name} route={route} index={i} toCampus={active === 0} />
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

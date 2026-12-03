@@ -25,7 +25,7 @@ function FaqItem({ question, answer, link, open, onToggle }: ItemProps) {
           aria-expanded={open}
           aria-controls={`${id}-a`}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-6 py-6 text-left font-display text-xl font-semibold [font-stretch:90%] transition-colors hover:text-blue md:text-2xl"
+          className="flex w-full items-center justify-between gap-6 py-6 text-left font-display text-xl font-semibold tracking-[-0.02em] transition-colors hover:text-blue md:text-2xl"
         >
           {question}
           <span aria-hidden="true" className="faq-icon" />
@@ -59,13 +59,13 @@ export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="card-top bg-lilac py-24 md:py-36">
-      <div className="shell grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+    <section id="faq" aria-labelledby="faq-title" className="card-top bg-paper py-24 md:py-36">
+      <div className="shell">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <SectionHeading id="faq-title" kicker="cat faq.md">
             Questions
           </SectionHeading>
-          <p className="mt-6 text-slate">
+          <p className="lead max-w-sm text-slate">
             Other questions? Ask your{' '}
             <a href="#contacts" className="font-semibold text-blue underline underline-offset-4 hover:text-ink">
               section CR
@@ -73,7 +73,7 @@ export function Faq() {
             .
           </p>
         </div>
-        <div className="border-t border-ink/15 lg:col-span-8">
+        <div className="mt-12 border-t border-ink/15 md:mt-16 lg:ml-[calc(100%/3)]">
           {site.faq.map((item, i) => (
             <FaqItem
               key={item.question}

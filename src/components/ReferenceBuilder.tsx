@@ -53,7 +53,7 @@ export function ReferenceBuilder() {
       </div>
 
       <div className="mt-5 flex min-h-16 flex-wrap items-center justify-between gap-3 rounded-md bg-sky px-4 py-3">
-        <output className="font-display text-2xl font-bold tracking-wide [font-stretch:108%] md:text-[1.75rem]">
+        <output className="font-display text-2xl font-bold tracking-wide md:text-[1.75rem]">
           {reference}
         </output>
         {complete ? (

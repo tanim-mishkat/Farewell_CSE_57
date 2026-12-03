@@ -10,13 +10,14 @@ import { Picture } from './Picture'
 const LINKS = [
   { id: 'included', label: 'Included' },
   { id: 'schedule', label: 'Schedule' },
+  { id: 'batch', label: 'Batch' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'venue', label: 'Venue' },
   { id: 'faq', label: 'FAQ' },
 ] as const
 
 // Every section, so the indicator clears when none of the linked ones is in view.
-const WATCHED = ['top', 'about', 'numbers', 'included', 'register', 'schedule', 'gallery', 'venue', 'committee', 'faq', 'footer']
+const WATCHED = ['top', 'about', 'numbers', 'included', 'register', 'schedule', 'batch', 'gallery', 'venue', 'committee', 'faq', 'footer']
 
 export function Header({ open }: { open: boolean }) {
   const active = useActiveSection(WATCHED)
@@ -59,7 +60,7 @@ export function Header({ open }: { open: boolean }) {
         href={`#${link.id}`}
         aria-current={active === link.id ? 'location' : undefined}
         onClick={() => setMenuOpen(false)}
-        className="nav-link font-display font-semibold [font-stretch:92%] transition-colors hover:text-blue"
+        className="nav-link font-display font-medium transition-colors hover:text-blue"
       >
         {link.label}
       </a>
@@ -74,7 +75,8 @@ export function Header({ open }: { open: boolean }) {
     >
       <div className="shell flex h-18 items-center justify-between gap-6">
         <a href="#top" className="flex-none">
-          <Picture image={site.images.logo} sizes="140px" eager className="h-7 w-auto mix-blend-multiply md:h-8" />
+          <Picture image={site.images.logo} sizes="140px" eager priority={false} className="logo-dark h-7 w-auto mix-blend-multiply md:h-8" />
+          <Picture image={site.images.logoLight} sizes="140px" eager className="logo-light h-7 w-auto md:h-8" />
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">

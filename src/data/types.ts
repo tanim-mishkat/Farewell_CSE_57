@@ -40,9 +40,11 @@ export interface BusRoute {
 
 export interface Member {
   name: string
+  /** e.g. "57A" */
   section: string
-  phone?: string
 }
+
+export type StatIcon = 'batch' | 'sections' | 'hours' | 'fee'
 
 export interface Link {
   label: string
@@ -62,7 +64,6 @@ export interface Site {
   event: {
     name: string
     tagline: string
-    commitLine: string
     startsAt: string
     endsAt: string
     venue: string
@@ -71,7 +72,10 @@ export interface Site {
     city: string
     mapsUrl: string
   }
-  about: { statement: readonly string[]; facts: readonly { label: string; value: string }[] }
+  /** statement: the large opening line. paragraphs: the body, two or three short ones. */
+  about: { statement: string; paragraphs: readonly string[] }
+  /** Short lines for the moving band under the hero. */
+  ticker: readonly string[]
   registration: {
     fee: number
     opensAt: string
@@ -88,17 +92,20 @@ export interface Site {
   wallets: readonly Wallet[]
   bank: Bank
   kit: { items: readonly KitItem[]; extras: string; lead: string }
-  numbers: readonly { value: number; label: string; note: string }[]
+  numbers: readonly { value: number; label: string; icon: StatIcon }[]
   /** highlight: one item shown large on the card. */
   included: readonly { title: string; highlight?: string; items: readonly string[] }[]
   schedule: { items: readonly { time: string; title: string; detail?: string }[] }
   buses: { note: string; updatesUrl: string; toCampus: readonly BusRoute[]; fromCampus: readonly BusRoute[] }
+  /** One group photo per section. note: small label on the photo, e.g. "Sample image". */
+  sectionPhotos: { lead: string; items: readonly { section: string; image: Image; note?: string }[] }
   gallery: { lead: string; banners: readonly Image[]; posters: readonly Image[] }
   committee: { lead: string; teams: readonly { name: string; members: readonly Member[] }[] }
   crs: readonly { section: string; name: string; phone: string }[]
   socials: readonly Link[]
   faq: readonly { question: string; answer: string; link?: Link }[]
   credit: string
-  /** campus.sizes is shared by the hero image and its preload tag. */
-  images: { logo: Image; campus: Image & { sizes: string }; bus: Image; sticker: Image }
+  /** campus.sizes: the sizes attribute for the hero drawing. */
+  /** logoLight: white logo for the dark hero. */
+  images: { logo: Image; logoLight: Image; campus: Image & { sizes: string }; bus: Image; sticker: Image }
 }

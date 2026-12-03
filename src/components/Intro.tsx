@@ -21,17 +21,17 @@ export function Intro({ onReveal, onDone }: { onReveal: () => void; onDone: () =
   )
 
   return (
-    <div ref={ref} aria-hidden="true" className="fixed inset-0 z-[80] flex flex-col justify-between bg-night p-6 text-white md:p-12">
-      <div className="space-y-1.5 font-mono text-sm text-periwinkle-light md:text-base">
+    <div ref={ref} aria-hidden="true" className="fixed inset-0 z-[80] flex flex-col justify-between bg-yellow p-6 text-ink md:p-12">
+      <div className="space-y-1.5 font-mono text-sm text-ink/70 md:text-base">
         <p className="intro-line">$ git add batch-57</p>
         <p className="intro-line">$ git commit -m "the last commit"</p>
-        <p className="intro-line text-yellow">
+        <p className="intro-line text-blue">
           [main 57] 1 farewell, {sections.length} sections, 1 day
         </p>
-        <div className="intro-bar mt-5 h-px w-56 origin-left bg-yellow" />
+        <div className="intro-bar mt-5 h-px w-56 origin-left bg-ink" />
       </div>
       <div className="overflow-hidden">
-        <p className="intro-title font-display text-[clamp(3rem,1rem+10vw,11rem)] leading-[0.9] font-extrabold [font-stretch:75%]">
+        <p className="intro-title font-display text-[clamp(3rem,1rem+9vw,10rem)] leading-[0.9] font-extrabold tracking-[-0.05em] [font-stretch:112%]">
           The <span className="serif">Last</span> Commit
         </p>
       </div>

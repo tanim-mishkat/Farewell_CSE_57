@@ -16,6 +16,7 @@ import { Intro } from './components/Intro'
 import { Numbers } from './components/Numbers'
 import { Register } from './components/Register'
 import { Schedule } from './components/Schedule'
+import { SectionPhotos } from './components/SectionPhotos'
 import { Ticker } from './components/Ticker'
 import { Venue } from './components/Venue'
 
@@ -61,12 +62,13 @@ export default function App() {
       <Header open={open} />
       <main id="main">
         <Hero open={open} ready={phase !== 'intro'} />
-        <Ticker open={open} />
+        <Ticker />
         <About />
         <Numbers />
         <Included />
         <Register open={open} />
         <Schedule />
+        <SectionPhotos />
         <Gallery />
         <Venue />
         <Committee />

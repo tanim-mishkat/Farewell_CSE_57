@@ -14,30 +14,23 @@ export function About() {
       if (!near) return
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
-        // Words light up as the paragraph scrolls through the screen.
+        // Words darken as the opening line scrolls through the screen.
         const split = SplitText.create('.about-statement', {
           type: 'words',
           aria: 'none',
           onSplit: (self) =>
             gsap.fromTo(
               self.words,
-              { color: '#55566c' },
-              { color: '#16164a', stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.about-statement', start: 'top 80%', end: 'bottom 55%', scrub: true } },
+              { color: 'rgba(22, 22, 74, 0.55)' },
+              { color: 'rgba(22, 22, 74, 1)', stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.about-statement', start: 'top 80%', end: 'bottom 50%', scrub: true } },
             ),
         })
+        gsap.from('.about-para', { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.about-copy', start: 'top 88%', once: true } })
         gsap.fromTo(
           '.about-sticker',
-          { y: 70, rotate: -9 },
-          { y: -70, rotate: 5, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } },
+          { y: 60, rotate: -5 },
+          { y: -60, rotate: 6, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } },
         )
-        gsap.from('.about-fact', {
-          y: 40,
-          opacity: 0,
-          duration: 1,
-          ease: 'expo.out',
-          stagger: 0.08,
-          scrollTrigger: { trigger: '.about-facts', start: 'top 88%', once: true },
-        })
         return () => split.revert()
       })
     },
@@ -45,8 +38,8 @@ export function About() {
   )
 
   return (
-    <section id="about" ref={root} aria-labelledby="about-title" className="card-top overflow-hidden bg-butter py-24 md:py-36">
-      <div className="shell grid items-center gap-12 lg:grid-cols-12">
+    <section id="about" ref={root} aria-labelledby="about-title" className="card-top on-yellow overflow-hidden bg-yellow py-24 md:py-36">
+      <div className="shell grid items-center gap-16 lg:grid-cols-12 lg:gap-x-16">
         <div className="lg:col-span-8">
           <p className="kicker" aria-hidden="true">
             cd ./about
@@ -54,23 +47,23 @@ export function About() {
           <h2 id="about-title" className="sr-only">
             About the farewell
           </h2>
-          <p className="about-statement mt-7 font-display text-[clamp(1.875rem,1rem+3vw,4rem)] leading-[1.04] font-semibold tracking-[-0.025em] [font-stretch:86%]">
-            {about.statement.join(' ')}
+          <p className="about-statement mt-7 font-display text-[clamp(2.125rem,1rem+3.6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance [font-stretch:104%]">
+            {about.statement}
           </p>
+          <div className="about-copy mt-10 grid gap-6 border-t border-ink/20 pt-8 text-lg leading-relaxed text-ink/85 md:mt-14 md:grid-cols-2 md:gap-10 md:text-xl md:leading-relaxed">
+            {about.paragraphs.map((text) => (
+              <p key={text} className="about-para">
+                {text}
+              </p>
+            ))}
+          </div>
         </div>
         <div className="flex justify-center lg:col-span-4">
-          <Picture image={images.sticker} sizes="(min-width: 64rem) 22rem, 70vw" className="about-sticker w-full max-w-[22rem] mix-blend-multiply" />
+          <div className="about-sticker w-full max-w-[17rem] -rotate-3 rounded-[2rem] bg-white p-3 shadow-[0_24px_48px_-28px_rgba(22,22,74,0.4)] md:max-w-[20rem]">
+            <Picture image={images.sticker} sizes="(min-width: 48rem) 20rem, 17rem" className="w-full rounded-[1.5rem]" />
+          </div>
         </div>
       </div>
-
-      <dl className="about-facts shell mt-16 grid gap-x-8 gap-y-8 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
-        {about.facts.map((fact) => (
-          <div key={fact.label} className="about-fact border-t-2 border-ink pt-5">
-            <dt className="font-mono text-xs text-slate">{fact.label}</dt>
-            <dd className="mt-2 font-display text-xl leading-snug font-semibold [font-stretch:92%] md:text-2xl">{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   )
 }

@@ -1,53 +1,41 @@
-import { useRef, useState } from 'react'
+import { useRef, type PointerEvent } from 'react'
 import { site } from '../data/site'
-import { formatDate, formatDeadline, formatFee, formatTime } from '../lib/format'
+import { cx } from '../lib/cx'
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/gsap'
-import { PauseIcon, PlayIcon } from './icons'
+import { SparkIcon } from './icons'
 
 const COPIES = 3
 
-function List({ items, hidden }: { items: string[]; hidden: boolean }) {
+function List({ hidden }: { hidden: boolean }) {
   return (
     <ul aria-hidden={hidden || undefined} className="flex flex-none items-center">
-      {items.map((item) => (
-        <li key={item} className="flex items-center gap-7 py-5 pl-7">
-          <span className="whitespace-nowrap">{item}</span>
-          <span aria-hidden="true" className="inline-block h-2.5 w-7 -skew-x-[35deg] bg-yellow" />
+      {site.ticker.map((item, i) => (
+        <li key={item} className="flex items-center gap-8 py-6 pl-8 md:gap-10 md:pl-10">
+          <span className={cx('whitespace-nowrap', i % 2 ? 'serif text-[1.2em] text-white/85' : 'font-semibold tracking-[-0.02em]')}>{item}</span>
+          <SparkIcon width={14} height={14} className="flex-none text-yellow" />
         </li>
       ))}
     </ul>
   )
 }
 
-export function Ticker({ open }: { open: boolean }) {
-  const { event, registration, sections } = site
+/** A band of short lines under the hero. Loops forever, speeds up with page scroll, waits under a mouse. */
+export function Ticker() {
   const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const loop = useRef<gsap.core.Tween | null>(null)
-  const motion = useRef({ speed: 1, paused: false, hovered: false })
-  const [paused, setPaused] = useState(false)
-
-  const items = [
-    formatDate(event.startsAt),
-    `${formatTime(event.startsAt)} to ${formatTime(event.endsAt)}`,
-    event.venue,
-    `Fee ${formatFee(registration.fee)}`,
-    open ? `Register by ${formatDeadline(registration.closesAt)}` : 'Registration closed',
-    `Sections ${sections[0]} to ${sections.at(-1)}`,
-    'University buses to and from campus',
-  ]
+  const motion = useRef({ speed: 1, hovered: false })
 
   const applySpeed = () => {
     const m = motion.current
-    loop.current?.timeScale(m.paused || m.hovered ? 0 : m.speed)
+    loop.current?.timeScale(m.hovered ? 0 : m.speed)
   }
 
-  // Scrolls on its own, speeds up with page scroll, then settles back.
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
-        loop.current = gsap.to(track.current, { xPercent: -100 / COPIES, duration: 55, ease: 'none', repeat: -1 })
+        loop.current = gsap.to(track.current, { xPercent: -100 / COPIES, duration: 60, ease: 'none', repeat: -1 })
         applySpeed()
         const speedTo = gsap.quickTo(motion.current, 'speed', { duration: 0.3, ease: 'power2.out', onUpdate: applySpeed })
         const settle = gsap.delayedCall(0.15, () => speedTo(1)).pause()
@@ -65,39 +53,25 @@ export function Ticker({ open }: { open: boolean }) {
     { scope: root },
   )
 
-  const setHovered = (hovered: boolean) => {
+  const setHovered = (e: PointerEvent, hovered: boolean) => {
+    if (e.pointerType !== 'mouse') return
     motion.current.hovered = hovered
-    applySpeed()
-  }
-
-  const toggle = () => {
-    motion.current.paused = !paused
-    setPaused(!paused)
     applySpeed()
   }
 
   return (
     <section
       ref={root}
-      aria-label="Key facts"
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      className="on-dark relative overflow-hidden bg-night font-display text-lg text-white [font-stretch:92%] md:text-xl"
+      aria-label="CSE 57 farewell"
+      onPointerEnter={(e) => setHovered(e, true)}
+      onPointerLeave={(e) => setHovered(e, false)}
+      className="relative overflow-hidden border-y border-white/10 bg-night font-display text-xl text-white md:text-2xl"
     >
       <div ref={track} className="ticker-track flex w-max">
         {Array.from({ length: COPIES }, (_, i) => (
-          <List key={i} items={items} hidden={i > 0} />
+          <List key={i} hidden={i > 0} />
         ))}
       </div>
-      <button
-        type="button"
-        aria-pressed={paused}
-        onClick={toggle}
-        className="motion-toggle absolute inset-y-0 right-0 flex w-16 items-center justify-center border-l border-white/15 bg-night text-yellow transition-colors hover:text-white"
-      >
-        {paused ? <PlayIcon /> : <PauseIcon />}
-        <span className="sr-only">Pause moving text</span>
-      </button>
     </section>
   )
 }

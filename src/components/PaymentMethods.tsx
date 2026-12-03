@@ -23,7 +23,7 @@ export function PaymentMethods() {
                 <p className="text-sm text-slate">
                   {w.provider} ({w.accountType})
                 </p>
-                <p className="font-display text-2xl font-bold tabular-nums [font-stretch:108%]">{formatPhone(w.number)}</p>
+                <p className="font-display text-2xl font-bold tabular-nums tracking-[-0.02em]">{formatPhone(w.number)}</p>
                 <p className="text-sm">{w.holder}</p>
               </div>
               <CopyButton value={w.number} label={`${w.provider} number`} />

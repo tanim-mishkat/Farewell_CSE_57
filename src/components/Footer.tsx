@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { site } from '../data/site'
-import { formatDate, formatDeadline } from '../lib/format'
+import { formatDate } from '../lib/format'
 import { gsap, MOTION, SplitText, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { isPlaceholder } from '../lib/placeholder'
@@ -42,7 +42,7 @@ export function Footer({ open }: { open: boolean }) {
         <p className="kicker" aria-hidden="true">
           git push origin farewell
         </p>
-        <p className="footer-title mt-7 font-display text-[clamp(3rem,1rem+8vw,9.5rem)] leading-[0.88] font-extrabold tracking-[-0.03em] [font-stretch:76%]">
+        <p className="footer-title mt-7 font-display text-[clamp(3rem,1rem+7.4vw,9rem)] leading-[0.9] font-extrabold tracking-[-0.05em] [font-stretch:110%]">
           See you on <span className="serif font-normal whitespace-nowrap text-yellow">{formatDate(event.startsAt, { year: false })}</span>.
         </p>
         {open && (
@@ -53,39 +53,25 @@ export function Footer({ open }: { open: boolean }) {
         )}
 
         <div className="mt-24 grid gap-14 md:grid-cols-12">
-          <div className="space-y-10 md:col-span-4">
-            <div>
-              <h2 className={heading}>Register</h2>
-              <p className="mt-3 text-white/80">{open ? `Pay by ${formatDeadline(registration.closesAt)}.` : 'Registration is closed.'}</p>
-            </div>
-            <div>
-              <h2 className={heading}>Follow</h2>
-              <ul className="mt-3 space-y-3">
-                {socials.map((s) => (
-                  <li key={s.label} className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    {isPlaceholder(s.url) ? (
-                      <>
-                        <span className="inline-flex items-center gap-2">
-                          <FacebookIcon />
-                          {s.label}
-                        </span>
-                        <Value text={s.url} className="text-white/70" />
-                      </>
-                    ) : (
-                      <a
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 hover:text-yellow"
-                      >
-                        <FacebookIcon />
-                        {s.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="md:col-span-4">
+            <h2 className={heading}>Follow for updates</h2>
+            <ul className="mt-4 space-y-3">
+              {socials
+                .filter((s) => !isPlaceholder(s.url))
+                .map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 font-semibold underline underline-offset-4 hover:text-yellow"
+                  >
+                    <FacebookIcon />
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div id="contacts" className="md:col-span-7 md:col-start-6">
@@ -103,7 +89,7 @@ export function Footer({ open }: { open: boolean }) {
               <tbody className="divide-y divide-white/10 border-y border-white/10">
                 {crs.map((cr) => (
                   <tr key={cr.section}>
-                    <th scope="row" className="w-12 py-3.5 font-display text-lg font-bold">
+                    <th scope="row" className="w-12 py-3.5 font-display text-lg font-bold text-yellow">
                       {cr.section}
                     </th>
                     <td className="py-3.5 pr-3">
@@ -134,7 +120,7 @@ export function Footer({ open }: { open: boolean }) {
           textAnchor="middle"
           textLength="980"
           lengthAdjust="spacingAndGlyphs"
-          className="fill-white/[0.06] font-display text-[180px] font-extrabold [font-stretch:75%]"
+          className="fill-white/[0.06] font-display text-[180px] font-extrabold tracking-[-0.04em]"
         >
           The Last Commit
         </text>

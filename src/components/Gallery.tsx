@@ -1,10 +1,9 @@
-import { useRef, useState } from 'react'
+import { useRef, type PointerEvent } from 'react'
 import { site } from '../data/site'
 import type { Image } from '../data/types'
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { cx } from '../lib/cx'
-import { PauseIcon, PlayIcon } from './icons'
 import { Picture } from './Picture'
 
 // Row heights in rem, phone and desktop. Used to pick image sizes.
@@ -33,8 +32,7 @@ export function Gallery() {
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
   const loops = useRef<gsap.core.Tween[]>([])
-  const motion = useRef({ speed: 1, paused: false, hovered: false, onScreen: false })
-  const [paused, setPaused] = useState(false)
+  const motion = useRef({ speed: 1, hovered: false, onScreen: false })
   const half = Math.ceil(posters.length / 2)
   const rows = [
     [banners[0], ...posters.slice(0, half)],
@@ -43,12 +41,12 @@ export function Gallery() {
 
   const applySpeed = () => {
     const m = motion.current
-    const speed = m.paused || m.hovered || !m.onScreen ? 0 : m.speed
+    const speed = m.hovered || !m.onScreen ? 0 : m.speed
     loops.current.forEach((loop) => loop.timeScale(speed))
   }
 
-  // Two rows drift in opposite directions, speed up while the page scrolls,
-  // and stop when paused, hovered or off screen.
+  // Two rows drift in opposite directions forever, speed up while the page scrolls,
+  // and wait under a mouse or while off screen.
   useGSAP(
     () => {
       if (!near) return
@@ -81,19 +79,14 @@ export function Gallery() {
     { scope: root, dependencies: [near] },
   )
 
-  const setHovered = (hovered: boolean) => {
+  const setHovered = (e: PointerEvent, hovered: boolean) => {
+    if (e.pointerType !== 'mouse') return
     motion.current.hovered = hovered
     applySpeed()
   }
 
-  const toggle = () => {
-    motion.current.paused = !paused
-    setPaused(!paused)
-    applySpeed()
-  }
-
   return (
-    <section id="gallery" ref={root} aria-labelledby="gallery-title" className="card-top overflow-hidden bg-sky py-24 md:py-36">
+    <section id="gallery" ref={root} aria-labelledby="gallery-title" className="on-dark overflow-hidden bg-night py-24 text-white md:py-36">
       <div className="shell flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div>
           <p className="kicker" aria-hidden="true">
@@ -103,24 +96,13 @@ export function Gallery() {
             The poster <span className="serif font-normal">wall</span>
           </h2>
         </div>
-        <div className="flex items-end gap-6">
-          <p className="lead max-w-sm text-slate">{lead}</p>
-          <button
-            type="button"
-            aria-pressed={paused}
-            onClick={toggle}
-            className="motion-toggle flex size-12 flex-none items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-ink hover:bg-white"
-          >
-            {paused ? <PlayIcon /> : <PauseIcon />}
-            <span className="sr-only">Pause moving posters</span>
-          </button>
-        </div>
+        <p className="lead max-w-sm text-white/70">{lead}</p>
       </div>
 
       <div
         className="mt-14 space-y-4 md:mt-20 md:space-y-6"
-        onPointerEnter={() => setHovered(true)}
-        onPointerLeave={() => setHovered(false)}
+        onPointerEnter={(e) => setHovered(e, true)}
+        onPointerLeave={(e) => setHovered(e, false)}
       >
         {rows.map((images, r) => (
           <div key={r} className="loop-row overflow-hidden">

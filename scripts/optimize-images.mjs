@@ -1,6 +1,6 @@
 // Makes optimised copies of assets/ for the site. Run by hand: npm run images
 import sharp from 'sharp'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readdir } from 'node:fs/promises'
 import path from 'node:path'
 
 const SRC = 'assets'
@@ -19,11 +19,11 @@ async function load(src, { extract, trim, pad } = {}) {
   return buf
 }
 
-async function webp(buf, name, widths, aspect) {
+async function webp(buf, name, widths, aspect, fit = 'contain') {
   for (const width of widths) {
     const height = aspect ? Math.round(width / aspect) : undefined
     const info = await sharp(buf)
-      .resize({ width, height, fit: 'contain', background: WHITE })
+      .resize({ width, height, fit, background: WHITE })
       .webp({ quality: 80, effort: 6 })
       .toFile(path.join(OUT, `${name}-${width}.webp`))
     console.log(`${name}-${width}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`)
@@ -53,6 +53,37 @@ async function frameMockup() {
     .toBuffer()
 }
 
+// White logo for the dark hero: dark pixels turn opaque white, the red accents stay red.
+async function lightLogo() {
+  const { data, info } = await sharp(await load(asset(21), { trim: true }))
+    .toColourspace('srgb')
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  const out = Buffer.alloc(info.width * info.height * 4)
+  for (let i = 0, j = 0; i < data.length; i += 3, j += 4) {
+    const [r, g, b] = [data[i], data[i + 1], data[i + 2]]
+    const red = r > 150 && r - g > 60 && r - b > 60
+    out[j] = red ? r : 255
+    out[j + 1] = red ? g : 255
+    out[j + 2] = red ? b : 255
+    out[j + 3] = Math.min(255, Math.round((255 - Math.min(r, g, b)) * 1.25))
+  }
+  return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer()
+}
+
+// Section group photo. Uses assets/section-photo-sample.* if it is there; otherwise a plain drawn stand-in.
+async function sectionPhoto() {
+  const file = (await readdir(SRC)).find((f) => /^section-photo-sample\.(png|jpe?g|webp)$/i.test(f))
+  if (file) return load(path.join(SRC, file))
+  console.log('section-photo-sample not found in assets/, drawing a stand-in')
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067">
+    <rect width="1600" height="1067" fill="#0F0F38"/>
+    <text x="800" y="545" fill="#A9B9F2" font-family="sans-serif" font-size="44" text-anchor="middle">Section group photo</text>
+  </svg>`
+  return sharp(Buffer.from(svg)).png().toBuffer()
+}
+
 async function icons() {
   // The "57'" part of the wordmark, on a white square.
   const mark = await load(asset(21), { extract: { left: 925, top: 270, width: 610, height: 280 }, trim: true })
@@ -80,6 +111,7 @@ async function main() {
   await webp(await load(asset(), { trim: true, pad: { top: 24, left: 24, right: 24 } }), 'campus', [1280, 2560])
   await webp(await load(asset(), { extract: { left: 360, top: 820, width: 718, height: 266 }, trim: true }), 'bus', [640, 1280])
   await webp(await load(asset(21), { trim: true }), 'logo', [320, 640])
+  await webp(await lightLogo(), 'logo-light', [320, 640])
 
   // Kit
   await webp(await load(asset(24), { trim: true }), 'kit-tshirt', [700, 1400])
@@ -90,6 +122,9 @@ async function main() {
 
   // About sticker
   await webp(await load(asset(4), { trim: true, pad: { top: 40, bottom: 40, left: 40, right: 40 } }), 'sticker', [360, 720])
+
+  // Section group photos (one stand-in for now), cropped to 3:2
+  await webp(await sectionPhoto(), 'section-photo-sample', [800, 1600, 2400], 3 / 2, 'cover')
 
   // Gallery: banners, then posters. (7) and (9) are left out on purpose.
   for (const n of [2, 15]) await webp(await load(asset(n)), `banner-${n}`, [800, 1600])

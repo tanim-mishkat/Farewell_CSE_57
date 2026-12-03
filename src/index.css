@@ -10,19 +10,28 @@
   --color-periwinkle: #4b6dce;
   --color-periwinkle-light: #a9b9f2;
   --color-yellow: #fecd06;
-  --color-butter: #fff5d1;
+  --color-paper: #f6f3ec;
   --color-sky: #e2edff;
-  --color-mist: #f4f7ff;
-  --color-lilac: #eceeff;
   --color-slate: #55566c;
-  --color-green: #15803d;
 
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Mona Sans for everything; headings use weight, width and tracking for contrast. */
+  --font-display: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, Consolas, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Endless loop: the track holds two identical halves and slides one half.
+   Inline, so --marquee-duration set on the element takes effect. */
+@theme inline {
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @utility shell {
@@ -87,8 +96,13 @@
   .on-yellow :focus-visible {
     outline-color: var(--color-ink);
   }
-  .on-dark :focus-visible {
+  .on-dark :focus-visible,
+  .on-blue :focus-visible {
     outline-color: var(--color-yellow);
+  }
+  /* A white panel inside a dark or blue section */
+  .on-light :focus-visible {
+    outline-color: var(--color-blue);
   }
   ::selection {
     background: var(--color-yellow);
@@ -125,22 +139,35 @@
   .on-yellow .kicker::before {
     background: var(--color-blue);
   }
+  .on-blue .kicker {
+    color: color-mix(in srgb, var(--color-white) 82%, transparent);
+  }
+  .on-blue .kicker::before {
+    background: var(--color-yellow);
+  }
+
+  /* Small letter-spaced label, e.g. the hero line above the title */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
 
   .display-2 {
     font-family: var(--font-display);
     font-weight: 700;
-    font-stretch: 82%;
-    font-size: clamp(2.75rem, 1rem + 5.5vw, 6rem);
-    line-height: 0.92;
-    letter-spacing: -0.025em;
+    font-stretch: 108%;
+    font-size: clamp(2.5rem, 1rem + 4.6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
   }
   .h3 {
     font-family: var(--font-display);
-    font-weight: 650;
-    font-stretch: 90%;
+    font-weight: 600;
     font-size: 1.375rem;
     line-height: 1.15;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     @media (width >= 48rem) {
       font-size: 1.625rem;
     }
@@ -170,10 +197,10 @@
     border: 1.5px solid transparent;
     border-radius: 999px;
     font-family: var(--font-display);
-    font-weight: 650;
-    font-stretch: 92%;
+    font-weight: 600;
     font-size: 1.0625rem;
     line-height: 1.1;
+    letter-spacing: -0.01em;
     transition:
       background-color 200ms,
       color 200ms,
@@ -211,6 +238,16 @@
   .btn-yellow:hover {
     background: var(--color-white);
   }
+  /* Outline button on dark backgrounds */
+  .btn-light {
+    border-color: color-mix(in srgb, var(--color-white) 40%, transparent);
+    color: var(--color-white);
+  }
+  .btn-light:hover {
+    border-color: var(--color-white);
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
 
   /* Values still waiting on organisers, e.g. {phone} */
   .todo {
@@ -220,7 +257,6 @@
     font-family: var(--font-mono);
     font-size: 0.8em;
     font-weight: 400;
-    font-stretch: normal;
     letter-spacing: 0;
     white-space: nowrap;
   }
@@ -228,10 +264,7 @@
   .tile {
     overflow: hidden;
     border-radius: 1.25rem;
-    background: var(--color-sky);
-  }
-  .tile img {
-    mix-blend-mode: multiply;
+    background: var(--color-white);
   }
 
   /* Poster-style halftone dots */
@@ -247,6 +280,9 @@
     opacity: 0.09;
     pointer-events: none;
     user-select: none;
+  }
+  .ghost-art.is-strong {
+    opacity: 0.2;
   }
 
   .skip-link {
@@ -269,21 +305,47 @@
   transition:
     transform 400ms var(--ease-out-expo),
     background-color 300ms,
-    border-color 300ms;
+    border-color 300ms,
+    color 300ms;
 }
 .site-header[data-hidden='true']:not(:focus-within) {
   transform: translateY(-110%);
 }
 .site-header[data-scrolled='true'] {
-  background: color-mix(in srgb, var(--color-mist) 94%, transparent);
+  background: color-mix(in srgb, var(--color-paper) 94%, transparent);
   border-color: color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
+/* Over the dark hero: light logo and text until the first scroll */
+.site-header:not([data-scrolled='true']) {
+  color: var(--color-white);
+}
+.site-header:not([data-scrolled='true']) :focus-visible {
+  outline-color: var(--color-yellow);
+}
+.site-header .logo-light,
+.site-header:not([data-scrolled='true']) .logo-dark {
+  display: none;
+}
+.site-header:not([data-scrolled='true']) .logo-light {
+  display: block;
+}
+.site-header:not([data-scrolled='true']) .nav-link:hover {
+  color: var(--color-yellow);
+}
 
-/* Hero title marker */
+/* Hero title: "Commit" sits on a yellow block that sweeps in */
+.commit-chip {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding-inline: 0.08em;
+  color: var(--color-night);
+}
 .sweep-bar {
   position: absolute;
-  inset: 0.52em -0.03em 0.06em -0.03em;
+  inset: 0.04em 0 -0.02em;
   z-index: -1;
+  border-radius: 0.06em;
   background: var(--color-yellow);
   transform-origin: left;
 }
@@ -399,9 +461,24 @@
   transform: scale(1.15);
 }
 
-/* Pause buttons: focus ring stays inside the button */
-.motion-toggle:focus-visible {
-  outline-offset: -4px;
+/* Section photo and bus cards fade in when they change */
+.photo-in {
+  animation: photo-in 700ms var(--ease-out-expo) both;
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+}
+.rise-in {
+  animation: rise-in 650ms var(--ease-out-expo) both;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -412,23 +489,43 @@
   .digit-out {
     display: none;
   }
+  .photo-in,
+  .rise-in {
+    animation: none;
+  }
   .ticker-track {
     width: auto;
     flex-wrap: wrap;
     justify-content: center;
     transform: none !important;
   }
-  /* Without the pinned scroll, the kit row scrolls sideways by hand. */
+  /* Rows that loop on their own scroll sideways by hand instead. */
   .kit-track {
     overflow-x: auto !important;
     scroll-snap-type: x mandatory !important;
   }
   .ticker-track > ul[aria-hidden='true'],
-  .motion-toggle,
   .loop-copy {
     display: none;
   }
-  .loop-row {
+  .loop-row,
+  .kit-viewport,
+  .numbers-viewport {
     overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    mask-image: none;
+  }
+}
+/* Still rows on phones: keep the first card off the screen edge. */
+@media (prefers-reduced-motion: reduce) and (width < 48rem) {
+  .numbers-viewport {
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (width < 64rem) {
+  .kit-viewport {
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
   }
 }
