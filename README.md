@@ -8,6 +8,8 @@ Live site: https://lastcommit.netlify.app
 
 Every push to `main` on GitHub updates the live site automatically.
 
+Status: the design, content and section layout were approved on 3 December 2026. Changes from here are small fixes and polish, plus organiser content as it arrives.
+
 ## Run it on your computer
 
 You need Node.js 22 or newer and npm.
@@ -186,8 +188,8 @@ scripts/optimize-images.mjs   Image pipeline.
 src/data/site.ts              All content.
 src/data/types.ts             Content types.
 src/components/               One component per section.
-src/components/fx/            The hero WebGL shader.
-src/lib/                      Helpers: formatting, event phase, placeholders, GSAP setup, press-and-hold and tab keys.
+src/components/fx/            The WebGL wave-line shader (hero and intro).
+src/lib/                      Helpers: formatting, event phase, placeholders, GSAP setup, press-and-hold and tab keys, intro sound.
 src/hooks/                    React hooks: smooth scroll, lazy animation setup, clock.
 src/index.css                 Style tokens and animations.
 vite.config.ts                Build config. Adds SEO and link-preview tags.

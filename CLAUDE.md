@@ -6,6 +6,7 @@ Standing rules for every session in this repo. Read `HANDOVER.md` first. Update 
 "The Last Commit", the farewell programme website for CSE Batch 57 (Sections A to G), Department of CSE, Metropolitan University, Sylhet.
 - Live: https://lastcommit.netlify.app (keep this address until the owner buys a custom domain).
 - Readers: batchmates opening the link from Facebook on phones; many are not native English speakers.
+- Phase: **fine-tuning**. The owner approved all design, content and section design on 2026-12-03 (baseline `1829757`). Keep changes small. Do not restructure sections or change the section order, colours, palette, fonts, layouts, intro or approved copy unless the owner asks for that exact change. See HANDOVER.md, "Fine-tuning phase".
 
 ## Scope
 - Frontend only. A static site. No backend, database, API, serverless functions, auth, CMS or env vars.
@@ -46,7 +47,7 @@ Never edit, rename or delete anything in `assets/`. Make optimised copies with t
 - The Facebook page is the only social channel. No group, no Instagram.
 
 ## Design rules (short)
-Approved direction (owner, 2026-12-03, second pass): premium, smooth, award-level feel, with more colour. No plain white page background.
+Approved and final (owner, 2026-12-03): premium, smooth, award-level feel, with more colour. No plain white page background. The rules below describe the approved site; keep them.
 - Palette, from the posters and logo (paper is a warm neutral for light cards): ink `#16164A`, night `#0F0F38`, blue `#014EB8`, periwinkle `#4B6DCE` (light `#A9B9F2` for small text on night), yellow `#FECD06`, paper `#F6F3EC`, sky `#E2EDFF`, slate `#55566C`. Yellow is never text on light backgrounds. Butter, mist, lilac and green were removed.
 - The page is night. Night sections (hero, ticker, numbers, schedule, gallery, footer) are the page itself; the coloured sections are cards with rounded tops (`card-top`). Committee continues the Venue card. Section order and colours: Hero night, Ticker night, About yellow, Numbers night, Included paper, Register blue, Schedule night, Batch paper, Gallery night, Venue sky, Committee sky, FAQ paper, Footer night.
 - The hero is dark (night) and centred. The header is white over the hero and turns to a paper bar after the first scroll.

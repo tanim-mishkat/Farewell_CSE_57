@@ -7,7 +7,8 @@ Update it after every milestone, in the same commit as the work. Overwrite the s
 1. Read this file, then `CLAUDE.md` (standing rules).
 2. Run `git log --oneline -5` and `git status` to confirm you are on `main`, in sync with `origin/main`, and the working tree is clean.
 3. Run `npm install`, then `npm run lint` and `npm run build`. Both must pass with zero warnings.
-4. Go to **Next steps** below. Item 1 says exactly where to resume.
+4. Read **Fine-tuning phase** before changing anything: the design and content are approved.
+5. Go to **Next steps** below. Item 1 says exactly where to resume.
 
 ## Project
 "The Last Commit" is the farewell programme website for CSE Batch 57 (Sections A to G), Department of CSE, Metropolitan University, Sylhet.
@@ -18,13 +19,14 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`).
 
 ## Last updated
-2026-12-03, after the sword-slash intro. Last code commit: `1829757` (sword-slash intro), pushed and deployed. A docs-only commit with the live check follows it.
+2026-12-03, after the owner approved the design, content and section design. Last code commit: `1829757` (sword-slash intro), live. Docs-only commits follow it (`16bd74c` live check, then the approval).
 
 ## Current status
 Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The programme is on 9 January 2027.
 
-- The sword-slash intro (owner request by voice, 2026-12-03) is live on https://lastcommit.netlify.app since `1829757`. Netlify built it in about 15 seconds; the live bundle names (`index-DOpvXa2t.js`, `index-D5pmujNi.css`) matched the local build, and `logo-ink-640/960/1280.webp` return 200. See the **Done** block.
-- Checks for the intro: lint and build pass; every intro path checked in Chrome; anchors, content counts and overflow unchanged; no console errors; reviewer pass done and its findings fixed. Lighthouse mobile on clean servers: performance median 73, inside the range of the build before it (68 to 85 over 6 clean runs); accessibility, best practices and SEO 100.
+- **Phase: fine-tuning.** On 2026-12-03 the owner approved all design, content and section design ("major structure is in place"). See **Fine-tuning phase**.
+- Live on https://lastcommit.netlify.app: `1829757` (sword-slash intro) and the docs commits after it. Netlify built it in about 15 seconds; the live bundle names (`index-DOpvXa2t.js`, `index-D5pmujNi.css`) matched the local build, and `logo-ink-640/960/1280.webp` return 200.
+- Checks at that build: lint and build pass; every intro path and the usual page checks passed in Chrome, locally and on the live site; reviewer pass and re-review, all findings fixed. Lighthouse mobile on clean servers: performance median 73 (the build before it: 68 to 85 over 6 runs); accessibility, best practices and SEO 100.
 - Content: the Batch 57 collage is in (`assets/section-photo-sample.jpeg`, shown on all seven sections as a sample). Still waiting on one real photo per section, final bus routes and times, the guest rule in the FAQ, and the other items in **Waiting on organisers**.
 - Code: nothing known to be broken. One offered improvement is not yet approved (see **Next steps** item 2).
 - The owner has been told about: the guest-rule assumption in the FAQ, the sample section photo, and the offered ticker change. No reply yet.
@@ -36,6 +38,23 @@ Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its 
 | 15 Dec 2026, 11:59 PM | Closed state: register steps, payments and form links hide; the confirmed-list link stays |
 | 9 Jan 2027, 11:00 AM | Countdown changes to "Happening now" |
 | 9 Jan 2027, 7:30 PM | Countdown changes to "Thank you, CSE 57" |
+
+## Fine-tuning phase (from 2026-12-03)
+The owner approved all design, content and section design after the sword-slash intro went live, and said the major structure is in place. The approved baseline is `1829757` plus the docs commits after it. From here, the work is fine-tuning.
+
+**Locked.** Change these only when the owner asks for that exact change:
+- the section list, order and colours, the palette and the fonts (CLAUDE.md "Design rules")
+- the layout of each section, the hero, the header behaviour and the intro sequence
+- the approved copy, and every organiser fact in `src/data/site.ts`
+- the owner decisions in **Decisions** (for example: no pause buttons, one Facebook link, no committee phones, one home per fact, third-person copy)
+
+**Fine-tuning means** small polish on request: spacing, sizes, alignment, timing and easing, contrast, wording the owner asks for, phone layout details, performance and bug fixes. Organiser content (see **Waiting on organisers**) still goes in as it arrives.
+
+**How to do a fine-tune:**
+1. Restate the request in one line. Make the smallest change that does it. If it would change a locked item, say so in one line and ask first.
+2. Look at the change in the browser before and after, at desktop (1440) and phone (375) width.
+3. Follow **How to verify a change**. After motion changes, run Lighthouse (median of 3, clean server) and keep the baseline: performance median 73; accessibility, best practices and SEO 100.
+4. Commit with a conventional message (`fix:` for polish), HANDOVER.md in the same commit. Push to `main` (the owner's "update the site" means push) and do the live check (verify step 4).
 
 ## Owner and working style
 - The owner is a graduating CSE 57 student who built this with Claude. Windows + VS Code. Not deploying with the CLI: Netlify is connected to GitHub.
@@ -49,6 +68,7 @@ Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its 
 - The owner is on the organising committee and is the CR for Sections F and G, so they can confirm committee and CR facts directly.
 - Sends organiser material as screenshots, photos of printed pages and PDFs, often with a short voice-typed note. Said "update the site" means: edit, verify, commit and push to `main` (which deploys).
 - When a value is unknown, the owner prefers the name or label kept with a `{placeholder}` ("I'll fill in later") over leaving it out.
+- On 2026-12-03 the owner approved all design, content and section design and asked for fine-tuning only from here. The current live site is the target; the earlier feedback rounds above are history.
 
 ## Source of truth: organiser facts
 Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
@@ -151,12 +171,11 @@ The original source files (committee list PDF, programme plan screenshot, transp
 - [x] Committed as `1829757`, pushed to `main`, live in about 15 s; live bundle names match the local build; `logo-ink-*` return 200 with the local byte sizes. On the live site in a fresh tab: the intro played and opened on its own, LCP was the hero title at 912 ms, one canvas left, no console messages, counts 10 / 12 / 7 / 0, no horizontal overflow
 
 ## Next steps
-1. **Resume here:** nothing is in progress. Wait for the owner's next message. Likely next content, with the exact keys in **Waiting on organisers**:
-   - an answer on the guest rule (FAQ "Who can join?" and the fee answer)
-   - one real group photo per section (see README "Replace the section photos")
-   - final bus routes and times
+1. **Resume here:** fine-tuning phase; nothing is in progress. Wait for the owner's next message. It will be one of:
+   - a fine-tune request, often by voice: follow **Fine-tuning phase**
+   - organiser content, with the exact keys in **Waiting on organisers**: the guest rule (FAQ "Who can join?" and the fee answer), one real group photo per section (see README "Replace the section photos"), final bus routes and times
    - a yes or no on item 2(c)
-   Put content in `src/data/site.ts`, follow **How to verify a change**, commit (HANDOVER.md in the same commit), push to `main`, then check the live site (verify step 4).
+   For any change: follow **How to verify a change**, commit (HANDOVER.md in the same commit), push to `main`, then check the live site (verify step 4).
 2. **Offered to the owner, not yet approved.** Do it only after a yes.
    - (c) The ticker keeps animating off screen. Add the same `onToggle` off-screen pause as `Gallery.tsx`. Small performance win.
    - Resolved in pass 2, so removed from this list: the About "Register by" card is gone (About no longer has a fact grid), and theme-color is now `#0F0F38` to match the dark hero.
@@ -184,6 +203,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
 ## Decisions
 | Topic | Decision | Reason |
 |---|---|---|
+| Approved baseline | Owner approved all design, content and section design on 2026-12-03, at `1829757`. Work from here is fine-tuning; locked items change only on the owner's request (see **Fine-tuning phase**) | Owner: "major structure is in place" |
 | Scope | Static frontend only; no backend, database, API, env vars | Owner's brief; organisers verify payments by hand |
 | Stack | Vite 8, React 19, TypeScript ~6.0.3, Tailwind 4.3, GSAP 3.15 (ScrollTrigger, SplitText) + `@gsap/react`, Lenis 1.3 | Owner's default stack; owner asked for GSAP-style motion; TS pinned because typescript-eslint needs <6.1 |
 | WebGL | One raw WebGL2 fragment shader, no Three.js | Same look for about 150 KB less JS, for phones opening from Facebook |
@@ -345,7 +365,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `README.md`: how-to for people; `CLAUDE.md`: rules for every session
 
 ## Commit history (main)
-`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, `286c181` docs, `8b00a28` redesign pass 2 (premium redesign, dark hero, Mona Sans, section photos), `c08fcf0` docs, `1829757` sword-slash intro, then a docs-only commit with the live check.
+`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, `286c181` docs, `8b00a28` redesign pass 2 (premium redesign, dark hero, Mona Sans, section photos), `c08fcf0` docs, `1829757` sword-slash intro, `16bd74c` docs (live check), then a docs commit recording the owner's approval.
 
 ## Session log
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
@@ -359,3 +379,4 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - 2026-12-03: Reviewer pass on pass 2 and all findings fixed; Lighthouse re-run (median about 75, accessibility 100); committed `8b00a28`, pushed, live check passed. Owner told about the FAQ guest-rule assumption, the sample section photo and the offered ticker change.
 - 2026-12-03: Docs pass for handoff: status, next steps, commit history and lessons brought up to date after the deploy; stale ticker decision row removed; CLAUDE.md Lighthouse baseline and README layout line corrected.
 - 2026-12-03: Sword-slash intro (owner, by voice, after the reference site): plan approved with "tap to cut"; ink logo cut-out, shader split, synthesized swish, hero armed under the cover for LCP. Reviewer pass, fixes and re-review; every intro path checked in Chrome; fair Lighthouse A/B on clean servers (median 73 against 73). Committed `1829757`, pushed, live check passed (bundle names match, intro plays, no console messages).
+- 2026-12-03: Owner approved all design, content and section design; the fine-tuning phase starts. Docs updated for a clean handoff: **Fine-tuning phase** (locked items and how to do a fine-tune), approval in Status, Decisions and Owner; CLAUDE.md phase rule; README status line and structure fixed.
