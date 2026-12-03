@@ -42,8 +42,11 @@ The top of the file has the key facts.
 - `closesAt`: when registration closes. See the next section.
 - `fee`: the registration fee.
 - `formUrl`: the Google Form link.
+- `confirmedListUrl`: the organisers' Google Sheet of confirmed payments. `confirmedNote` is the sentence shown with it.
+- `facebookPage`: the Facebook page for updates.
+- `spot`: the exact place on campus.
 
-Dates are ISO strings, for example `'2027-01-09T12:00:00+06:00'`. The `+06:00` part means Bangladesh time. The site always shows Dhaka time.
+Dates are ISO strings, for example `'2027-01-09T11:00:00+06:00'`. The `+06:00` part means Bangladesh time. The site always shows Dhaka time.
 
 ### Placeholders
 
@@ -64,7 +67,7 @@ Other content to know about:
 - Schedule: `schedule.items`. Add `detail` to an item for a short second line.
 - Committee: `committee.teams`, one entry per team. Phone numbers become tap-to-call links.
 - Section CRs: `crs`, one row per section.
-- Confirmed payments: `confirmedListUrl` near the top links the organisers' Google Sheet.
+- Bus routes: each bus lists its stops in travel order, with `'Campus'` as the last stop (to campus) or the first stop (return).
 
 After you edit:
 
@@ -86,10 +89,11 @@ To close registration now, set `closesAt` to a time that has already passed.
 
 After the closing time:
 
-- The register section shows "Registration is closed".
+- The register section shows "Registration is closed". The "Check the confirmed list" link stays.
 - All register buttons and form links hide automatically.
-- The ticker shows "Registration closed".
+- The hero and the ticker say registration is closed.
 - The deadline in the FAQ changes too, because it reads the same value.
+- Known gap: the About section still shows its "Register by" card. See HANDOVER.md, Next steps.
 
 Then commit and push to `main`. Netlify updates the live site.
 

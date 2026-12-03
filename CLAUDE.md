@@ -30,6 +30,7 @@ All scripts must stay cross-platform (the owner uses Windows). Use plain Node, n
 ## Where things live
 - **All editable content**: `src/data/site.ts` (dates, fee, payment details, schedule, kit, FAQ, contacts, links, SEO). Components never hard-code content.
 - **Placeholders**: unknown values are written as `{Like this}`. `isPlaceholder()` in `src/lib/placeholder.ts` hides copy buttons and links for them. Replace the string to fill a gap.
+- **Phone numbers**: always render with `src/components/Phone.tsx` (tap-to-call `tel:+88...`, placeholder-aware). Store them as 11-digit strings, e.g. `'01314728637'`.
 - **Images**: originals in `assets/`, optimised WebP copies in `public/images/` (made by `scripts/optimize-images.mjs`).
 - **Styles**: Tailwind tokens and keyframes in `src/index.css`.
 - **Motion**: plugins registered once in `src/lib/gsap.ts`; smooth scroll in `src/hooks/useSmoothScroll.ts`; hero shader in `src/components/fx/WaveField.tsx`.
@@ -38,7 +39,8 @@ All scripts must stay cross-platform (the owner uses Windows). Use plain Node, n
 Never edit, rename or delete anything in `assets/`. Make optimised copies with the image script.
 
 ## Facts
-- Never invent facts. Use only what the organisers gave (see HANDOVER.md, Decisions). If something is unknown, use a `{placeholder}` or leave the section out.
+- Never invent facts. Use only what the organisers gave (see HANDOVER.md, "Source of truth"). If something is unknown, use a `{placeholder}` or leave the section out.
+- If a source contradicts itself (two numbers for one person), do not pick one: use a `{placeholder}`, add a row to "Waiting on organisers", and tell the owner.
 - Dates are ISO strings with `+06:00`, always shown in Asia/Dhaka time.
 
 ## Design rules (short)
@@ -58,7 +60,7 @@ Approved direction (owner, 2026-12-03): premium, smooth, award-site feel, with m
 - Scroll-velocity effects use one `gsap.quickTo` and a reusable `delayedCall`. Never create a tween on every scroll frame.
 - An image with `mix-blend-mode` must be animated itself; a transformed or faded wrapper breaks the blend (white box).
 - Moving content needs a pause control (WCAG 2.2.2). The ticker and poster wall have one.
-- After motion changes, run Lighthouse mobile 3 times and take the median. Baseline: performance about 65, accessibility, best practices and SEO 100. Do not let any of them drop; accessibility must stay 100.
+- After motion changes, run Lighthouse mobile 3 times and take the median. Baseline: performance about 65 to 70, accessibility, best practices and SEO 100. Do not let any of them drop; accessibility must stay 100. Locally, best practices reads 96 because of the owner's Console Ninja extension (see HANDOVER.md, Lessons learned); that is not a regression.
 
 ## Writing rules (short)
 - Simple, common words. Short sentences. One idea per sentence.
@@ -70,6 +72,7 @@ Approved direction (owner, 2026-12-03): premium, smooth, award-site feel, with m
 - Start with HANDOVER.md ("Start here", then "Next steps" item 1). It also has the organiser facts, decisions, architecture and lessons learned.
 - Commit in small steps with conventional messages (feat:, fix:, chore:, docs:). Update HANDOVER.md in the same commit as the work.
 - The owner often types by voice; read intent over spelling, and confirm only when a fact would change.
+- Revert temporary test edits (e.g. `closesAt` in the past for the closed state) before committing, and check `git diff` for them. A wrong `closesAt` pushed to `main` closes registration on the live site.
 
 ## Code rules
 - Small focused components, clear names, no dead or commented-out code.

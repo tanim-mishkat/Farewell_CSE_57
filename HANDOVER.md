@@ -18,10 +18,19 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`).
 
 ## Last updated
-2026-12-03. Organiser content added (final schedule, proposed buses, committee, section CRs, confirmed list, Facebook page).
+2026-12-03. Last code commit: `b643df5` (organiser content: final schedule, proposed buses, committee, section CRs, confirmed list, Facebook page). Docs-only commits follow it. Live site verified after that deploy.
 
 ## Current status
-Complete and live. Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. Most organiser content is in. Still waiting on: one committee phone number, the Facebook group link, and the final bus routes (see **Waiting on organisers**). Nothing is broken or half-done.
+Complete and live. Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The programme is on 9 January 2027.
+- Content: almost all in. Still waiting on: one committee phone number, the Facebook group link, the final bus routes (see **Waiting on organisers**).
+- Code: nothing broken or half-done. Three small improvements were offered to the owner and not yet approved (see **Next steps** item 2).
+
+**Key dates that change the site by themselves (no deploy):**
+| When (Dhaka) | What happens |
+|---|---|
+| 15 Dec 2026, 11:59 PM | Closed state: register steps, payments and form links hide; hero chip and ticker say closed; the confirmed-list link stays |
+| 9 Jan 2027, 11:00 AM | Countdown changes to "Happening now" |
+| 9 Jan 2027, 7:30 PM | Countdown changes to "Thank you, CSE 57" |
 
 ## Owner and working style
 - The owner is a graduating CSE 57 student who built this with Claude. Windows + VS Code. Not deploying with the CLI: Netlify is connected to GitHub.
@@ -31,9 +40,13 @@ Complete and live. Registration is open until 15 December 2026, 11:59 PM (Dhaka)
 - Often types by voice. Read intent, not spelling: "third breaker" meant third bracket, i.e. curly braces `{ }` for placeholders; "CSCV27" meant "CSE 57"; bus stop names now come from the organisers' transport plan (see Decisions).
 - Said "no need to change url": keep the Netlify address `lastcommit.netlify.app`. (`site.meta.url` was set to match it, which is required for link previews.)
 - Readers are mostly batchmates opening the link from Facebook on phones. Many are not native English speakers.
+- The owner is on the organising committee and is the CR for Sections F and G, so they can confirm committee and CR facts directly.
+- Sends organiser material as screenshots, photos of printed pages and PDFs, often with a short voice-typed note. Said "update the site" means: edit, verify, commit and push to `main` (which deploys).
+- When a value is unknown, the owner prefers the name or label kept with a `{placeholder}` ("I'll fill in later") over leaving it out.
 
 ## Source of truth: organiser facts
 Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
+The original source files (committee list PDF, programme plan screenshot, transport plan photo) were chat uploads and are **not in the repo**. A reviewer agent checked the transcription in `site.ts` at commit `b643df5` against them, digit by digit: treat that commit's data as the verified copy.
 - Name: The Last Commit (CSE 57 Farewell Programme). The university is giving the batch a farewell after they finished the BSc in CSE.
 - Who: graduating students of CSE Batch 57, Sections A to G.
 - When and where: Saturday, 9 January 2027, 11:00 AM to 7:30 PM, Metropolitan University campus, Sylhet. Exact place: front area of the Academic Building and Extension Room-1 (source spells it "Extention").
@@ -95,14 +108,19 @@ Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
 - [x] Reviewer pass: every committee entry, schedule item, bus route and URL checked against the sources
 
 ## Next steps
-1. **Resume here:** nothing is pending in code. When organisers send content, edit `src/data/site.ts` (see the table in **Waiting on organisers** for exact keys), run `npm run lint` and `npm run build`, update this file, commit, push. Netlify deploys.
-2. Owner checks (not doable by Claude):
+1. **Resume here:** no code work is in progress. Wait for the owner's next message. If it has organiser content, put it in `src/data/site.ts` (exact keys in **Waiting on organisers**). Then follow **How to verify a change**, update this file in the same commit, and push to `main`; Netlify deploys.
+2. **Offered to the owner, not yet approved.** Do them only after a yes, except item (a): raise it again before 15 December, because that is when it shows.
+   - (a) About section ignores the closed state: after 15 December its fact card still says "Register by 15 December 2026, 11:59 PM". Fix: pass `open` to `About` and drop or relabel that card (`about.facts` in site.ts, `About.tsx`).
+   - (b) `index.html` has `<meta name="theme-color" content="#FFFFFF">`, so Android Chrome shows a white bar. Sky `#E2EDFF` matches the hero top. One line.
+   - (c) The ticker keeps animating off screen (the poster wall pauses). Add the same `onToggle` off-screen pause as `Gallery.tsx`. Small performance win.
+3. Questions for the owner, when they next send content (see **Waiting on organisers**): Shifat's correct number; whether a Facebook group exists; whether the bus routes are final; what the to-campus times mean.
+4. Owner checks (not doable by Claude):
    - Paste https://lastcommit.netlify.app into the Facebook Sharing Debugger (https://developers.facebook.com/tools/debug/) and click "Scrape Again" once.
-   - Open the live site on a real phone.
+   - Open the live site on a real phone; tap a committee number to check it calls.
    - Open it once with Windows Settings > Accessibility > Visual effects > Animation effects off. Nothing should move; the ticker and poster rows should sit still and wrap or scroll by hand.
-3. Optional, only if the owner asks: raise Lighthouse mobile performance (median about 65). Cheapest wins: skip the intro on phones; defer more of the hero setup until after first paint; render fewer poster images per row on phones. Re-measure with the median of 3 runs.
-4. When a custom domain is bought: add it in Netlify Domain management, set `site.meta.url` in `src/data/site.ts`, push, then re-scrape in the Facebook debugger.
-5. After 15 December 2026, 11:59 PM the closed state turns on by itself (no deploy needed). After 9 January 2027, 7:30 PM the countdown shows "Thank you, CSE 57" by itself. Any post-event changes (real photos, thank-you copy) need owner content first.
+5. Optional, only if the owner asks: raise Lighthouse mobile performance (median 68 locally, see **Known issues**). Cheapest wins: skip the intro on phones; defer more of the hero setup until after first paint; render fewer poster images per row on phones; item 2(c). Re-measure with the median of 3 runs.
+6. When a custom domain is bought: add it in Netlify Domain management, set `site.meta.url` in `src/data/site.ts`, push, then re-scrape in the Facebook debugger.
+7. After the event (9 January 2027), any changes (real photos, thank-you copy, removing registration content) need owner content first.
 
 ## Waiting on organisers
 | Missing | Where it goes in `src/data/site.ts` | Shown now as |
@@ -146,6 +164,8 @@ Use exactly these. Never invent others. All of them live in `src/data/site.ts`.
 | Section CRs | A Ihfaz Ahmed, B Aninda Paul Joy, C Mostafizur Rahman, D Mahinur Rahman Pamel, E Ahmed, F and G Md. Tanimur Rahman Mishkat; one row per section | Owner named them; phones come from the committee list |
 | Phone links | `Phone.tsx` normalises to 01XXXXXXXXX and links `tel:+88...`; anything else shows as plain text | Numbers may later be typed as +880 or with spaces |
 | Confirmed list | Google Sheet link in Register (also when closed) and the FAQ; one shared sentence (`registration.confirmedNote`) | People check it after paying, even after registration closes |
+| Ticker transport item | "University buses to and from campus", no stop count | Routes are not final, so a count could go stale |
+| Hours stat | Computed from `startsAt`/`endsAt` (8.5); the count-up keeps one decimal for non-whole numbers | Rounding would have shown 9, which is wrong |
 | Credit | "Built by CSE 57" | Owner's choice (read "CSCV27" as CSE 57) |
 | Host and domain | Netlify free tier, `lastcommit.netlify.app`, GitHub auto-deploy; custom domain later | Owner set it up; keep this address |
 | Raw assets | Committed to git (about 9.6 MB) | Lets anyone re-run the image script |
@@ -200,20 +220,26 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - A `vite preview` from an earlier session may still hold port 4173. Use `--port 4174` rather than trusting the old server: it can serve a stale file list after a rebuild.
 - The owner's VS Code has the Console Ninja extension. It injects a 70 KB script into local Vite pages, before `<meta charset>`. Local Lighthouse then shows best practices 96 (charset) and lower performance. It is not in `dist/` and not on Netlify; check with `curl -s localhost:4174 | head -c 200`.
 - `site` uses `satisfies Site`, which keeps the inferred type. An optional field that no data sets does not exist on `site.x`, so components cannot read it. Remove the field or set it in the data.
+- Stopping a background `npm run preview` task leaves the `vite` child process running, and Vite then refuses a new preview ("Found another Vite preview process for this project"). Find the process on the port (`Get-NetTCPConnection -LocalPort 4174`), check its command line, then stop it.
+- A reviewer agent that reads the working tree during a temporary test edit (e.g. `closesAt` in the past) reports it as a bug. Do temporary edits when no agent is reading, and confirm with `git diff` that they are gone before committing.
+- Organiser documents can contradict themselves (two numbers for one person, two spellings for one place). Never pick one silently: use a `{placeholder}` for conflicting facts, and record spelling choices in **Decisions**.
 
 ## How to verify a change
 1. `npm run lint` and `npm run build`: zero errors, zero warnings.
-2. `npm run preview` (http://localhost:4173), then in Chrome:
+2. `npm run preview -- --port 4174 --strictPort` (port 4173 may be held by an old server, see Lessons learned), then in Chrome:
    - desktop 1440 wide and phone 375 wide (iframe trick); no horizontal scrollbar (`document.documentElement.scrollWidth <= innerWidth`)
    - header links and hero buttons land each section at 80 px from the top
    - copy buttons, reference builder, FAQ by keyboard, both pause buttons, mobile menu
-   - closed state: temporarily set `closesAt` in the past, build, check, then revert (never commit it)
+   - content counts match the data, e.g. in the console: `.graph-item` (10), `.bus-card` (7), `#committee h3` (12), `a[href^="tel:"]` (37 = 30 committee + 7 CR), `.todo` (only the open placeholders)
+   - closed state: temporarily set `closesAt` in the past and check with `npm run dev -- --port 5180` (leaves `dist/` alone), then revert and confirm with `git diff` (never commit it)
    - no console errors
-3. Lighthouse mobile, median of 3: `npx lighthouse@12 http://localhost:4173/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new"`. Current: performance about 65, accessibility 100, best practices 100, SEO 100.
-4. After pushing: wait about a minute, then check https://lastcommit.netlify.app (and `curl` the HTML for the right `og:image`).
+3. Lighthouse mobile, median of 3: `npx lighthouse@12 http://localhost:4174/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new"`. Do not rebuild while it runs. Last run (2026-12-03, `b643df5`): performance 68 (68/68/71), accessibility 100, best practices 96, SEO 100. The 96 is the local-only Console Ninja charset failure; the live site sends `charset=UTF-8`.
+4. After pushing: wait about a minute, then open https://lastcommit.netlify.app and repeat the content counts (and `curl` the HTML for the right `og:image`).
 
 ## Known issues
-- Lighthouse mobile performance median is about 65 (it was 94 before the redesign). The cost is the motion system: the first render, the hero split, the kit pin, the intro. See Next steps item 3.
+- Lighthouse mobile performance median is 68 locally (it was 94 before the redesign). The cost is the motion system: the first render, the hero split, the kit pin, the intro. Local numbers also carry the Console Ninja script. See Next steps item 5.
+- After 15 December the About "Register by" card stays (Next steps item 2a).
+- On phones the footer CR table rows get tall: names wrap and the Copy button stacks under the number. Readable and tappable; polish only if the owner asks.
 - Reduced motion and a real phone have not been tested by the owner yet.
 - Netlify free-plan badge on the live site (see Lessons learned).
 
@@ -223,6 +249,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `src/App.tsx`: section order and intro phases
 - `src/components/`: one component per section (see Architecture)
 - `src/components/fx/WaveField.tsx`: hero WebGL shader
+- `src/components/Phone.tsx`: tap-to-call numbers (committee, CR table); `formatPhone` lives in `src/lib/format.ts`
 - `src/lib/gsap.ts`: GSAP registration and media queries
 - `src/lib/format.ts`, `event.ts`, `placeholder.ts`, `clipboard.ts`, `cx.ts`: helpers
 - `src/hooks/useSmoothScroll.ts`, `useNearView.ts`, `useMagnetic.ts`, `useNow.ts`, `useActiveSection.ts`
@@ -233,7 +260,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `README.md`: how-to for people; `CLAUDE.md`: rules for every session
 
 ## Commit history (main)
-`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, then the organiser content commit.
+`093fea6` docs, `0ce9276` assets, `856edb0` scaffold, `a29e78a` images, `ae7b616` content, `c400caa` sections, `54d3037` SEO, `c27d7c7` review fixes, `99fde05` readme, `af3b01b` focus fix, `a099bee` premium redesign, `a6cf0aa` redesign review fixes, `6cf1298` live URL, `0abcc3c` handoff docs, `b643df5` organiser content, then docs-only handoff commits.
 
 ## Session log
 - 2026-12-03: Inventory, reference study, Q&A, plan approved, git init, handover docs.
@@ -242,3 +269,4 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - 2026-12-03: Owner deployed via Netlify + GitHub; site URL set to lastcommit.netlify.app; README deploy section rewritten.
 - 2026-12-03: Docs consolidated for handoff: HANDOVER rewritten (owner context, source facts, architecture, lessons, verification), CLAUDE.md and README brought in line.
 - 2026-12-03: Organiser content: final schedule (times now 11:00 AM to 7:30 PM), proposed bus routes, committee with phones, section CRs, confirmed-payments sheet, Facebook page. Reviewer checked every fact against the sources.
+- 2026-12-03: Docs pass for handoff: key dates table, owner context, open offers and questions in Next steps, verification steps and Lighthouse numbers updated, new lessons learned.
