@@ -9,6 +9,7 @@ import { ExternalIcon, FacebookIcon } from './icons'
 import { MagneticLink } from './MagneticLink'
 import { Phone } from './Phone'
 import { Picture } from './Picture'
+import { ShareButton } from './ShareButton'
 import { Value } from './Value'
 
 const heading = 'font-mono text-xs text-periwinkle-light'
@@ -71,6 +72,10 @@ export function Footer({ open }: { open: boolean }) {
                 </li>
               ))}
             </ul>
+            <h2 className={`${heading} mt-10`}>Tell your batchmates</h2>
+            <p className="mt-4">
+              <ShareButton />
+            </p>
           </div>
 
           <div id="contacts" className="md:col-span-7 md:col-start-6">

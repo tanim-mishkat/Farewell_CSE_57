@@ -31,6 +31,12 @@ export const ExternalIcon = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
+export const ShareIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M12 3v12M8 7l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" />
+  </svg>
+)
+
 export const ArrowIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />

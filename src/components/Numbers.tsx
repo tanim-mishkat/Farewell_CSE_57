@@ -3,6 +3,7 @@ import { site } from '../data/site'
 import type { StatIcon } from '../data/types'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
+import { useOnScreen } from '../hooks/useOnScreen'
 import { holdToPause } from '../lib/interaction'
 import { cx } from '../lib/cx'
 import { CapIcon, ClockIcon, NoteIcon, SectionsIcon } from './icons'
@@ -54,6 +55,8 @@ function Stats({ copy = false }: { copy?: boolean }) {
 export function Numbers() {
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
+  const viewport = useRef<HTMLDivElement>(null)
+  useOnScreen(viewport)
 
   // Numbers count up once they scroll into view.
   useGSAP(
@@ -86,10 +89,12 @@ export function Numbers() {
   return (
     <section id="numbers" ref={root} aria-label="The farewell in numbers" className="on-dark relative isolate overflow-hidden bg-night py-16 text-white md:py-24">
       <div
+        ref={viewport}
+        data-on="false"
         {...holdToPause}
         className="numbers-viewport group overflow-hidden select-none [-webkit-touch-callout:none] max-md:[mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)] md:shell md:select-auto"
       >
-        <div className="flex w-max group-data-[held=true]:[animation-play-state:paused] max-md:motion-safe:animate-marquee [--marquee-duration:24s] md:w-full">
+        <div className="flex w-max group-data-[held=true]:[animation-play-state:paused] group-data-[on=false]:[animation-play-state:paused] max-md:motion-safe:animate-marquee [--marquee-duration:24s] md:w-full">
           <Stats />
           <Stats copy />
         </div>

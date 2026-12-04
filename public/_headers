@@ -1,0 +1,19 @@
+# Netlify response headers. Vite copies this file into dist/.
+
+# Built JS, CSS and fonts have a content hash in their names, so a new build gets new names.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images keep their names when replaced, so cache them for a day and refresh in the background.
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/the-last-commit.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600

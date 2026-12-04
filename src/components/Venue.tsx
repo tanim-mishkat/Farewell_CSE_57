@@ -6,6 +6,7 @@ import { useNearView } from '../hooks/useNearView'
 import { onTabKey } from '../lib/interaction'
 import { isPlaceholder } from '../lib/placeholder'
 import { cx } from '../lib/cx'
+import { BusStopFinder } from './BusStopFinder'
 import { ArrowIcon, ClockIcon, ExternalIcon, PinIcon } from './icons'
 import { Flow } from './Flow'
 import { MagneticLink } from './MagneticLink'
@@ -163,6 +164,8 @@ export function Venue() {
               })}
             </div>
           </div>
+
+          <BusStopFinder />
 
           <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`}>
             <ul

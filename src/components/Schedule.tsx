@@ -2,10 +2,29 @@ import { useRef } from 'react'
 import { site } from '../data/site'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
+import { useBefore } from '../hooks/useBefore'
+import { useNow } from '../hooks/useNow'
+import { scheduleTimes } from '../lib/event'
+import { cx } from '../lib/cx'
+import { googleCalendarUrl, ICS_FILE, programme } from '../lib/calendar'
+import { ArrowIcon, ExternalIcon } from './icons'
 import { SectionHeading } from './SectionHeading'
+
+const times = scheduleTimes(
+  site.schedule.items.map((item) => item.time),
+  site.event.startsAt,
+)
+
+const pill = 'rounded-full px-3 py-1 font-mono text-xs font-normal tracking-normal'
 
 export function Schedule() {
   const { schedule } = site
+  // On the event day the plan marks the item that is on now and the one after it.
+  const beforeStart = useBefore(site.event.startsAt)
+  const beforeEnd = useBefore(site.event.endsAt)
+  const live = !beforeStart && beforeEnd
+  const now = useNow(60_000, live)
+  const current = live ? times.filter((t) => t <= now).length - 1 : -1
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
@@ -41,9 +60,25 @@ export function Schedule() {
     <section id="schedule" ref={root} aria-labelledby="schedule-title" className="on-dark bg-night py-24 text-white md:py-36">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeading id="schedule-title" kicker="git log --graph" className="lg:sticky lg:top-28">
-            Plan for the day
-          </SectionHeading>
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading id="schedule-title" kicker="git log --graph">
+              Plan for the day
+            </SectionHeading>
+            <ul aria-label="Add the programme to your calendar" className="mt-8 flex flex-col items-start gap-3 font-semibold">
+              <li>
+                <a href={googleCalendarUrl(programme)} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2">
+                  Add to Google Calendar
+                  <ExternalIcon width={16} height={16} />
+                </a>
+              </li>
+              <li>
+                <a href={`/${ICS_FILE}`} download className="link inline-flex items-center gap-2">
+                  Add to other calendars (.ics)
+                  <ArrowIcon width={16} height={16} className="rotate-90" />
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <ol className="graph relative lg:col-span-7 lg:col-start-6">
@@ -56,9 +91,9 @@ export function Schedule() {
               <div className="graph-text">
                 <p className="flex flex-wrap items-center gap-x-4 gap-y-2 font-display text-[1.625rem] leading-tight font-semibold tracking-[-0.03em] md:text-[2.25rem]">
                   {item.title}
-                  {i === schedule.items.length - 1 && (
-                    <span className="rounded-full bg-yellow px-3 py-1 font-mono text-xs font-normal tracking-normal text-ink">HEAD -&gt; main</span>
-                  )}
+                  {i === current && <span className={cx(pill, 'bg-white text-ink')}>Now</span>}
+                  {current >= 0 && i === current + 1 && <span className={cx(pill, 'border border-white/40 text-white')}>Next</span>}
+                  {i === schedule.items.length - 1 && <span className={cx(pill, 'bg-yellow text-ink')}>HEAD -&gt; main</span>}
                 </p>
                 {item.detail && <p className="mt-2 max-w-xl text-white/70">{item.detail}</p>}
               </div>
