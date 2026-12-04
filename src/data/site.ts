@@ -14,6 +14,8 @@ const formUrl = 'https://forms.gle/USXEQChahqJgLHnk7'
 // Organisers add each participant here once their payment is confirmed.
 const confirmedListUrl = 'https://docs.google.com/spreadsheets/d/1JZQJwH_5_n22PXvIz6FemRFkfUT029oMMt7F2WEgXXE/edit?usp=sharing'
 const confirmedNote = 'Your details appear in the confirmed list **after the organisers confirm your payment**.'
+// Students who want to perform write their name and section under a segment in this sheet.
+const culturalSheetUrl = 'https://docs.google.com/spreadsheets/d/1fFAFkCmay6Z7qENjLWFDFas41peNTdAoKKC_LmzwT1I/edit?usp=sharing'
 const facebookPage = 'https://www.facebook.com/mucse57'
 const spot = 'Front area of the Academic Building and Extension Room-1'
 const sections = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
@@ -289,6 +291,11 @@ export const site = {
     {
       question: 'Is there transport?',
       answer: 'Yes. University buses run to campus and back. See the proposed routes and times under Getting there.',
+    },
+    {
+      question: 'How can I perform in the cultural segment?',
+      answer: 'Open the cultural sheet. Write your **name and section** under the segment you want to join.',
+      link: { label: 'Open the cultural sheet', url: culturalSheetUrl },
     },
     {
       question: 'Where can I get updates?',

@@ -22,7 +22,7 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`).
 
 ## Last updated
-2026-12-04, after fine-tune round 4 (owner request by voice) and a docs pass for handoff. Last code commit: `9ed6389` (fine-tune round 4). Docs commits after it: `970821b` (collaborator guide), `97e0c78` (live check) and the handoff docs pass. Everything is pushed and live; the working tree is clean.
+2026-12-04: a collaborator branch (`feat/cultural-signup-sheet`, opened as a PR to the owner) adds the cultural segment sign-up sheet to the FAQ. Before that: fine-tune round 4 (owner request by voice) and a docs pass for handoff. Last code commit: `9ed6389` (fine-tune round 4). Docs commits after it: `970821b` (collaborator guide), `97e0c78` (live check) and the handoff docs pass. Everything is pushed and live; the working tree is clean.
 
 ## Current status
 Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The programme is on 9 January 2027.
@@ -100,6 +100,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
 - Committee: 12 teams with names and sections, from the organisers' committee list (PDF). The site shows no committee phone numbers (owner, 2026-12-03).
 - Section CRs (owner): A Ihfaz Ahmed, B Aninda Paul Joy, C Mostafizur Rahman, D Mahinur Rahman Pamel, E Ahmed, F and G Md. Tanimur Rahman Mishkat. Phones come from the committee list.
 - Confirmed payments: organisers add each participant to a Google Sheet after confirming their payment (`registration.confirmedListUrl`).
+- Cultural segment sign-up (organisers' message, 2026-12-04): students who want to perform write their name and section under the segment they want in a Google Sheet (`culturalSheetUrl` in site.ts, shown in the FAQ). No deadline was given.
 - Facebook page for updates: https://www.facebook.com/mucse57. It is the only social link (owner, 2026-12-03): no group, no Instagram.
 - Owner confirmed Ahmed and Subroto agreed to their payment details being public.
 
@@ -295,6 +296,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
 | Committee gaps | Retired in pass 2: committee phones are no longer shown, so Shifat's two numbers and Asad Rahman's blank phone do not appear. Kept as a record | Never publish a number that may be wrong |
 | Section CRs | A Ihfaz Ahmed, B Aninda Paul Joy, C Mostafizur Rahman, D Mahinur Rahman Pamel, E Ahmed, F and G Md. Tanimur Rahman Mishkat; one row per section | Owner named them; phones come from the committee list |
 | Phone links | `Phone.tsx` normalises to 01XXXXXXXXX and links `tel:+88...`; anything else shows as plain text. Used for the section CR table | Numbers may later be typed as +880 or with spaces |
+| Cultural sign-up | FAQ item "How can I perform in the cultural segment?" with a link to the organisers' sheet. Not in the Schedule: its items have no links, and the layout is locked | Collaborator request (2026-12-04); the FAQ already supports links, so no layout change |
 | Confirmed list | Google Sheet link in Register (also when closed) and the FAQ; one shared sentence (`registration.confirmedNote`) | People check it after paying, even after registration closes |
 | Hours stat | Computed from `startsAt`/`endsAt` (8.5); the count-up keeps one decimal for non-whole numbers | Rounding would have shown 9, which is wrong |
 | Credit | "Built by CSE 57", in the footer sign-off next to the CSE 57 logo | Owner's choice (read "CSCV27" as CSE 57); round 4: the owner chose the CSE 57 logo next to the credit |
@@ -482,3 +484,4 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - 2026-12-03: Fine-tune round 3 (owner request by voice): plan approved; asset renames; sticker intro with a 5 s wait; sky hero with the colour drawing; title settle fix; header and CTA system; kit pin on every width; bento icons; section letter and wipe; MU logo in the footer; Venue campus photo; owner asked for no people photos and solid backgrounds, so Schedule and Footer are plain night; reviewer pass, fixes, re-review; checks at 4 widths. Committed `79a2c1f`, pushed, live check passed (bundle names match, intro plays, no console messages).
 - 2026-12-03: Fine-tune round 4 (owner request by voice): section washes in Venue, Committee and FAQ; Committee as its own blue card with a negative campus drawing; exact spot callout; nav pills; full-screen phone menu; back to top; key-detail highlights; gallery images eager once near. The footer first ended on a paper panel with the coloured MU logo; after owner feedback it stays night and ends with the English MU logo (recoloured for night) at full width. Reviewer pass (14 findings, 13 fixed) and re-review; checks at 375, 768, 1024 and 1440; Lighthouse 6-round A/B (median 63 against 68 for the round-3 build; accessibility 100). Committed `9ed6389` and `970821b`, pushed, live check passed (`97e0c78`).
 - 2026-12-04: Docs pass for handoff: status, owner feedback from round 4, the re-review fixes, open offers (Netlify badge, MU logo credit, performance) in Next steps, the Lighthouse A/B method and round-4 numbers in the verify steps, Known issues and two lessons (LCP race, browser tool limits). CLAUDE.md phase line and two rules; README, CONTRIBUTING and assets/README brought in line.
+- 2026-12-04: Collaborator (Jahid, 57C): cultural segment sign-up sheet added as a new FAQ item with a link (`culturalSheetUrl`); README and HANDOVER updated. On branch `feat/cultural-signup-sheet` for the owner's review.

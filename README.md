@@ -46,6 +46,7 @@ All text, dates and links are in `src/data/site.ts`. You do not need to change a
 | Committee | `committee.teams` |
 | Section CRs and phone numbers | `crs` |
 | FAQ | `faq` |
+| Cultural segment sign-up sheet | `culturalSheetUrl` |
 | About text | `about` |
 | Scrolling ticker lines | `ticker` |
 | Facebook page | `facebookPage` |
