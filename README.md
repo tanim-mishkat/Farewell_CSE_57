@@ -4,7 +4,7 @@ The Last Commit is the farewell programme website for CSE Batch 57, Sections A t
 
 It is a static site with no backend. The site shows the facts and links to the Google Form. Organisers handle registration and payment.
 
-Live site: https://mu-cse-57.vercel.app (the domain mucse57.com is being connected; see "Custom domain" below)
+Live site: https://mucse57.com
 
 Status: the design, content and section layout were approved on 3 December 2026. The latest polish round went live on 4 December 2026. Changes from here are small fixes, polish and organiser content as it arrives. `HANDOVER.md` has the full status and next steps.
 
@@ -177,7 +177,7 @@ After you change the link or the image, paste the URL in the Facebook Sharing De
 
 ### Custom domain
 
-The site uses the domain mucse57.com. It was bought at Hostinger and is being connected to Vercel. The steps for any domain are the same.
+The site uses the domain mucse57.com, bought at Hostinger and connected to Vercel on 2026-12-05. The steps for any domain are the same.
 
 1. In Vercel, open the project, then Settings, then Domains. Add the domain, and add `www` as a redirect to it.
 2. At the DNS provider (for this site, Hostinger: hPanel, Domains, DNS / Nameservers), replace the root A record and the `www` CNAME with the exact values Vercel shows.
@@ -185,7 +185,7 @@ The site uses the domain mucse57.com. It was bought at Hostinger and is being co
 4. Set `site.meta.url` in `src/data/site.ts` to the new address (`https://mucse57.com`), then push to `main`. Link previews, search results and the sitemap then use it.
 5. Paste the new address in the Facebook Sharing Debugger and click "Scrape Again".
 
-The steps for the switch, and the old address redirect, are in `HANDOVER.md`, Next steps item 1.
+The old address https://lastcommit.netlify.app forwards every link to the same page on mucse57.com (`netlify.toml`). Keep that Netlify site connected to the repo, or old links stop working. Details are in `HANDOVER.md`, Next steps item 1.
 
 ## How the page looks and moves
 
@@ -211,7 +211,7 @@ To change colours or fonts, see `src/index.css` and the design rules in `CLAUDE.
 assets/                       Original images. Never edit or delete. See assets/README.md.
 public/images/                Optimised WebP images, made by npm run images.
 vercel.json                   Vercel headers (caching and security).
-public/_headers               The old Netlify headers. Kept only until the Netlify address redirects, then removed.
+netlify.toml                  Forwards the old Netlify address to mucse57.com.
 scripts/optimize-images.mjs   Image pipeline.
 src/data/site.ts              All content.
 src/data/types.ts             Content types.

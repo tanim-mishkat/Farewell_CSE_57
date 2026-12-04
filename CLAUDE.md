@@ -4,7 +4,7 @@ Standing rules for every session in this repo. Read `HANDOVER.md` first. Update 
 
 ## What this is
 "The Last Commit", the farewell programme website for CSE Batch 57 (Sections A to G), Department of CSE, Metropolitan University, Sylhet.
-- Live: https://mu-cse-57.vercel.app for now. The domain mucse57.com is being connected; it becomes the address after the second push (HANDOVER.md, "Next steps" item 1). The old Netlify address https://lastcommit.netlify.app still serves the site and will redirect.
+- Live: https://mucse57.com (Vercel, since 2026-12-05). `www.mucse57.com` and the old Netlify address https://lastcommit.netlify.app forward to it. Keep the Netlify site connected to the repo: its `netlify.toml` redirect keeps links already shared on Facebook working.
 - Readers: batchmates opening the link from Facebook on phones; many are not native English speakers.
 - Phase: **fine-tuning**. The owner approved all design, content and section design on 2026-12-03 (baseline `1829757`; fine-tune rounds 3 and 4 were owner requests and are part of it, so the live site is the target). Keep changes small. Do not restructure sections or change the section order, colours, palette, fonts, layouts, intro or approved copy unless the owner asks for that exact change. See HANDOVER.md, "Fine-tuning phase".
 
@@ -36,7 +36,7 @@ All scripts must stay cross-platform (the owner uses Windows). Use plain Node, n
 - **Photo card page** (`/card/`): a second Vite entry, `card/index.html` + `src/card/`. The home page leads to it from its own section (`CardSection.tsx`), which draws two sample cards off screen into `<img>` tags (no canvas in the page). The card is drawn on a canvas in the browser; the visitor's photo never leaves their phone. Its words change by date (`src/lib/cardPhase.ts`, text in `site.card`). It must not import GSAP or Lenis.
 - **Images**: originals in `assets/` (names and sources in `assets/README.md`), optimised WebP copies in `public/images/` (made by `scripts/optimize-images.mjs`).
 - **Styles**: Tailwind tokens and keyframes in `src/index.css`.
-- **Headers**: response headers (caching, security) for Vercel are in `vercel.json` at the repo root. `public/_headers` is the old Netlify file, kept only until the Netlify address redirects.
+- **Headers and redirects**: response headers (caching, security) are in `vercel.json` at the repo root. `netlify.toml` only forwards the old Netlify address to mucse57.com.
 - **Motion**: plugins registered once in `src/lib/gsap.ts`; smooth scroll in `src/hooks/useSmoothScroll.ts`; hero shader in `src/components/fx/WaveField.tsx`.
 
 ## Assets rule

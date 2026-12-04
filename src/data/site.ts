@@ -41,7 +41,7 @@ export const site = {
   meta: {
     title: 'The Last Commit | CSE 57 Farewell',
     description: `The farewell programme of CSE Batch 57, Metropolitan University, Sylhet. ${formatDate(startsAt)} on campus. Fee, payment and registration details.`,
-    url: 'https://lastcommit.netlify.app',
+    url: 'https://mucse57.com',
     siteName: 'The Last Commit',
     locale: 'en_GB',
     ogImage: {

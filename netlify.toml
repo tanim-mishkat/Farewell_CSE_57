@@ -1,0 +1,6 @@
+# The site moved to Vercel at mucse57.com. This old Netlify site only forwards links that were already shared.
+[[redirects]]
+  from = "https://lastcommit.netlify.app/*"
+  to = "https://mucse57.com/:splat"
+  status = 301
+  force = true
