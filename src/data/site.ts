@@ -115,7 +115,7 @@ export const site = {
       { name: 'Custom T-shirt, for signing', image: img('kit-tshirt', [700, 1200], 1200, 636, 'White CSE 57 T-shirt, front and back, with the logo and campus print.') },
       { name: 'Water bottle', image: img('kit-bottle', [400, 520], 520, 650, 'White water bottle with the CSE 57 logo.') },
       { name: 'Keychain', image: img('kit-keychain', [400, 520], 520, 650, 'Round keychain with the CSE 57 logo.') },
-      { name: 'Photo frame', image: img('kit-photo-frame', [400, 800], 800, 1000, 'Photo frame with the CSE 57 logo inside.'), note: 'Sample image' },
+      { name: 'Photo frame', image: img('kit-photo-frame', [400, 800], 800, 1000, 'Photo frame holding a Batch 57 group photo.'), note: 'Sample image' },
     ],
     extras: 'Chocolates and other souvenirs',
     lead: 'Every registration comes with this farewell kit, plus chocolates and other souvenirs.',
