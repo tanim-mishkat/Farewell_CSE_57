@@ -327,7 +327,16 @@ export const site = {
   ],
 
   department: 'Department of CSE, Metropolitan University, Sylhet',
-  credit: 'Built by CSE 57',
+  copyright: '© 2026 CSE Batch 57',
+  // The people who designed and built the site, each linked to their Facebook profile.
+  credits: {
+    title: 'Designed and developed by',
+    people: [
+      { name: 'Tanimur Rahman Mishkat', url: 'https://www.facebook.com/muhammad.mishkat.45314' },
+      { name: 'Jahid Hasan', url: 'https://www.facebook.com/jahidjubaer17/' },
+      { name: 'Tanoy Acharjee', url: 'https://www.facebook.com/tanoyacharjee.dhrubo' },
+    ],
+  },
 
   images: {
     logo: img('logo-cse57', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),

@@ -132,7 +132,8 @@ export interface Site {
   faq: readonly { question: string; answer: string; link?: Link }[]
   /** Footer sign-off line, above the university logo. */
   department: string
-  credit: string
+  copyright: string
+  credits: { title: string; people: { name: string; url: string }[] }
   /** campus.sizes: the sizes attribute for the hero drawing. logo: the logo's own colours on a transparent background; logoWhite: the same in white. muLogo: the English university logo, reversed for the night footer. campusNegative: the drawing as white lines. */
   images: {
     logo: Image

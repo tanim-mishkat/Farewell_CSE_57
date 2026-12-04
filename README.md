@@ -190,7 +190,7 @@ After you change the link or the image, paste the URL in the Facebook Sharing De
 - Key details have a yellow marker.
 - On a computer, the menu links sit in the header. On a phone, the menu button opens a full-screen menu. It has numbered links, and a Register button while registration is open.
 - A round yellow back-to-top button appears at the bottom right after the first screen.
-- The footer stays dark to the end. It shows the CSE 57 logo, "Built by CSE 57" and the department line, then the English university logo at full width.
+- The footer stays dark to the end. It shows the "Designed and developed by" credits (`credits` in `src/data/site.ts`), then the CSE 57 logo, the copyright line and the department line, over a faint copy of the English university logo.
 - Motion uses GSAP and Lenis (smooth scrolling). The hero background is a small WebGL animation of wavy lines.
 - The ticker and poster rows pause when the mouse is over them. On phones, the numbers row pauses while you press and hold it. The kit row slides sideways as you scroll, on every screen size. The washes stop moving when their section is off screen.
 - There are no pause buttons.
