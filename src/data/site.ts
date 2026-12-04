@@ -137,6 +137,12 @@ export const site = {
 
   // Final programme plan from the organisers.
   schedule: {
+    // Add to calendar: one entry for the whole day, with a reminder the day before.
+    calendar: {
+      title: 'The Last Commit, CSE 57 Farewell Programme',
+      location: `${spot}, Metropolitan University campus, Sylhet`,
+      details: 'Farewell programme of CSE Batch 57, Metropolitan University. Plan, buses and FAQ:',
+    },
     items: [
       { time: '11:00 AM', title: 'Reporting and arrival' },
       { time: '11:20 AM', title: 'Farewell kit distribution' },

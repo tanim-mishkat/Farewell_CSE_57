@@ -23,7 +23,7 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`). `public/_headers` sets caching and security headers.
 
 ## Last updated
-2026-12-04, by a collaborator session (Jahid Hasan, 57C). Live (`main`): fine-tune round 4 (`9ed6389`) plus docs. Waiting for the owner to merge, in this order: `feat/cultural-signup-sheet` (cultural sheet in the FAQ), then `fix/safe-fixes` (roadmap S1 to S8, built on the first branch). See **Next steps** item 2.
+2026-12-04, by a collaborator session (Jahid Hasan, 57C). Live (`main`): fine-tune round 4 (`9ed6389`) plus docs. Waiting for the owner to merge, in this order: `feat/cultural-signup-sheet` (cultural sheet in the FAQ), then `fix/safe-fixes` (roadmap S1 to S8, built on the first branch), then `feat/add-to-calendar` (F1, built on the second). See **Next steps** item 2.
 
 ## Current status
 Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The organisers may extend it: change `closesAt` (README "Extend or close registration"). The programme is on 9 January 2027.
@@ -119,7 +119,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
    | S6 | `engines.node >= 22` in package.json | `fix/safe-fixes` | done, PR open |
    | S7 | README: payment, kit, gallery, section photo and `meta.url` rows | `fix/safe-fixes` | done, PR open |
    | S8 | This file slimmed; history moved to `HISTORY.md`; who pushes made clear | `fix/safe-fixes` | done, PR open |
-   | F1 | Add to calendar: an `.ics` file built from site.ts plus a Google Calendar link, in Schedule | | to do |
+   | F1 | Add to calendar: an `.ics` file built from site.ts plus a Google Calendar link, in Schedule | `feat/add-to-calendar` | done, PR open |
    | F2 | Share button: the phone's share sheet, else WhatsApp and copy link, in the footer | | to do |
    | F3 | Find my bus stop: a stop picker in Venue that lists the buses for that stop, both ways | | to do |
    | F4 | Event-day schedule: on 9 January the Schedule marks "Now" and "Next" by itself | | to do |
@@ -355,6 +355,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - `src/lib/interaction.ts`: press-and-hold pause (`holdToPause`) and tab keys (`onTabKey`)
 - `src/lib/format.ts`, `event.ts`, `placeholder.ts`, `clipboard.ts`, `cx.ts`: helpers
 - `src/hooks/useSmoothScroll.ts`, `useNearView.ts`, `useMagnetic.ts`, `useNow.ts` (countdown clock), `useActiveSection.ts`, `useBefore.ts` (flips once at a moment, e.g. `closesAt`), `useOnScreen.ts` (`data-on` for CSS pauses)
+- `src/lib/calendar.ts`: the programme as a Google Calendar link and an `.ics` file. `vite.config.ts` writes `the-last-commit.ics` into the build and serves it in dev
 - `public/_headers`: Netlify caching and security headers; `vite.config.ts` also writes the event JSON-LD, `robots.txt` and `sitemap.xml`
 - `src/index.css`: tokens, components, keyframes, reduced-motion rules
 - `vite.config.ts`: SEO and preview tags from site.ts

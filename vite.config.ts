@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { site } from './src/data/site.ts'
 import { formatDate } from './src/lib/format.ts'
+import { ICS_FILE, icsFile, programme } from './src/lib/calendar.ts'
 
 // Event details for search engines (schema.org JSON-LD), from site.ts.
 function eventData(image: string) {
@@ -78,7 +79,15 @@ function siteMeta(): Plugin {
         injectTo: 'body',
       },
     ],
+    // The dev server has no build output, so it makes the calendar file on request.
+    configureServer(server) {
+      server.middlewares.use(`/${ICS_FILE}`, (_req, res) => {
+        res.setHeader('Content-Type', 'text/calendar; charset=utf-8')
+        res.end(icsFile(programme))
+      })
+    },
     generateBundle() {
+      this.emitFile({ type: 'asset', fileName: ICS_FILE, source: icsFile(programme) })
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *
 Allow: /
 

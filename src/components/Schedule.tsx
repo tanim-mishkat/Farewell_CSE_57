@@ -2,6 +2,8 @@ import { useRef } from 'react'
 import { site } from '../data/site'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
+import { googleCalendarUrl, ICS_FILE, programme } from '../lib/calendar'
+import { ArrowIcon, ExternalIcon } from './icons'
 import { SectionHeading } from './SectionHeading'
 
 export function Schedule() {
@@ -41,9 +43,25 @@ export function Schedule() {
     <section id="schedule" ref={root} aria-labelledby="schedule-title" className="on-dark bg-night py-24 text-white md:py-36">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeading id="schedule-title" kicker="git log --graph" className="lg:sticky lg:top-28">
-            Plan for the day
-          </SectionHeading>
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading id="schedule-title" kicker="git log --graph">
+              Plan for the day
+            </SectionHeading>
+            <ul aria-label="Add the programme to your calendar" className="mt-8 flex flex-col items-start gap-3 font-semibold">
+              <li>
+                <a href={googleCalendarUrl(programme)} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2">
+                  Add to Google Calendar
+                  <ExternalIcon width={16} height={16} />
+                </a>
+              </li>
+              <li>
+                <a href={`/${ICS_FILE}`} download className="link inline-flex items-center gap-2">
+                  Add to other calendars (.ics)
+                  <ArrowIcon width={16} height={16} className="rotate-90" />
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <ol className="graph relative lg:col-span-7 lg:col-start-6">

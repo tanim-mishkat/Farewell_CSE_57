@@ -98,7 +98,10 @@ export interface Site {
   numbers: readonly { value: number; label: string; icon: StatIcon }[]
   /** highlight: one item shown large on the card. */
   included: readonly { title: string; highlight?: string; items: readonly string[] }[]
-  schedule: { items: readonly { time: string; title: string; detail?: string }[] }
+  schedule: {
+    calendar: { title: string; location: string; details: string }
+    items: readonly { time: string; title: string; detail?: string }[]
+  }
   buses: { note: string; updatesUrl: string; toCampus: readonly BusRoute[]; fromCampus: readonly BusRoute[] }
   /** One group photo per section. note: small label on the photo, e.g. "Sample image". */
   sectionPhotos: { lead: string; items: readonly { section: string; image: Image; note?: string }[] }

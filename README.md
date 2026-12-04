@@ -46,6 +46,7 @@ All text, dates and links are in `src/data/site.ts`. You do not need to change a
 | Payment reference format | `reference` |
 | Exact spot on campus | `spot` |
 | Programme schedule | `schedule.items` |
+| Add-to-calendar entry (title, place, note) | `schedule.calendar` (date and time come from `event`) |
 | Bus routes | `buses` |
 | Farewell kit items and pictures | `kit` |
 | Section photos | `sectionPhotos` |
