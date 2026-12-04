@@ -56,6 +56,7 @@ All text, dates and links are in `src/data/site.ts`. You do not need to change a
 | FAQ | `faq` |
 | Cultural segment sign-up sheet | `culturalSheetUrl` |
 | Message sent with the footer share button | `share` |
+| Photo card page: title, intro line and the words for each phase | `card` |
 | About text | `about` |
 | Scrolling ticker lines | `ticker` |
 | Facebook page | `facebookPage` |
@@ -66,6 +67,7 @@ Notes:
 - Dates are ISO strings, for example `'2027-01-09T11:00:00+06:00'`. The `+06:00` part means Bangladesh time. The site always shows Dhaka time.
 - A value written as `{Like this}` is a placeholder. The page shows it in a dashed "to fill" style, and hides copy buttons and links for it. To fill it, replace the whole string, braces included.
 - To mark a key detail, wrap it in double asterisks, for example `**Everyone is welcome.**`. The page shows it with a yellow marker. Use one or two per paragraph. Use it only in About paragraphs, Register steps, the confirmed list note, the bus note and FAQ answers. Do not use it in headings, the schedule, the kit list, the ticker or `about` statement.
+- The photo card (`/card/`) picks its words by date, in Dhaka time: `registering` until `closesAt`, then `countdown` (`{days}` becomes the days left), `today` on 9 January, and `after` once `endsAt` has passed. To see another phase's card before its day, open `/card/?phase=today` (or `registering`, `countdown`, `after`).
 - Each bus lists its stops in travel order. `'Campus'` is the last stop on a bus to campus, and the first stop on a return bus.
 
 These values are still placeholders or not final:
@@ -143,6 +145,15 @@ To use a real photo for each section:
 3. Run `npm run images`.
 4. In `sectionPhotos.items` in `src/data/site.ts`, set each item's `image` and remove `note: 'Sample image'`.
 
+### Add a committee photo
+
+Each committee member shows their initials in a circle until a photo is added.
+
+1. Add a square portrait to `assets/`, named `photo-member-<name>.jpeg` (for example `photo-member-jahid-hasan.jpeg`), at least 192 px wide. Use only photos the person agreed to.
+2. In `scripts/optimize-images.mjs`, add a line that makes `member-<name>` at 96 and 192 px.
+3. Run `npm run images`.
+4. In `committee.teams` in `src/data/site.ts`, pass the image as the third value: `member('Jahid Hasan', 'C', img('member-jahid-hasan', [96, 192], 192, 192, ''))`.
+
 ### Change a logo
 
 - The CSE 57 logo comes from `assets/brand-cse57-logo.jpeg`. The script makes the ink logo (header), the white logo (phone menu and footer) and the favicons from it. To use a new logo, add the new original with the `brand-` prefix, point every `brand-cse57-logo.jpeg` line in the script to it (search the script for the file name), then run `npm run images`.
@@ -179,7 +190,7 @@ After you change the link or the image, paste the URL in the Facebook Sharing De
 - Key details have a yellow marker.
 - On a computer, the menu links sit in the header. On a phone, the menu button opens a full-screen menu. It has numbered links, and a Register button while registration is open.
 - A round yellow back-to-top button appears at the bottom right after the first screen.
-- The footer stays dark to the end. It shows the CSE 57 logo, "Built by CSE 57" and the department line, then the English university logo at full width.
+- The footer stays dark to the end. It shows the "Designed and developed by" credits (`credits` in `src/data/site.ts`), then the CSE 57 logo, the copyright line and the department line, over a faint copy of the English university logo.
 - Motion uses GSAP and Lenis (smooth scrolling). The hero background is a small WebGL animation of wavy lines.
 - The ticker and poster rows pause when the mouse is over them. On phones, the numbers row pauses while you press and hold it. The kit row slides sideways as you scroll, on every screen size. The washes stop moving when their section is off screen.
 - There are no pause buttons.
@@ -201,6 +212,7 @@ src/data/types.ts             Content types.
 src/components/               One component per section, plus Flow (washes), Rich (key details),
                               MobileMenu (phone menu) and BackToTop.
 src/components/fx/            The WebGL wave-line shader (hero and intro).
+card/index.html, src/card/     The photo card page (/card/): form, canvas drawing, its own entry.
 src/lib/                      Helpers: formatting, event phase, placeholders, GSAP setup, press-and-hold and tab keys, intro sound.
 src/hooks/                    React hooks: smooth scroll, lazy animation setup, on-screen pause,
                               deadline switch, clock, active section, magnetic buttons.

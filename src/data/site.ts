@@ -33,7 +33,7 @@ const img = (name: string, widths: number[], width: number, height: number, alt:
   alt,
 })
 const poster = (name: string, alt: string, square = false) => img(name, [600], 600, square ? 600 : 800, alt)
-const member = (name: string, section: string): Member => ({ name, section: `57${section}` })
+const member = (name: string, section: string, photo?: Image): Member => ({ name, section: `57${section}`, ...(photo && { photo }) })
 // Stand-in for every section until the real group photos arrive.
 const sectionPhoto = img('batch-57-collage', [800, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
 
@@ -115,7 +115,7 @@ export const site = {
       { name: 'Custom T-shirt, for signing', image: img('kit-tshirt', [700, 1200], 1200, 636, 'White CSE 57 T-shirt, front and back, with the logo and campus print.') },
       { name: 'Water bottle', image: img('kit-bottle', [400, 520], 520, 650, 'White water bottle with the CSE 57 logo.') },
       { name: 'Keychain', image: img('kit-keychain', [400, 520], 520, 650, 'Round keychain with the CSE 57 logo.') },
-      { name: 'Photo frame', image: img('kit-photo-frame', [400, 800], 800, 1000, 'Photo frame with the CSE 57 logo inside.'), note: 'Sample image' },
+      { name: 'Photo frame', image: img('kit-photo-frame', [400, 800], 800, 1000, 'Photo frame holding a Batch 57 group photo.'), note: 'Sample image' },
     ],
     extras: 'Chocolates and other souvenirs',
     lead: 'Every registration comes with this farewell kit, plus chocolates and other souvenirs.',
@@ -175,7 +175,7 @@ export const site = {
   },
 
   sectionPhotos: {
-    lead: 'Group photos of every section of Batch 57.',
+    lead: 'Group photos of each section of Batch 57. Each real photo replaces the sample as it arrives.',
     items: sections.map((section) => ({ section, image: sectionPhoto, note: 'Sample image' })),
   },
 
@@ -231,7 +231,7 @@ export const site = {
           member('Rajarshi Das Rachi', 'F'),
         ],
       },
-      { name: 'Media and documentation', members: [member('Junak', 'C'), member('Sajib Purno', 'E')] },
+      { name: 'Media and documentation', members: [member('Junak', 'C'), member('Sajib Purno', 'E'), member('Jahid Hasan', 'C')] },
       {
         name: 'Stage and decoration',
         members: [member('Junak', 'C'), member('Joynal Abedin Qureshi', 'E'), member('Asad Rahman', 'A')],
@@ -273,6 +273,20 @@ export const site = {
   // Message for the share button in the footer. The site address is added after it.
   share: 'The Last Commit, the CSE 57 farewell programme. Plan, fee and registration:',
 
+  // The photo card page (/card/). Its message changes by date on its own: until registration closes,
+  // then a countdown, then the event day, then after the event.
+  card: {
+    title: 'Make your photo card',
+    lead: 'Add your photo, name and section, then share the card. The card changes as the programme gets closer.',
+    privacy: 'Your photo stays on your phone. Nothing is uploaded.',
+    phases: {
+      registering: { badge: { above: "I'm", big: 'going' }, line: `Registration closes ${formatDate(closesAt, { year: false })}` },
+      countdown: { badge: { big: '{days}', below: 'days to go', belowOne: 'day to go' }, line: `See you on ${formatDate(startsAt, { year: false })}` },
+      today: { badge: { big: 'Today' }, line: 'See you on campus' },
+      after: { badge: { above: 'I was', big: 'there' }, line: 'Thank you, CSE 57.' },
+    },
+  },
+
   faq: [
     {
       question: 'Who can join?',
@@ -313,7 +327,16 @@ export const site = {
   ],
 
   department: 'Department of CSE, Metropolitan University, Sylhet',
-  credit: 'Built by CSE 57',
+  copyright: '© 2026 CSE Batch 57',
+  // The people who designed and built the site, each linked to their Facebook profile.
+  credits: {
+    title: 'Designed and developed by',
+    people: [
+      { name: 'Tanimur Rahman Mishkat', url: 'https://www.facebook.com/muhammad.mishkat.45314' },
+      { name: 'Jahid Hasan', url: 'https://www.facebook.com/jahidjubaer17/' },
+      { name: 'Tanoy Acharjee', url: 'https://www.facebook.com/tanoyacharjee.dhrubo' },
+    ],
+  },
 
   images: {
     logo: img('logo-cse57', [320, 640], 640, 143, 'CSE 57, Metropolitan University'),

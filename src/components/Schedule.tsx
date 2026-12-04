@@ -64,16 +64,16 @@ export function Schedule() {
             <SectionHeading id="schedule-title" kicker="git log --graph">
               Plan for the day
             </SectionHeading>
-            <ul aria-label="Add the programme to your calendar" className="mt-8 flex flex-col items-start gap-3 font-semibold">
+            <ul aria-label="Add the programme to your calendar" className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-start">
               <li>
-                <a href={googleCalendarUrl(programme)} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2">
+                <a href={googleCalendarUrl(programme)} target="_blank" rel="noopener noreferrer" className="btn btn-yellow w-full sm:w-auto">
                   Add to Google Calendar
                   <ExternalIcon width={16} height={16} />
                 </a>
               </li>
               <li>
-                <a href={`/${ICS_FILE}`} download className="link inline-flex items-center gap-2">
-                  Add to other calendars (.ics)
+                <a href={`/${ICS_FILE}`} download className="btn btn-outline w-full sm:w-auto">
+                  Other calendars (Apple, Outlook)
                   <ArrowIcon width={16} height={16} className="rotate-90" />
                 </a>
               </li>

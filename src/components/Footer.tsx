@@ -4,18 +4,17 @@ import { formatDate } from '../lib/format'
 import { gsap, MOTION, SplitText, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { isPlaceholder } from '../lib/placeholder'
-import { CopyButton } from './CopyButton'
+import { Avatar } from './Avatar'
+import { CrCards } from './CrCards'
 import { ExternalIcon, FacebookIcon } from './icons'
 import { MagneticLink } from './MagneticLink'
-import { Phone } from './Phone'
 import { Picture } from './Picture'
 import { ShareButton } from './ShareButton'
-import { Value } from './Value'
 
 const heading = 'font-mono text-xs text-periwinkle-light'
 
 export function Footer({ open }: { open: boolean }) {
-  const { event, registration, crs, socials, department, credit, images } = site
+  const { event, registration, socials, department, copyright, credits, images } = site
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
@@ -81,50 +80,51 @@ export function Footer({ open }: { open: boolean }) {
           <div id="contacts" className="md:col-span-7 md:col-start-6">
             <h2 className={heading}>Section CRs</h2>
             {open && <p className="mt-3 text-white/80">{registration.cashNote}</p>}
-            <table className="mt-5 w-full text-left">
-              <caption className="sr-only">Section CR names and phone numbers</caption>
-              <thead className="sr-only">
-                <tr>
-                  <th scope="col">Section</th>
-                  <th scope="col">Name</th>
-                  <th scope="col">Phone</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10 border-y border-white/10">
-                {crs.map((cr) => (
-                  <tr key={cr.section}>
-                    <th scope="row" className="w-12 py-3.5 font-display text-lg font-bold text-yellow">
-                      {cr.section}
-                    </th>
-                    <td className="py-3.5 pr-3">
-                      <Value text={cr.name} />
-                    </td>
-                    <td className="py-3.5">
-                      <span className="flex flex-wrap items-center justify-end gap-2">
-                        <Phone number={cr.phone} />
-                        <CopyButton value={cr.phone} label={`Section ${cr.section} CR phone`} />
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <CrCards />
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-white/10 pt-8 md:mt-28 md:flex-row md:items-center md:gap-8">
-          <div className="flex items-center gap-4">
-            <Picture image={{ ...images.logoWhite, alt: '' }} sizes="120px" className="h-7 w-auto md:h-8" />
-            <p>{credit}</p>
-          </div>
-          <p className="text-sm text-white/70 md:flex-1 md:text-center">{department}</p>
-          <p className="font-mono text-sm text-periwinkle-light">HEAD -&gt; main</p>
-        </div>
       </div>
 
-      {/* Room below the logo for the back-to-top button (bottom 1rem / 1.5rem, 3rem tall). */}
-      <div className="px-[3vw] pt-[max(5vw,2.5rem)] pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-[5.5rem]">
-        <Picture image={images.muLogo} sizes="94vw" className="footer-mark block h-auto w-full" />
+      {/* The university logo is a faint backdrop behind the credits and the sign-off row. */}
+      <div className="relative mt-20 md:mt-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-[3vw] bottom-[max(2vw,1rem)] -z-10">
+          <Picture image={{ ...images.muLogo, alt: '' }} sizes="94vw" className="footer-mark block h-auto w-full opacity-[0.09]" />
+        </div>
+
+        <div className="shell">
+          <h2 className={`${heading} border-t border-white/10 pt-14 md:pt-16`}>{credits.title}</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+            {credits.people.map((person) => (
+              <li key={person.name}>
+                <a
+                  href={person.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border border-white/12 bg-night/60 p-4 transition-colors duration-200 hover:border-yellow"
+                >
+                  <Avatar name={person.name} className="size-12 shrink-0 bg-yellow text-base text-ink" />
+                  <span className="min-w-0">
+                    <span className="block font-display text-lg leading-tight font-semibold group-hover:underline">{person.name}</span>
+                    <span className="mt-1 flex items-center gap-1.5 font-mono text-xs text-periwinkle-light">
+                      <FacebookIcon width={14} height={14} />
+                      Facebook profile
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {/* Room at the bottom for the back-to-top button (bottom 1rem / 1.5rem, 3rem tall). */}
+          <div className="mt-[clamp(6rem,14vw,14rem)] flex flex-col gap-4 pt-8 pb-[calc(5rem+env(safe-area-inset-bottom))] md:flex-row md:items-center md:gap-8 md:pb-[5.5rem]">
+            <div className="flex items-center gap-4">
+              <Picture image={{ ...images.logoWhite, alt: '' }} sizes="120px" className="h-7 w-auto md:h-8" />
+              <p>{copyright}</p>
+            </div>
+            <p className="text-sm text-white/70 md:flex-1 md:text-right">{department}</p>
+          </div>
+        </div>
       </div>
     </footer>
   )

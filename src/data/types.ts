@@ -43,6 +43,18 @@ export interface Member {
   name: string
   /** e.g. "57A" */
   section: string
+  /** A square portrait. Until it arrives the site shows the person's initials. */
+  photo?: Image
+}
+
+export type CardPhase = 'registering' | 'countdown' | 'today' | 'after'
+
+export interface CardBadge {
+  above?: string
+  big: string
+  below?: string
+  /** below, when the count is 1. */
+  belowOne?: string
 }
 
 export type StatIcon = 'batch' | 'sections' | 'hours' | 'fee'
@@ -110,10 +122,18 @@ export interface Site {
   crs: readonly { section: string; name: string; phone: string }[]
   socials: readonly Link[]
   share: string
+  /** The photo card page. badge: the round sticker on the photo; big is the large word ({days} is the day count). */
+  card: {
+    title: string
+    lead: string
+    privacy: string
+    phases: Record<CardPhase, { badge: CardBadge; line: string }>
+  }
   faq: readonly { question: string; answer: string; link?: Link }[]
   /** Footer sign-off line, above the university logo. */
   department: string
-  credit: string
+  copyright: string
+  credits: { title: string; people: { name: string; url: string }[] }
   /** campus.sizes: the sizes attribute for the hero drawing. logo: the logo's own colours on a transparent background; logoWhite: the same in white. muLogo: the English university logo, reversed for the night footer. campusNegative: the drawing as white lines. */
   images: {
     logo: Image

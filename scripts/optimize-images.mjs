@@ -47,8 +47,9 @@ async function frameMockup() {
     <rect x="124" y="284" width="552" height="412" fill="none" stroke="#DDE1EA" stroke-width="3"/>
     <rect x="${photo.x - 1}" y="${photo.y - 1}" width="${photo.w + 2}" height="${photo.h + 2}" fill="none" stroke="#D3D8E3" stroke-width="2"/>
   </svg>`
-  const art = await sharp(await load(src('art-cse57-campus-lockup.jpeg'), { trim: true }))
-    .resize({ width: photo.w, height: photo.h, fit: 'contain', background: WHITE })
+  // The Batch 57 collage stands in for the section group photo the frame will hold.
+  const art = await sharp(await sectionPhoto())
+    .resize({ width: photo.w, height: photo.h, fit: 'cover' })
     .toBuffer()
   return sharp(Buffer.from(svg))
     .composite([{ input: art, left: photo.x, top: photo.y }])

@@ -28,6 +28,43 @@
 @theme inline {
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
 }
+/* Drawings in the kit and Included cards (IncludedArt.tsx): move only while on screen, never under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-on='true'] .art-float {
+    animation: art-float 5s ease-in-out infinite;
+  }
+  [data-on='true'] .art-drift {
+    animation: art-drift 6s ease-in-out infinite;
+  }
+  [data-on='true'] .art-flicker {
+    animation: art-flicker 1.2s ease-in-out infinite;
+  }
+}
+.art-float,
+.art-drift,
+.art-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.art-flicker {
+  transform-origin: 50% 100%;
+}
+@keyframes art-float {
+  50% {
+    transform: translateY(-7%);
+  }
+}
+@keyframes art-drift {
+  50% {
+    transform: translateY(-10px) rotate(16deg);
+  }
+}
+@keyframes art-flicker {
+  50% {
+    transform: scale(0.85, 1.12);
+  }
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -232,6 +269,15 @@
   .btn-outline:hover {
     background: var(--color-ink);
     color: var(--color-white);
+  }
+  .on-dark .btn-outline {
+    border-color: color-mix(in srgb, var(--color-white) 55%, transparent);
+    color: var(--color-white);
+  }
+  .on-dark .btn-outline:hover {
+    border-color: var(--color-yellow);
+    background: var(--color-yellow);
+    color: var(--color-ink);
   }
   .btn-ink {
     background: var(--color-ink);

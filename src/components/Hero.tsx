@@ -116,20 +116,22 @@ export function Hero({ open, armed, ready }: { open: boolean; armed: boolean; re
         <div className="hero-fade mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row md:mt-10">
           {open && (
             <MagneticLink href="#register" className="btn btn-yellow w-full px-8 sm:w-auto">
-              How to register
+              <span className="sm:hidden">Register</span>
+              <span className="hidden sm:inline">How to register</span>
             </MagneticLink>
           )}
-          <MagneticLink href="#included" className="btn btn-outline w-full px-8 sm:w-auto">
+          <MagneticLink href="#included" className="btn btn-outline w-full bg-sky px-8 sm:w-auto">
             What's included
           </MagneticLink>
         </div>
       </div>
 
-      {/* The blend sits on the image itself: a moving wrapper would isolate it and show the white paper. */}
+      {/* The blend sits on the image itself: a moving wrapper would isolate it and show the white paper.
+          The drawing rises behind the buttons (negative margin, under the content) so it reads as the hero's backdrop. */}
       <Picture
         image={images.campus}
         sizes={images.campus.sizes}
-        className="hero-art pointer-events-none mx-auto mt-14 block w-full max-w-[80rem] mix-blend-multiply select-none md:mt-16"
+        className="hero-art pointer-events-none relative -z-[5] mx-auto -mt-20 block w-[150%] max-w-none -translate-x-[16.67%] mix-blend-multiply select-none sm:-mt-16 sm:w-full sm:max-w-[80rem] sm:translate-x-0 lg:-mt-28"
       />
     </section>
   )

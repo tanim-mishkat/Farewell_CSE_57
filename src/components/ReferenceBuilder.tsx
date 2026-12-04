@@ -4,16 +4,16 @@ import { CopyButton } from './CopyButton'
 
 export function ReferenceBuilder() {
   const { prefix, exampleDigits, exampleSection } = site.registration.reference
-  const [digits, setDigits] = useState(exampleDigits)
-  const [section, setSection] = useState(exampleSection)
+  const [digits, setDigits] = useState('')
+  const [section, setSection] = useState('')
   const inputId = useId()
-  const complete = digits.length === 3
-  const reference = `${prefix}${digits.padEnd(3, '_')}${section}`
+  const complete = digits.length === 3 && section !== ''
+  const reference = `${prefix}${digits.padEnd(3, '_')}${section || '_'}`
 
   return (
     <div>
       <h3 className="h3">Your payment reference</h3>
-      <p className="mt-2 text-slate">For bKash and Nagad. Change the example to your own ID and section.</p>
+      <p className="mt-2 text-slate">For bKash and Nagad. Type the last 3 digits of your ID and pick your section.</p>
 
       <div className="mt-5 flex flex-wrap items-end gap-x-8 gap-y-5">
         <div>
@@ -26,8 +26,9 @@ export function ReferenceBuilder() {
             autoComplete="off"
             maxLength={3}
             value={digits}
+            placeholder={exampleDigits}
             onChange={(e) => setDigits(e.target.value.replace(/\D/g, '').slice(0, 3))}
-            className="mt-2 h-11 w-24 rounded-md border border-ink/30 px-3 font-display text-lg tracking-wider tabular-nums focus:border-blue"
+            className="mt-2 h-11 w-24 rounded-md border border-ink/30 px-3 font-display text-lg tracking-wider tabular-nums placeholder:text-slate/50 focus:border-blue"
           />
         </div>
         <fieldset>
@@ -59,7 +60,7 @@ export function ReferenceBuilder() {
         {complete ? (
           <CopyButton value={reference} label="payment reference" />
         ) : (
-          <span className="text-sm text-slate">Enter 3 digits</span>
+          <span className="text-sm text-slate">Example: {prefix}{exampleDigits}{exampleSection}</span>
         )}
       </div>
     </div>
