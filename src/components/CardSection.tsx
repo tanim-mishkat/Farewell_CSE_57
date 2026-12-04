@@ -6,8 +6,8 @@ import { cardWords, loadSticker } from '../card/content'
 import { CameraIcon } from './icons'
 import { SectionHeading } from './SectionHeading'
 
-// Stands in for the visitor's photo on the sample cards.
-const SAMPLE_PHOTO = '/images/campus-building-800.webp'
+// A cheerful avatar stands in for the visitor's photo on each sample card.
+const SAMPLE_PHOTOS: Record<CardSize, string> = { post: '/images/avatar-sample-1-800.webp', story: '/images/avatar-sample-2-800.webp' }
 
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
@@ -20,11 +20,17 @@ function loadImage(src: string) {
 
 /** Draws the two sample cards for today's phase, off screen, as image URLs. */
 async function sampleCards() {
-  const [sticker, photoImg] = await Promise.all([loadSticker(), loadImage(SAMPLE_PHOTO), ...CARD_FONTS.map((f) => document.fonts.load(f))])
-  const photo: Photo = { source: photoImg, width: photoImg.naturalWidth, height: photoImg.naturalHeight }
+  const sizes = Object.keys(CARD_SIZES) as CardSize[]
+  const [sticker, photoImgs] = await Promise.all([
+    loadSticker(),
+    Promise.all(sizes.map((s) => loadImage(SAMPLE_PHOTOS[s]))),
+    ...CARD_FONTS.map((f) => document.fonts.load(f)),
+  ])
   const { words } = cardWords(Date.now())
   const out = {} as Record<CardSize, string>
-  for (const size of Object.keys(CARD_SIZES) as CardSize[]) {
+  for (const [i, size] of sizes.entries()) {
+    const img = photoImgs[i]
+    const photo: Photo = { source: img, width: img.naturalWidth, height: img.naturalHeight }
     const canvas = document.createElement('canvas')
     canvas.width = CARD_SIZES[size].width
     canvas.height = CARD_SIZES[size].height

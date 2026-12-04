@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useId, useRef, useState, type CSSProperties } from 'react'
 import { site } from '../data/site'
 import type { BusRoute } from '../data/types'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
@@ -134,7 +134,8 @@ export function Venue() {
                 )}
               </p>
             </div>
-            <div role="tablist" aria-label="Bus direction" className="grid w-full grid-cols-2 gap-1 rounded-full bg-white p-1.5 sm:w-auto">
+            <div role="tablist" aria-label="Bus direction" style={{ '--seg': active } as CSSProperties} className="seg relative grid w-full grid-cols-2 rounded-full bg-white p-1.5 sm:w-auto">
+              <span aria-hidden="true" className="seg-thumb" />
               {directions.map((d, i) => {
                 const selected = i === active
                 return (
@@ -149,13 +150,13 @@ export function Venue() {
                     onClick={() => setActive(i)}
                     onKeyDown={(e) => onTabKey(e, i, directions.length, setActive)}
                     className={cx(
-                      'flex items-center justify-center gap-2 rounded-full px-5 py-3 font-display font-semibold whitespace-nowrap transition-colors duration-300 sm:px-6',
-                      selected ? 'bg-ink text-white' : 'text-ink/65 hover:text-ink',
+                      'seg-item relative flex items-center justify-center gap-2 rounded-full px-5 py-3 font-display font-semibold whitespace-nowrap sm:px-6',
+                      selected ? 'text-white' : 'text-ink/65 hover:text-ink',
                     )}
                   >
-                    <ArrowIcon width={16} height={16} className={cx(i === 1 && 'rotate-180', selected && 'text-yellow')} />
+                    <ArrowIcon width={16} height={16} className={cx('seg-item', i === 1 && 'rotate-180', selected && 'text-yellow')} />
                     {d.label}
-                    <span className={cx('text-sm font-normal', selected ? 'text-white/70' : 'text-slate')}>
+                    <span className={cx('seg-item text-sm font-normal', selected ? 'text-white/70' : 'text-slate')}>
                       {d.routes.length}
                       <span className="sr-only"> buses</span>
                     </span>

@@ -63,6 +63,12 @@ const BORDER = 18
 const TILT = (-3 * Math.PI) / 180
 const BAR = 84
 
+/** The photo frame's square in card pixels, before its tilt (radians). The preview puts its drag area here. */
+export function photoFrame(size: CardSize) {
+  const { y, size: side } = LAYOUTS[size].photo
+  return { x: (CARD_SIZES[size].width - side) / 2, y, side, tilt: TILT }
+}
+
 /** How far the photo can move inside the frame, in card pixels, for the given zoom. */
 export function photoOverflow(size: CardSize, photo: Photo, zoom: number) {
   const inner = LAYOUTS[size].photo.size - BORDER * 2

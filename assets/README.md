@@ -32,4 +32,12 @@ Owned by Metropolitan University. The PNG and the photo come from its official w
 | `brand-mu-logo.svg` | https://commons.wikimedia.org/wiki/File:MU_Logo.svg (Wikimedia Commons, CC BY-SA), downloaded 2026-12-03. Official coloured logo | Footer: the English part, recoloured for night by the image script (`mu-logo-english-*.webp`) |
 | `photo-campus-building.jpeg` | https://metrouni.edu.bd/uploads/2023/05/MU-Building.jpg | Venue |
 
-No photos of people, except ones the owner supplies (owner decision, 2026-12-03).
+## Downloaded (owner's request, 2026-12-05)
+Illustrations from DiceBear's Open Peeps style, by Pablo Stanley, CC0 1.0 (public domain), made in the site's palette colours.
+
+| File | Source | Used for |
+|---|---|---|
+| `art-avatar-sample-1.svg` | DiceBear Open Peeps (https://www.dicebear.com/styles/open-peeps/), seed Commit57, downloaded 2026-12-05. Open Peeps by Pablo Stanley (https://www.openpeeps.com/), CC0 1.0 | Card section sample, post size (`avatar-sample-1-800.webp`) |
+| `art-avatar-sample-2.svg` | same, seed Campus57 | Card section sample, story size (`avatar-sample-2-800.webp`) |
+
+No photos of people, except ones the owner supplies (owner decision, 2026-12-03). Illustrated avatars are fine.

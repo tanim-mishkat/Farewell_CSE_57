@@ -173,6 +173,9 @@ async function main() {
   // Campus photos
   await webp(await load(src('photo-campus-building.jpeg')), 'campus-building', [800, 1600], { quality: 72 })
 
+  // Sample card avatars (Open Peeps via DiceBear, CC0), rendered at 2x so the card frame stays sharp
+  for (const n of [1, 2]) await webp(await sharp(src(`art-avatar-sample-${n}.svg`), { density: 144 }).png().toBuffer(), `avatar-sample-${n}`, [800])
+
   // Gallery: banners, then posters. poster-rooster and poster-coming-soon-copy are left out on purpose.
   for (const name of ['banner-farewell-party-2022-26', 'banner-farewell-party-2027']) {
     await webp(await load(src(`${name}.jpeg`)), name, [800, 1600])

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { site } from './data/site'
-import { prefersReducedMotion } from './lib/gsap'
+import { gsapScrollClock, prefersReducedMotion } from './lib/gsap'
 import { useBefore } from './hooks/useBefore'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { About } from './components/About'
@@ -40,7 +40,7 @@ export default function App() {
   const open = useBefore(site.registration.closesAt)
   const [phase, setPhase] = useState<Phase>(() => (prefersReducedMotion() || introSeen() ? 'done' : 'intro'))
 
-  useSmoothScroll(phase === 'done')
+  useSmoothScroll(phase === 'done', gsapScrollClock)
 
   useEffect(() => {
     const html = document.documentElement
