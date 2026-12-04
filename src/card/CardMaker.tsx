@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type PointerEvent } from 'react'
 import { site } from '../data/site'
-import type { CardBadge, CardPhase } from '../data/types'
-import { formatDate } from '../lib/format'
-import { CARD_PHASES, cardPhase } from '../lib/cardPhase'
+import type { CardPhase } from '../data/types'
+import { CARD_PHASES } from '../lib/cardPhase'
 import { useNow } from '../hooks/useNow'
 import { Picture } from '../components/Picture'
 import { CameraIcon, ShareIcon } from '../components/icons'
+import { cardWords, loadSticker } from './content'
 import { CARD_FONTS, CARD_SIZES, drawCard, photoOverflow, type CardContent, type CardSize, type Photo } from './draw'
 
-const STICKER = '/images/farewell-sticker-720.webp'
 const FILE_NAME = 'the-last-commit-card.jpg'
 // Phone photos are large; a smaller copy keeps dragging smooth and is still sharper than the frame.
 const MAX_PHOTO = 1600
@@ -49,7 +48,7 @@ const pill =
   'flex min-h-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink/25 px-4 font-display font-semibold transition-colors duration-200 hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue'
 
 export function CardMaker() {
-  const { card, event, registration, sections, meta, images } = site
+  const { card, event, sections, images } = site
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const drag = useRef<{ id: number; x: number; y: number; shift: { x: number; y: number } } | null>(null)
@@ -68,31 +67,11 @@ export function CardMaker() {
   const [override] = useState(phaseOverride)
 
   const now = useNow(60_000)
-  const { phase: datePhase, days } = cardPhase(now, { closesAt: registration.closesAt, startsAt: event.startsAt, endsAt: event.endsAt })
-  const phase = override ?? datePhase
-  const { badge, line }: { badge: CardBadge; line: string } = card.phases[phase]
-  const count = Math.max(days, 1)
-
-  const content: CardContent = {
-    photo,
-    name,
-    section,
-    zoom,
-    shift,
-    badge: {
-      above: badge.above,
-      big: badge.big.replace('{days}', String(count)),
-      below: count === 1 && badge.belowOne ? badge.belowOne : badge.below,
-    },
-    line,
-    site: new URL(meta.url).host,
-    date: formatDate(event.startsAt),
-  }
+  const { phase, words } = cardWords(now, override)
+  const content: CardContent = { photo, name, section, zoom, shift, ...words }
 
   useEffect(() => {
-    const img = new Image()
-    img.onload = () => setSticker(img)
-    img.src = STICKER
+    loadSticker().then(setSticker)
     Promise.all(CARD_FONTS.map((font) => document.fonts.load(font))).finally(() => setFontsReady(true))
   }, [])
 

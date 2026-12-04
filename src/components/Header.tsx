@@ -9,6 +9,7 @@ import { Picture } from './Picture'
 
 const LINKS = [
   { id: 'included', label: 'Included' },
+  { id: 'card', label: 'Your card' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'batch', label: 'Batch' },
   { id: 'gallery', label: 'Gallery' },
@@ -17,7 +18,7 @@ const LINKS = [
 ] as const
 
 // Every section, so the indicator clears when none of the linked ones is in view.
-const WATCHED = ['top', 'about', 'numbers', 'included', 'register', 'schedule', 'batch', 'gallery', 'venue', 'committee', 'faq', 'footer']
+const WATCHED = ['top', 'about', 'numbers', 'included', 'register', 'card', 'schedule', 'batch', 'gallery', 'venue', 'committee', 'faq', 'footer']
 
 export function Header({ open }: { open: boolean }) {
   const active = useActiveSection(WATCHED)

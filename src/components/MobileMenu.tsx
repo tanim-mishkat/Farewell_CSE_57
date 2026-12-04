@@ -134,16 +134,13 @@ export function MobileMenu({ open, links, active, registerOpen, onClose }: Props
               </li>
             ))}
           </ul>
-          <div style={rise(links.length)} className={cx('mt-auto flex flex-col gap-3 pt-10', riseClass)}>
-            {registerOpen && (
+          {registerOpen && (
+            <div style={rise(links.length)} className={cx('mt-auto pt-10', riseClass)}>
               <a href="#register" onClick={choose} className="btn btn-yellow min-h-14 w-full text-lg">
                 Register
               </a>
-            )}
-            <a href="/card/" className="btn btn-outline min-h-14 w-full text-lg">
-              Make your photo card
-            </a>
-          </div>
+            </div>
+          )}
         </nav>
       </div>
     </div>

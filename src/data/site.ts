@@ -33,7 +33,7 @@ const img = (name: string, widths: number[], width: number, height: number, alt:
   alt,
 })
 const poster = (name: string, alt: string, square = false) => img(name, [600], 600, square ? 600 : 800, alt)
-const member = (name: string, section: string): Member => ({ name, section: `57${section}` })
+const member = (name: string, section: string, photo?: Image): Member => ({ name, section: `57${section}`, ...(photo && { photo }) })
 // Stand-in for every section until the real group photos arrive.
 const sectionPhoto = img('batch-57-collage', [800, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
 

@@ -8,6 +8,7 @@ import { Committee } from './components/Committee'
 import { Faq } from './components/Faq'
 import { Footer } from './components/Footer'
 import { BackToTop } from './components/BackToTop'
+import { CardSection } from './components/CardSection'
 import { Gallery } from './components/Gallery'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
@@ -71,6 +72,7 @@ export default function App() {
         <Numbers />
         <Included />
         <Register open={open} />
+        <CardSection />
         <Schedule />
         <SectionPhotos />
         <Gallery />

@@ -145,6 +145,15 @@ To use a real photo for each section:
 3. Run `npm run images`.
 4. In `sectionPhotos.items` in `src/data/site.ts`, set each item's `image` and remove `note: 'Sample image'`.
 
+### Add a committee photo
+
+Each committee member shows their initials in a circle until a photo is added.
+
+1. Add a square portrait to `assets/`, named `photo-member-<name>.jpeg` (for example `photo-member-jahid-hasan.jpeg`), at least 192 px wide. Use only photos the person agreed to.
+2. In `scripts/optimize-images.mjs`, add a line that makes `member-<name>` at 96 and 192 px.
+3. Run `npm run images`.
+4. In `committee.teams` in `src/data/site.ts`, pass the image as the third value: `member('Jahid Hasan', 'C', img('member-jahid-hasan', [96, 192], 192, 192, ''))`.
+
 ### Change a logo
 
 - The CSE 57 logo comes from `assets/brand-cse57-logo.jpeg`. The script makes the ink logo (header), the white logo (phone menu and footer) and the favicons from it. To use a new logo, add the new original with the `brand-` prefix, point every `brand-cse57-logo.jpeg` line in the script to it (search the script for the file name), then run `npm run images`.
