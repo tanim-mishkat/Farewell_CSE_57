@@ -270,6 +270,8 @@ export const site = {
 
   // The only official channel.
   socials: [{ label: 'Facebook page', url: facebookPage }],
+  // Message for the share button in the footer. The site address is added after it.
+  share: 'The Last Commit, the CSE 57 farewell programme. Plan, fee and registration:',
 
   faq: [
     {

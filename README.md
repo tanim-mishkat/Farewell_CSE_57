@@ -55,6 +55,7 @@ All text, dates and links are in `src/data/site.ts`. You do not need to change a
 | Section CRs and phone numbers | `crs` |
 | FAQ | `faq` |
 | Cultural segment sign-up sheet | `culturalSheetUrl` |
+| Message sent with the footer share button | `share` |
 | About text | `about` |
 | Scrolling ticker lines | `ticker` |
 | Facebook page | `facebookPage` |

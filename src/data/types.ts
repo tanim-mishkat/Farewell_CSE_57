@@ -109,6 +109,7 @@ export interface Site {
   committee: { lead: string; teams: readonly { name: string; members: readonly Member[] }[] }
   crs: readonly { section: string; name: string; phone: string }[]
   socials: readonly Link[]
+  share: string
   faq: readonly { question: string; answer: string; link?: Link }[]
   /** Footer sign-off line, above the university logo. */
   department: string
