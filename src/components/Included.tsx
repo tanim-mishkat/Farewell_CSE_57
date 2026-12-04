@@ -23,7 +23,7 @@ function KitCard({ item, index }: { item: KitItem; index: number }) {
       />
       <figcaption className="flex items-baseline justify-between gap-4 px-6 pb-5">
         <span className="font-display text-xl font-semibold tracking-[-0.02em]">{item.name}</span>
-        <span className="font-mono text-xs text-slate">{item.note ?? `0${index + 1}`}</span>
+        {item.note && <span className="font-mono text-xs text-slate">{item.note}</span>}
       </figcaption>
     </figure>
   )
@@ -135,7 +135,6 @@ export function Included() {
                       <Icon width={20} height={20} />
                     </span>
                   )}
-                  <span className="ml-auto font-mono text-xs">0{i + 1}</span>
                 </div>
                 <div>
                   <h3 className="font-display text-[clamp(1.5rem,14cqi,3rem)] leading-none font-bold tracking-[-0.04em] [font-stretch:106%]">{group.title}</h3>

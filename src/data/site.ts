@@ -175,7 +175,7 @@ export const site = {
   },
 
   sectionPhotos: {
-    lead: 'Group photos of every section of Batch 57.',
+    lead: 'Group photos of each section of Batch 57. Each real photo replaces the sample as it arrives.',
     items: sections.map((section) => ({ section, image: sectionPhoto, note: 'Sample image' })),
   },
 
@@ -231,7 +231,7 @@ export const site = {
           member('Rajarshi Das Rachi', 'F'),
         ],
       },
-      { name: 'Media and documentation', members: [member('Junak', 'C'), member('Sajib Purno', 'E')] },
+      { name: 'Media and documentation', members: [member('Junak', 'C'), member('Sajib Purno', 'E'), member('Jahid Hasan', 'C')] },
       {
         name: 'Stage and decoration',
         members: [member('Junak', 'C'), member('Joynal Abedin Qureshi', 'E'), member('Asad Rahman', 'A')],

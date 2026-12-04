@@ -125,8 +125,7 @@ export function Footer({ open }: { open: boolean }) {
             <Picture image={{ ...images.logoWhite, alt: '' }} sizes="120px" className="h-7 w-auto md:h-8" />
             <p>{credit}</p>
           </div>
-          <p className="text-sm text-white/70 md:flex-1 md:text-center">{department}</p>
-          <p className="font-mono text-sm text-periwinkle-light">HEAD -&gt; main</p>
+          <p className="text-sm text-white/70 md:flex-1 md:text-right">{department}</p>
         </div>
       </div>
 
