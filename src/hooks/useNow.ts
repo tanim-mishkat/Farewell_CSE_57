@@ -6,14 +6,13 @@ export function useNow(intervalMs: number, enabled = true) {
 
   useEffect(() => {
     if (!enabled) return
+    // The first tick is right away, so the time is fresh as soon as the hook is enabled.
     let id: ReturnType<typeof setTimeout>
-    const schedule = () => {
-      id = setTimeout(() => {
-        setNow(Date.now())
-        schedule()
-      }, intervalMs - (Date.now() % intervalMs))
+    const tick = () => {
+      setNow(Date.now())
+      id = setTimeout(tick, intervalMs - (Date.now() % intervalMs))
     }
-    schedule()
+    id = setTimeout(tick, 0)
     return () => clearTimeout(id)
   }, [intervalMs, enabled])
 

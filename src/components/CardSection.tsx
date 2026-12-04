@@ -30,6 +30,8 @@ async function sampleCards() {
     canvas.height = CARD_SIZES[size].height
     drawCard(canvas.getContext('2d')!, size, { photo, name: 'Your name', section: '', zoom: 1, shift: { x: 0, y: 0 }, ...words }, sticker, false)
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85))
+    // Release the canvas: iOS caps total canvas memory.
+    canvas.width = canvas.height = 0
     if (blob) out[size] = URL.createObjectURL(blob)
   }
   return out
@@ -50,8 +52,12 @@ export function CardSection() {
     let live = true
     sampleCards()
       .then((made) => {
-        urls = made
-        if (live) setSamples(made)
+        if (live) {
+          urls = made
+          setSamples(made)
+        } else {
+          Object.values(made).forEach((url) => URL.revokeObjectURL(url))
+        }
       })
       .catch(() => {})
     return () => {

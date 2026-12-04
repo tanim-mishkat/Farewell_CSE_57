@@ -1,7 +1,8 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { site } from '../data/site'
 import type { BusRoute } from '../data/types'
-import { ArrowIcon } from './icons'
+import { ScrollTrigger } from '../lib/gsap'
+import { ArrowIcon, ClockIcon } from './icons'
 
 const { toCampus, fromCampus } = site.buses
 
@@ -12,13 +13,18 @@ const stops = [...new Set([...toCampus.flatMap((r) => r.stops.slice(0, -1)), ...
 
 function Buses({ routes, stop }: { routes: readonly BusRoute[]; stop: string }) {
   const found = routes.filter((r) => r.stops.includes(stop))
-  if (!found.length) return <dd>No bus stops here.</dd>
+  if (!found.length) return <dd className="mt-2">No bus stops here.</dd>
   return (
-    <dd>
-      <ul>
+    <dd className="mt-2">
+      <ul className="flex flex-wrap gap-2">
         {found.map((r) => (
-          <li key={r.name}>
-            {r.name}, starts at <span className="font-semibold tabular-nums">{r.time}</span>
+          <li key={r.name} className="inline-flex items-center gap-2.5 rounded-full bg-sky py-1 pr-1 pl-3.5">
+            <span className="font-mono text-xs tracking-[0.14em] uppercase">{r.name}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-sm font-semibold whitespace-nowrap text-white tabular-nums">
+              <ClockIcon width={15} height={15} />
+              <span className="sr-only">starts at </span>
+              {r.time}
+            </span>
           </li>
         ))}
       </ul>
@@ -30,6 +36,14 @@ function Buses({ routes, stop }: { routes: readonly BusRoute[]; stop: string }) 
 export function BusStopFinder() {
   const id = useId()
   const [stop, setStop] = useState('')
+  const shown = useRef(stop)
+
+  // The answer changes Venue's height, so triggers further down need new positions.
+  useEffect(() => {
+    if (shown.current === stop) return
+    shown.current = stop
+    ScrollTrigger.refresh()
+  }, [stop])
 
   return (
     <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
@@ -42,24 +56,30 @@ export function BusStopFinder() {
             id={id}
             value={stop}
             onChange={(e) => setStop(e.target.value)}
-            className="w-full appearance-none rounded-full bg-white py-3 pr-12 pl-5 font-display font-semibold text-ink"
+            data-lenis-prevent
+            className="stop-select w-full appearance-none rounded-full bg-white py-3 pr-12 pl-5 font-display font-semibold text-ink"
           >
             <option value="">Choose a stop</option>
             {stops.map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
-          <ArrowIcon width={16} height={16} className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 rotate-90" />
+          <ArrowIcon width={16} height={16} className="stop-arrow pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 rotate-90" />
         </div>
       </div>
-      <div aria-live="polite" className="sm:pt-7">
+      <div aria-live="polite" aria-atomic="true" className="min-w-0 flex-1 sm:pt-7">
         {stop && (
           <>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-3">
-              <dt className="font-semibold">To campus</dt>
-              <Buses routes={toCampus} stop={stop} />
-              <dt className="font-semibold">From campus</dt>
-              <Buses routes={fromCampus} stop={stop} />
+            <p className="sr-only">Buses at {stop}</p>
+            <dl className="grid gap-4 rounded-[1.5rem] bg-white p-5">
+              <div>
+                <dt className="font-mono text-xs text-slate">To campus</dt>
+                <Buses routes={toCampus} stop={stop} />
+              </div>
+              <div>
+                <dt className="font-mono text-xs text-slate">From campus</dt>
+                <Buses routes={fromCampus} stop={stop} />
+              </div>
             </dl>
             <p className="mt-3 text-sm text-slate">Times are when each bus starts its route.</p>
           </>

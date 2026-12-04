@@ -120,7 +120,7 @@ export function Hero({ open, armed, ready }: { open: boolean; armed: boolean; re
               <span className="hidden sm:inline">How to register</span>
             </MagneticLink>
           )}
-          <MagneticLink href="#included" className="btn btn-outline w-full bg-sky px-8 sm:w-auto">
+          <MagneticLink href="#included" className="btn btn-outline w-full bg-sky px-8 [&:hover]:bg-ink sm:w-auto">
             What's included
           </MagneticLink>
         </div>

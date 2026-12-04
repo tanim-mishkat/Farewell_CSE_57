@@ -70,7 +70,7 @@ export const site = {
     statement: 'Years of classes, labs, late nights and friendships come down to one last day together.',
     paragraphs: [
       `The Last Commit is the farewell of **CSE Batch 57, Sections ${sectionRange}**, at Metropolitan University, Sylhet. Teachers share their words. Friends share a meal and sign each other's T-shirts. The day ends with photos and performances to remember.`,
-      '**Everyone is welcome.** Teachers, officials, seniors, juniors and friends from every department are invited to celebrate with Batch 57 and say goodbye together.',
+      '**Everyone is invited.** Teachers, officials, seniors, juniors and friends from every department, come and give Batch 57 a big goodbye. Only Batch 57 students register and pay. Everyone else, **no form, no fee, just come**.',
     ],
   },
 
@@ -231,7 +231,7 @@ export const site = {
           member('Rajarshi Das Rachi', 'F'),
         ],
       },
-      { name: 'Media and documentation', members: [member('Junak', 'C'), member('Sajib Purno', 'E'), member('Jahid Hasan', 'C')] },
+      { name: 'Media and documentation', members: [member('Junak', 'C'), member('Sajib Purno', 'E'), member('Jahid Hasan', 'C'), member('Md. Tanimur Rahman Mishkat', 'F')] },
       {
         name: 'Stage and decoration',
         members: [member('Junak', 'C'), member('Joynal Abedin Qureshi', 'E'), member('Asad Rahman', 'A')],
@@ -290,7 +290,7 @@ export const site = {
   faq: [
     {
       question: 'Who can join?',
-      answer: `**Everyone from the university is welcome**: teachers, officials, seniors, juniors and students of other departments. Registration and the fee are for CSE Batch 57 students, Sections ${sectionRange}.`,
+      answer: `**Everyone from the university is welcome**: teachers, officials, seniors, juniors and students of other departments. Only CSE Batch 57 students, Sections ${sectionRange}, register and pay. Guests do not register. They just come.`,
     },
     { question: 'How much is the registration fee?', answer: `**${formatFee(fee)}**. It covers the farewell kit, food, photos and transport.` },
     { question: 'What is the last date to pay?', answer: `**${formatDeadline(closesAt)}**, Bangladesh time.` },

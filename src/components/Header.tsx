@@ -32,6 +32,7 @@ export function Header({ open }: { open: boolean }) {
   }, [])
 
   // Solid after the first scroll; hides while scrolling down, returns when scrolling up.
+  // refresh() measures at scroll 0, so onRefresh sets the bar again once the scroll is restored.
   useGSAP(() => {
     ScrollTrigger.create({
       start: 0,
@@ -42,6 +43,9 @@ export function Header({ open }: { open: boolean }) {
         const y = self.scroll()
         header.dataset.scrolled = String(y > 24)
         header.dataset.hidden = String(self.direction === 1 && y > 480)
+      },
+      onRefresh: (self) => {
+        if (headerRef.current) headerRef.current.dataset.scrolled = String(self.scroll() > 24)
       },
     })
   })

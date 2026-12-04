@@ -66,13 +66,13 @@ export function Schedule() {
             </SectionHeading>
             <ul aria-label="Add the programme to your calendar" className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-start">
               <li>
-                <a href={googleCalendarUrl(programme)} target="_blank" rel="noopener noreferrer" className="btn btn-yellow w-full sm:w-auto">
+                <a href={googleCalendarUrl(programme)} target="_blank" rel="noopener noreferrer" className="btn btn-yellow w-full px-4 text-[0.9375rem] whitespace-nowrap sm:w-auto sm:px-6 sm:text-[1.0625rem]">
                   Add to Google Calendar
                   <ExternalIcon width={16} height={16} />
                 </a>
               </li>
               <li>
-                <a href={`/${ICS_FILE}`} download className="btn btn-outline w-full sm:w-auto">
+                <a href={`/${ICS_FILE}`} className="btn btn-outline w-full px-4 text-[0.9375rem] whitespace-nowrap sm:w-auto sm:px-6 sm:text-[1.0625rem]">
                   Other calendars (Apple, Outlook)
                   <ArrowIcon width={16} height={16} className="rotate-90" />
                 </a>

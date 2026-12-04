@@ -28,7 +28,7 @@ export function ReferenceBuilder() {
             value={digits}
             placeholder={exampleDigits}
             onChange={(e) => setDigits(e.target.value.replace(/\D/g, '').slice(0, 3))}
-            className="mt-2 h-11 w-24 rounded-md border border-ink/30 px-3 font-display text-lg tracking-wider tabular-nums placeholder:text-slate/50 focus:border-blue"
+            className="mt-2 h-11 w-24 rounded-md border border-ink/30 px-3 font-display text-lg tracking-wider tabular-nums placeholder:text-slate/85 focus:border-blue"
           />
         </div>
         <fieldset>

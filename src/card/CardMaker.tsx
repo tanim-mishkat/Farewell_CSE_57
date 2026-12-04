@@ -83,6 +83,11 @@ export function CardMaker() {
     return () => cancelAnimationFrame(id)
   })
 
+  // Free the made card's URL when it is replaced, cleared or the page closes.
+  useEffect(() => () => {
+    if (result) URL.revokeObjectURL(result.url)
+  }, [result])
+
   // A made card shows only while nothing has changed since.
   const key = JSON.stringify([name, section, size, zoom, shift, phase, photo?.width, photo?.height])
   const made = result?.key === key ? result.url : null
@@ -131,25 +136,27 @@ export function CardMaker() {
     moveBy(...move)
   }
 
+  // Busy always resets, even if drawing or encoding fails. The canvas is released: iOS caps total canvas memory.
   const makeFile = async () => {
+    setBusy(true)
     const canvas = document.createElement('canvas')
-    canvas.width = CARD_SIZES[size].width
-    canvas.height = CARD_SIZES[size].height
-    drawCard(canvas.getContext('2d')!, size, content, sticker, false)
-    const file = await toFile(canvas)
-    if (file) {
-      if (result) URL.revokeObjectURL(result.url)
-      setResult({ url: URL.createObjectURL(file), key })
+    try {
+      canvas.width = CARD_SIZES[size].width
+      canvas.height = CARD_SIZES[size].height
+      drawCard(canvas.getContext('2d')!, size, content, sticker, false)
+      const file = await toFile(canvas)
+      if (file) setResult({ url: URL.createObjectURL(file), key })
+      return file
+    } finally {
+      canvas.width = canvas.height = 0
+      setBusy(false)
     }
-    return file
   }
 
   const canShare = typeof navigator.canShare === 'function'
 
   const share = async () => {
-    setBusy(true)
     const file = await makeFile()
-    setBusy(false)
     if (!file) return
     const data = { files: [file], title: event.name }
     if (navigator.canShare?.(data)) {
@@ -162,9 +169,7 @@ export function CardMaker() {
   }
 
   const download = async () => {
-    setBusy(true)
     const file = await makeFile()
-    setBusy(false)
     if (!file) return
     const url = URL.createObjectURL(file)
     const a = document.createElement('a')
@@ -223,7 +228,7 @@ export function CardMaker() {
                 onChange={(e) => setName(e.target.value)}
                 maxLength={32}
                 autoComplete="name"
-                className="mt-3 block min-h-13 w-full rounded-2xl border-[1.5px] border-ink/25 bg-white px-4 text-lg text-ink placeholder:text-slate/70 focus:border-ink"
+                className="mt-3 block min-h-13 w-full rounded-2xl border-[1.5px] border-ink/25 bg-white px-4 text-lg text-ink placeholder:text-slate/85 focus:border-ink"
                 placeholder="As you want it on the card"
               />
             </div>
