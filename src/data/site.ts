@@ -273,6 +273,20 @@ export const site = {
   // Message for the share button in the footer. The site address is added after it.
   share: 'The Last Commit, the CSE 57 farewell programme. Plan, fee and registration:',
 
+  // The photo card page (/card/). Its message changes by date on its own: until registration closes,
+  // then a countdown, then the event day, then after the event.
+  card: {
+    title: 'Make your photo card',
+    lead: 'Add your photo, name and section, then share the card. The card changes as the programme gets closer.',
+    privacy: 'Your photo stays on your phone. Nothing is uploaded.',
+    phases: {
+      registering: { badge: { above: "I'm", big: 'going' }, line: `Registration closes ${formatDate(closesAt, { year: false })}` },
+      countdown: { badge: { big: '{days}', below: 'days to go', belowOne: 'day to go' }, line: `See you on ${formatDate(startsAt, { year: false })}` },
+      today: { badge: { big: 'Today' }, line: 'See you on campus' },
+      after: { badge: { above: 'I was', big: 'there' }, line: 'Thank you, CSE 57.' },
+    },
+  },
+
   faq: [
     {
       question: 'Who can join?',

@@ -32,6 +32,7 @@ All scripts must stay cross-platform (the owner uses Windows). Use plain Node, n
 - **All editable content**: `src/data/site.ts` (dates, fee, payment details, schedule, kit, FAQ, contacts, links, SEO). Components never hard-code content.
 - **Placeholders**: unknown values are written as `{Like this}`. `isPlaceholder()` in `src/lib/placeholder.ts` hides copy buttons and links for them. Replace the string to fill a gap.
 - **Phone numbers**: only the section CRs show phone numbers. Always render them with `src/components/Phone.tsx` (tap-to-call `tel:+88...`, placeholder-aware). Store them as 11-digit strings, e.g. `'01314728637'`. The committee shows names and sections only.
+- **Photo card page** (`/card/`): a second Vite entry, `card/index.html` + `src/card/`. The card is drawn on a canvas in the browser; the visitor's photo never leaves their phone. Its words change by date (`src/lib/cardPhase.ts`, text in `site.card`). It must not import GSAP or Lenis.
 - **Images**: originals in `assets/` (names and sources in `assets/README.md`), optimised WebP copies in `public/images/` (made by `scripts/optimize-images.mjs`).
 - **Styles**: Tailwind tokens and keyframes in `src/index.css`.
 - **Motion**: plugins registered once in `src/lib/gsap.ts`; smooth scroll in `src/hooks/useSmoothScroll.ts`; hero shader in `src/components/fx/WaveField.tsx`.

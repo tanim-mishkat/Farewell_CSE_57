@@ -5,7 +5,7 @@ import { gsap, MOTION, SplitText, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { isPlaceholder } from '../lib/placeholder'
 import { CopyButton } from './CopyButton'
-import { ExternalIcon, FacebookIcon } from './icons'
+import { CameraIcon, ExternalIcon, FacebookIcon } from './icons'
 import { MagneticLink } from './MagneticLink'
 import { Phone } from './Phone'
 import { Picture } from './Picture'
@@ -73,9 +73,17 @@ export function Footer({ open }: { open: boolean }) {
               ))}
             </ul>
             <h2 className={`${heading} mt-10`}>Tell your batchmates</h2>
-            <p className="mt-4">
-              <ShareButton />
-            </p>
+            <ul className="mt-4 space-y-3">
+              <li>
+                <ShareButton />
+              </li>
+              <li>
+                <a href="/card/" className="link inline-flex items-center gap-2.5">
+                  <CameraIcon />
+                  Make your photo card
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div id="contacts" className="md:col-span-7 md:col-start-6">

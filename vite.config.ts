@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -39,7 +40,10 @@ function eventData(image: string) {
   return JSON.stringify(data).replaceAll('<', '\\u003c')
 }
 
-// Writes title, description, link-preview tags and event data into index.html from site.ts,
+// The pages of the site: the programme, and the photo card maker.
+const PAGES = ['/', '/card/']
+
+// Writes title, description, link-preview tags and event data into each page's HTML from site.ts,
 // and robots.txt and sitemap.xml into the build.
 // Crawlers (Facebook, Google) read the static HTML, so these cannot be added by React.
 function siteMeta(): Plugin {
@@ -54,31 +58,37 @@ function siteMeta(): Plugin {
 
   return {
     name: 'site-meta',
-    transformIndexHtml: () => [
-      { tag: 'title', children: title, injectTo: 'head' },
-      meta('name', 'description', description),
-      { tag: 'link', attrs: { rel: 'canonical', href: `${url}/` }, injectTo: 'head' },
+    transformIndexHtml: (_html, ctx) => {
+      const isCard = ctx.path.startsWith('/card/')
+      const page = isCard
+        ? { path: '/card/', title: `${site.card.title} | ${siteName}`, description: site.card.lead }
+        : { path: '/', title, description }
+      return [
+      { tag: 'title', children: page.title, injectTo: 'head' },
+      meta('name', 'description', page.description),
+      { tag: 'link', attrs: { rel: 'canonical', href: `${url}${page.path}` }, injectTo: 'head' },
       meta('property', 'og:type', 'website'),
       meta('property', 'og:site_name', siteName),
       meta('property', 'og:locale', locale),
-      meta('property', 'og:url', `${url}/`),
-      meta('property', 'og:title', title),
-      meta('property', 'og:description', description),
+      meta('property', 'og:url', `${url}${page.path}`),
+      meta('property', 'og:title', page.title),
+      meta('property', 'og:description', page.description),
       meta('property', 'og:image', image),
       meta('property', 'og:image:width', String(ogImage.width)),
       meta('property', 'og:image:height', String(ogImage.height)),
       meta('property', 'og:image:alt', ogImage.alt),
       meta('name', 'twitter:card', 'summary_large_image'),
-      meta('name', 'twitter:title', title),
-      meta('name', 'twitter:description', description),
+      meta('name', 'twitter:title', page.title),
+      meta('name', 'twitter:description', page.description),
       meta('name', 'twitter:image', image),
-      { tag: 'script', attrs: { type: 'application/ld+json' }, children: eventData(image), injectTo: 'head' },
+      ...(isCard ? [] : [{ tag: 'script', attrs: { type: 'application/ld+json' }, children: eventData(image), injectTo: 'head' } as const]),
       {
         tag: 'noscript',
         children: `${event.name}, ${event.tagline}, ${formatDate(event.startsAt)}. Please turn on JavaScript to see this page.`,
         injectTo: 'body',
       },
-    ],
+      ]
+    },
     // The dev server has no build output, so it makes the calendar file on request.
     configureServer(server) {
       server.middlewares.use(`/${ICS_FILE}`, (_req, res) => {
@@ -98,7 +108,7 @@ Sitemap: ${url}/sitemap.xml
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${url}/</loc></url>
+${PAGES.map((path) => `  <url><loc>${url}${path}</loc></url>`).join('\n')}
 </urlset>
 `,
       })
@@ -108,4 +118,12 @@ Sitemap: ${url}/sitemap.xml
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), siteMeta()],
+  build: {
+    rolldownOptions: {
+      input: {
+        main: fileURLToPath(new URL('index.html', import.meta.url)),
+        card: fileURLToPath(new URL('card/index.html', import.meta.url)),
+      },
+    },
+  },
 })

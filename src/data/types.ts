@@ -45,6 +45,16 @@ export interface Member {
   section: string
 }
 
+export type CardPhase = 'registering' | 'countdown' | 'today' | 'after'
+
+export interface CardBadge {
+  above?: string
+  big: string
+  below?: string
+  /** below, when the count is 1. */
+  belowOne?: string
+}
+
 export type StatIcon = 'batch' | 'sections' | 'hours' | 'fee'
 
 export interface Link {
@@ -110,6 +120,13 @@ export interface Site {
   crs: readonly { section: string; name: string; phone: string }[]
   socials: readonly Link[]
   share: string
+  /** The photo card page. badge: the round sticker on the photo; big is the large word ({days} is the day count). */
+  card: {
+    title: string
+    lead: string
+    privacy: string
+    phases: Record<CardPhase, { badge: CardBadge; line: string }>
+  }
   faq: readonly { question: string; answer: string; link?: Link }[]
   /** Footer sign-off line, above the university logo. */
   department: string
