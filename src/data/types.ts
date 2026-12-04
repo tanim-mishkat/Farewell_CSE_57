@@ -43,6 +43,8 @@ export interface Member {
   name: string
   /** e.g. "57A" */
   section: string
+  /** A square portrait. Until it arrives the site shows the person's initials. */
+  photo?: Image
 }
 
 export type CardPhase = 'registering' | 'countdown' | 'today' | 'after'

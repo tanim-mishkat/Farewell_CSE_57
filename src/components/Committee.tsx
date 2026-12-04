@@ -1,4 +1,5 @@
 import { site } from '../data/site'
+import { Avatar } from './Avatar'
 import { Flow } from './Flow'
 import { Picture } from './Picture'
 import { SectionHeading } from './SectionHeading'
@@ -29,8 +30,9 @@ export function Committee() {
               <h3 className="font-mono text-xs tracking-[0.14em] text-blue uppercase">{team.name}</h3>
               <ul className="mt-5 space-y-3">
                 {team.members.map((m) => (
-                  <li key={m.name} className="flex items-baseline justify-between gap-4">
-                    <span className="font-display text-lg leading-snug font-semibold tracking-[-0.015em]">{m.name}</span>
+                  <li key={m.name} className="flex items-center gap-3">
+                    <Avatar name={m.name} photo={m.photo} className="size-11 bg-sky text-sm text-blue" />
+                    <span className="min-w-0 flex-1 font-display text-lg leading-snug font-semibold tracking-[-0.015em]">{m.name}</span>
                     <span className="flex-none rounded-full bg-sky px-2.5 py-0.5 font-mono text-xs">{m.section}</span>
                   </li>
                 ))}

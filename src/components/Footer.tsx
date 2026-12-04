@@ -4,18 +4,16 @@ import { formatDate } from '../lib/format'
 import { gsap, MOTION, SplitText, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { isPlaceholder } from '../lib/placeholder'
-import { CopyButton } from './CopyButton'
+import { CrCards } from './CrCards'
 import { CameraIcon, ExternalIcon, FacebookIcon } from './icons'
 import { MagneticLink } from './MagneticLink'
-import { Phone } from './Phone'
 import { Picture } from './Picture'
 import { ShareButton } from './ShareButton'
-import { Value } from './Value'
 
 const heading = 'font-mono text-xs text-periwinkle-light'
 
 export function Footer({ open }: { open: boolean }) {
-  const { event, registration, crs, socials, department, credit, images } = site
+  const { event, registration, socials, department, credit, images } = site
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
 
@@ -89,34 +87,7 @@ export function Footer({ open }: { open: boolean }) {
           <div id="contacts" className="md:col-span-7 md:col-start-6">
             <h2 className={heading}>Section CRs</h2>
             {open && <p className="mt-3 text-white/80">{registration.cashNote}</p>}
-            <table className="mt-5 w-full text-left">
-              <caption className="sr-only">Section CR names and phone numbers</caption>
-              <thead className="sr-only">
-                <tr>
-                  <th scope="col">Section</th>
-                  <th scope="col">Name</th>
-                  <th scope="col">Phone</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10 border-y border-white/10">
-                {crs.map((cr) => (
-                  <tr key={cr.section}>
-                    <th scope="row" className="w-12 py-3.5 font-display text-lg font-bold text-yellow">
-                      {cr.section}
-                    </th>
-                    <td className="py-3.5 pr-3">
-                      <Value text={cr.name} />
-                    </td>
-                    <td className="py-3.5">
-                      <span className="flex flex-wrap items-center justify-end gap-2">
-                        <Phone number={cr.phone} />
-                        <CopyButton value={cr.phone} label={`Section ${cr.section} CR phone`} />
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <CrCards />
           </div>
         </div>
 
