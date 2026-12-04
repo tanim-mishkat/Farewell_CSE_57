@@ -19,16 +19,16 @@ function List({ hidden }: { hidden: boolean }) {
   )
 }
 
-/** A band of short lines under the hero. Loops forever, speeds up with page scroll, waits under a mouse. */
+/** A band of short lines under the hero. Loops forever, speeds up with page scroll, waits under a mouse and off screen. */
 export function Ticker() {
   const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const loop = useRef<gsap.core.Tween | null>(null)
-  const motion = useRef({ speed: 1, hovered: false })
+  const motion = useRef({ speed: 1, hovered: false, onScreen: false })
 
   const applySpeed = () => {
     const m = motion.current
-    loop.current?.timeScale(m.hovered ? 0 : m.speed)
+    loop.current?.timeScale(m.hovered || !m.onScreen ? 0 : m.speed)
   }
 
   useGSAP(
@@ -40,6 +40,13 @@ export function Ticker() {
         const speedTo = gsap.quickTo(motion.current, 'speed', { duration: 0.3, ease: 'power2.out', onUpdate: applySpeed })
         const settle = gsap.delayedCall(0.15, () => speedTo(1)).pause()
         ScrollTrigger.create({
+          trigger: root.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          onToggle: (self) => {
+            motion.current.onScreen = self.isActive
+            applySpeed()
+          },
           onUpdate: (self) => {
             speedTo(1 + Math.min(Math.abs(self.getVelocity()) / 600, 4))
             settle.restart(true)

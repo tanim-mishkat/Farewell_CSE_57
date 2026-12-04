@@ -37,12 +37,19 @@ All text, dates and links are in `src/data/site.ts`. You do not need to change a
 |---|---|
 | Event date and time | `startsAt`, `endsAt` |
 | Registration fee | `fee` |
+| Payment window start | `opensAt` |
 | Registration deadline | `closesAt` |
 | Google Form link | `formUrl` |
 | Confirmed list link | `confirmedListUrl` |
+| bKash and Nagad numbers and holders | `wallets` |
+| Bank account details | `bank` |
+| Payment reference format | `reference` |
 | Exact spot on campus | `spot` |
 | Programme schedule | `schedule.items` |
 | Bus routes | `buses` |
+| Farewell kit items and pictures | `kit` |
+| Section photos | `sectionPhotos` |
+| Gallery posters and banners | `gallery` |
 | Committee | `committee.teams` |
 | Section CRs and phone numbers | `crs` |
 | FAQ | `faq` |
@@ -50,6 +57,7 @@ All text, dates and links are in `src/data/site.ts`. You do not need to change a
 | About text | `about` |
 | Scrolling ticker lines | `ticker` |
 | Facebook page | `facebookPage` |
+| Site address (for link previews, search and the sitemap) | `meta.url` |
 
 Notes:
 
@@ -159,7 +167,7 @@ After you change the link or the image, paste the URL in the Facebook Sharing De
 2. Follow the DNS steps that Netlify shows.
 3. Set `site.meta.url` in `src/data/site.ts` to the new address, for example `https://example.com`.
 4. Push to `main`. Link previews and search results then use the new address.
-5. Check the bottom-right corner of the live site. If the "Powered by Netlify" badge still covers the back-to-top button, see `HANDOVER.md`, Next steps item 2(d).
+5. Check the bottom-right corner of the live site. If the "Powered by Netlify" badge still covers the back-to-top button, see `HANDOVER.md`, Next steps item 3(a).
 
 ## How the page looks and moves
 
@@ -184,6 +192,7 @@ To change colours or fonts, see `src/index.css` and the design rules in `CLAUDE.
 ```
 assets/                       Original images. Never edit or delete. See assets/README.md.
 public/images/                Optimised WebP images, made by npm run images.
+public/_headers               Netlify caching and security headers.
 scripts/optimize-images.mjs   Image pipeline.
 src/data/site.ts              All content.
 src/data/types.ts             Content types.
@@ -191,11 +200,14 @@ src/components/               One component per section, plus Flow (washes), Ric
                               MobileMenu (phone menu) and BackToTop.
 src/components/fx/            The WebGL wave-line shader (hero and intro).
 src/lib/                      Helpers: formatting, event phase, placeholders, GSAP setup, press-and-hold and tab keys, intro sound.
-src/hooks/                    React hooks: smooth scroll, lazy animation setup, clock.
+src/hooks/                    React hooks: smooth scroll, lazy animation setup, on-screen pause,
+                              deadline switch, clock, active section, magnetic buttons.
 src/index.css                 Style tokens and animations.
-vite.config.ts                Build config. Adds SEO and link-preview tags.
+vite.config.ts                Build config. Adds SEO and link-preview tags, event data for search,
+                              robots.txt and sitemap.xml.
 README.md                     This file.
 HANDOVER.md                   Current status and next steps.
+HISTORY.md                    What was done in each round, and the session log.
 CLAUDE.md                     Project rules.
 CONTRIBUTING.md               How to help with the site.
 AGENTS.md                     Pointer for other AI agents.

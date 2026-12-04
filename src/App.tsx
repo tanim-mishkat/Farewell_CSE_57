@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { site } from './data/site'
-import { isRegistrationOpen } from './lib/event'
 import { prefersReducedMotion } from './lib/gsap'
-import { useNow } from './hooks/useNow'
+import { useBefore } from './hooks/useBefore'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { About } from './components/About'
 import { Committee } from './components/Committee'
@@ -37,8 +36,7 @@ function introSeen() {
 type Phase = 'intro' | 'armed' | 'reveal' | 'done'
 
 export default function App() {
-  const now = useNow(60_000)
-  const open = isRegistrationOpen(now, site.registration.closesAt)
+  const open = useBefore(site.registration.closesAt)
   const [phase, setPhase] = useState<Phase>(() => (prefersReducedMotion() || introSeen() ? 'done' : 'intro'))
 
   useSmoothScroll(phase === 'done')

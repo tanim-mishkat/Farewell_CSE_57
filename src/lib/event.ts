@@ -5,10 +5,6 @@ export function getPhase(now: number, startsAt: string, endsAt: string): Phase {
   return now < Date.parse(endsAt) ? 'live' : 'after'
 }
 
-export function isRegistrationOpen(now: number, closesAt: string) {
-  return now <= Date.parse(closesAt)
-}
-
 export function splitDuration(ms: number) {
   const total = Math.max(0, Math.ceil(ms / 1000))
   return {

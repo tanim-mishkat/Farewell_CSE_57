@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Standing rules for every session in this repo. Read `HANDOVER.md` first. Update it before you stop, in the same commit as the work.
+Standing rules for every session in this repo. Read `HANDOVER.md` first. Update it before you stop, in the same commit as the work. Round history and the session log are in `HISTORY.md`.
 
 ## What this is
 "The Last Commit", the farewell programme website for CSE Batch 57 (Sections A to G), Department of CSE, Metropolitan University, Sylhet.
@@ -26,7 +26,7 @@ Vite + React + TypeScript (pinned ~6.0) + Tailwind CSS v4. Motion: GSAP (ScrollT
 
 All scripts must stay cross-platform (the owner uses Windows). Use plain Node, no shell-specific syntax.
 
-**Deploy = push to `main`.** The Netlify project `lastcommit` is connected to the GitHub repo and builds every push (`npm run build`, publishes `dist/`). There is no CLI deploy. So push only after lint, build and the checks in HANDOVER.md "How to verify a change" pass.
+**Deploy = push to `main`.** The Netlify project `lastcommit` is connected to the GitHub repo and builds every push (`npm run build`, publishes `dist/`). There is no CLI deploy. So push only after lint, build and the checks in HANDOVER.md "How to verify a change" pass. Only the owner pushes to `main`. A collaborator pushes a branch and opens a pull request; the owner's merge deploys it (see CONTRIBUTING.md).
 
 ## Where things live
 - **All editable content**: `src/data/site.ts` (dates, fee, payment details, schedule, kit, FAQ, contacts, links, SEO). Components never hard-code content.
@@ -66,7 +66,7 @@ Approved and final (owner, 2026-12-03): premium, smooth, award-level feel, with 
 - Anything that changes page height (the kit pin) is created at mount, never lazily, or anchor jumps land in the wrong place. The kit pins on every width; keep `pinSpacing: true` (its parent is a flex box).
 - Scroll-velocity effects use one `gsap.quickTo` and a reusable `delayedCall`. Never create a tween on every scroll frame.
 - An image with `mix-blend-mode` must be animated itself; a transformed or faded wrapper breaks the blend (white box).
-- No pause buttons. This is an owner decision (2026-12-03) that overrides the earlier WCAG 2.2.2 rule. Do not add them back unless the owner asks. The mitigations: mouse hover pauses the ticker and poster wall, press and hold pauses the numbers marquee, the poster wall stops off screen, and reduced motion stops all motion.
+- No pause buttons. This is an owner decision (2026-12-03) that overrides the earlier WCAG 2.2.2 rule. Do not add them back unless the owner asks. The mitigations: mouse hover pauses the ticker and poster wall, press and hold pauses the numbers marquee, the poster wall, ticker and numbers row stop off screen, and reduced motion stops all motion.
 - CSS marquees: set `--animate-marquee` in an `@theme inline` block (a theme variable that points at another variable does not work per element). Set speed per element with `[--marquee-duration:Ns]`. Each track holds two identical halves; the second is `.loop-copy` (aria-hidden). No padding or gap; use right margins on cards. Under reduced motion the copies hide and the rows scroll by hand.
 - After motion changes, run Lighthouse mobile 3 times and take the median. Baseline (after fine-tune round 4, clean servers, 6 interleaved rounds): performance median 63 (the round-3 build read 68 in the same rounds; 74 when it shipped on a quieter machine), accessibility, best practices and SEO 100. Always compare against the previous build in the same rounds, not against an old number. Do not let any of them drop; accessibility must stay 100. The owner's Console Ninja extension hooks Vite servers started in the project folder: there, performance reads lower and best practices 96. For a fair A/B, serve both builds from outside it (see HANDOVER.md, Lessons learned).
 - The `**` highlight sweeps with `animation-timeline: view()`. Wrap such text on light sections in `overflow-clip`, never `overflow-hidden`: a scroll container captures the timeline and the sweep stops following the page.
