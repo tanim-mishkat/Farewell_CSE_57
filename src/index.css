@@ -233,6 +233,15 @@
     background: var(--color-ink);
     color: var(--color-white);
   }
+  .on-dark .btn-outline {
+    border-color: color-mix(in srgb, var(--color-white) 55%, transparent);
+    color: var(--color-white);
+  }
+  .on-dark .btn-outline:hover {
+    border-color: var(--color-yellow);
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
   .btn-ink {
     background: var(--color-ink);
     color: var(--color-white);
