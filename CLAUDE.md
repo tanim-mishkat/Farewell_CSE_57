@@ -4,7 +4,7 @@ Standing rules for every session in this repo. Read `HANDOVER.md` first. Update 
 
 ## What this is
 "The Last Commit", the farewell programme website for CSE Batch 57 (Sections A to G), Department of CSE, Metropolitan University, Sylhet.
-- Live: https://lastcommit.netlify.app (keep this address until the owner buys a custom domain).
+- Live: https://mu-cse-57.vercel.app for now. The domain mucse57.com is being connected; it becomes the address after the second push (HANDOVER.md, "Next steps" item 1). The old Netlify address https://lastcommit.netlify.app still serves the site and will redirect.
 - Readers: batchmates opening the link from Facebook on phones; many are not native English speakers.
 - Phase: **fine-tuning**. The owner approved all design, content and section design on 2026-12-03 (baseline `1829757`; fine-tune rounds 3 and 4 were owner requests and are part of it, so the live site is the target). Keep changes small. Do not restructure sections or change the section order, colours, palette, fonts, layouts, intro or approved copy unless the owner asks for that exact change. See HANDOVER.md, "Fine-tuning phase".
 
@@ -14,7 +14,7 @@ Standing rules for every session in this repo. Read `HANDOVER.md` first. Update 
 - Not commercial. No sales or urgency tactics.
 
 ## Stack and commands
-Vite + React + TypeScript (pinned ~6.0) + Tailwind CSS v4. Motion: GSAP (ScrollTrigger, SplitText) with `@gsap/react`, Lenis smooth scroll, and one raw WebGL2 shader (no Three.js). Hosted on Netlify (free tier).
+Vite + React + TypeScript (pinned ~6.0) + Tailwind CSS v4. Motion: GSAP (ScrollTrigger, SplitText) with `@gsap/react`, Lenis smooth scroll, and one raw WebGL2 shader (no Three.js). Hosted on Vercel.
 
 | Command | What it does |
 |---|---|
@@ -26,7 +26,7 @@ Vite + React + TypeScript (pinned ~6.0) + Tailwind CSS v4. Motion: GSAP (ScrollT
 
 All scripts must stay cross-platform (the owner uses Windows). Use plain Node, no shell-specific syntax.
 
-**Deploy = push to `main`.** The Netlify project `lastcommit` is connected to the GitHub repo and builds every push (`npm run build`, publishes `dist/`). There is no CLI deploy. So push only after lint, build and the checks in HANDOVER.md "How to verify a change" pass. Only the owner pushes to `main`. A collaborator pushes a branch and opens a pull request; the owner's merge deploys it (see CONTRIBUTING.md).
+**Deploy = push to `main`.** The Vercel project `mu-cse-57` is connected to the GitHub repo `tanim-mishkat/Farewell_CSE_57` and builds every push to `main` (`npm run build`, publishes `dist/`). Branches and pull requests get Vercel preview deployments by default. There is no CLI deploy. So push only after lint, build and the checks in HANDOVER.md "How to verify a change" pass. Only the owner pushes to `main`. A collaborator pushes a branch and opens a pull request; the owner's merge deploys it (see CONTRIBUTING.md).
 
 ## Where things live
 - **All editable content**: `src/data/site.ts` (dates, fee, payment details, schedule, kit, FAQ, contacts, links, SEO). Components never hard-code content.
@@ -36,6 +36,7 @@ All scripts must stay cross-platform (the owner uses Windows). Use plain Node, n
 - **Photo card page** (`/card/`): a second Vite entry, `card/index.html` + `src/card/`. The home page leads to it from its own section (`CardSection.tsx`), which draws two sample cards off screen into `<img>` tags (no canvas in the page). The card is drawn on a canvas in the browser; the visitor's photo never leaves their phone. Its words change by date (`src/lib/cardPhase.ts`, text in `site.card`). It must not import GSAP or Lenis.
 - **Images**: originals in `assets/` (names and sources in `assets/README.md`), optimised WebP copies in `public/images/` (made by `scripts/optimize-images.mjs`).
 - **Styles**: Tailwind tokens and keyframes in `src/index.css`.
+- **Headers**: response headers (caching, security) for Vercel are in `vercel.json` at the repo root. `public/_headers` is the old Netlify file, kept only until the Netlify address redirects.
 - **Motion**: plugins registered once in `src/lib/gsap.ts`; smooth scroll in `src/hooks/useSmoothScroll.ts`; hero shader in `src/components/fx/WaveField.tsx`.
 
 ## Assets rule
@@ -73,7 +74,7 @@ Approved and final (owner, 2026-12-03): premium, smooth, award-level feel, with 
 - After motion changes, run Lighthouse mobile 3 times and take the median. Baseline (after fine-tune round 4, clean servers, 6 interleaved rounds): performance median 63 (the round-3 build read 68 in the same rounds; 74 when it shipped on a quieter machine), accessibility, best practices and SEO 100. Always compare against the previous build in the same rounds, not against an old number. Do not let any of them drop; accessibility must stay 100. The owner's Console Ninja extension hooks Vite servers started in the project folder: there, performance reads lower and best practices 96. For a fair A/B, serve both builds from outside it (see HANDOVER.md, Lessons learned).
 - The `**` highlight sweeps with `animation-timeline: view()`. Wrap such text on light sections in `overflow-clip`, never `overflow-hidden`: a scroll container captures the timeline and the sweep stops following the page.
 - `Flow.tsx` (the Venue, Committee and FAQ washes): CSS only, never a canvas. Animate transform only. Runs only while on screen (`data-on`). Static and spread out under reduced motion. Keep the alpha caps in `index.css`: they hold text contrast.
-- Back to top (`BackToTop.tsx`): bottom right, below the menu. It must stay shown at the very bottom of the page, so it compares the scroll position and does not use a range toggle. The footer sign-off row keeps bottom room at every width so the button does not cover it. The free-plan Netlify badge may sit in the same corner; the owner said to ignore it (2026-12-03).
+- Back to top (`BackToTop.tsx`): bottom right, below the menu. It must stay shown at the very bottom of the page, so it compares the scroll position and does not use a range toggle. The footer sign-off row keeps bottom room at every width so the button does not cover it. On the old Netlify site, its free-plan badge could sit in the same corner; the owner said to ignore it (2026-12-03). The Vercel site shows no badge (2026-12-04).
 
 ## Writing rules (short)
 - Simple, common words. Short sentences. One idea per sentence.

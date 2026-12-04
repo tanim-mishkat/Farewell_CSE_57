@@ -25,7 +25,7 @@ You need Node.js 22. The version is in `.nvmrc`.
 5. Follow "How to verify a change" in `HANDOVER.md`.
 6. Commit, push your branch, and open a pull request on GitHub.
 
-Only the owner merges into `main`. Every push to `main` deploys the live site.
+Only the owner merges into `main`. Every push to `main` deploys the live site. Vercel also builds a preview for each branch and pull request by default, so you can open your change before it is merged.
 
 ## Commit messages
 

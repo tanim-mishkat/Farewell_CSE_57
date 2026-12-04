@@ -4,7 +4,7 @@ The Last Commit is the farewell programme website for CSE Batch 57, Sections A t
 
 It is a static site with no backend. The site shows the facts and links to the Google Form. Organisers handle registration and payment.
 
-Live site: https://lastcommit.netlify.app
+Live site: https://mu-cse-57.vercel.app (the domain mucse57.com is being connected; see "Custom domain" below)
 
 Status: the design, content and section layout were approved on 3 December 2026. The latest polish round went live on 4 December 2026. Changes from here are small fixes, polish and organiser content as it arrives. `HANDOVER.md` has the full status and next steps.
 
@@ -80,7 +80,7 @@ After you edit:
 
 1. Run `npm run lint`
 2. Run `npm run build`
-3. Commit and push to `main`. Netlify updates the live site in about a minute.
+3. Commit and push to `main`. Vercel updates the live site.
 
 ## Extend or close registration
 
@@ -100,7 +100,7 @@ After the closing time:
 - All register buttons and form links hide automatically.
 - The deadline in the FAQ changes too, because it reads the same value.
 
-Then commit and push to `main`. Netlify updates the live site.
+Then commit and push to `main`. Vercel updates the live site.
 
 Registration closes on its own at `closesAt`. You do not need to push anything on the day.
 
@@ -161,26 +161,31 @@ Each committee member shows their initials in a circle until a photo is added.
 
 ## Publish
 
-**Every push to `main` deploys automatically.** Netlify runs `npm run build` and publishes `dist/`. This takes about a minute. There is nothing else to do.
+**Every push to `main` deploys automatically.** Vercel runs `npm run build` and publishes `dist/`. There is nothing else to do.
 
-To check a deploy, open the project in Netlify and look at Deploys.
+To check a deploy, open the project `mu-cse-57` in Vercel and look at its deployments.
+
+Collaborators push a branch and open a pull request. Vercel adds a preview link to the pull request by default.
 
 After you change the link or the image, paste the URL in the Facebook Sharing Debugger at https://developers.facebook.com/tools/debug/. Click "Scrape Again".
 
 ### Set it up again (only if the project is ever deleted)
 
-1. In Netlify, choose "Add new project", then "Import an existing project".
-2. Choose GitHub, then this repo.
-3. Netlify detects Vite. Build command `npm run build`, publish directory `dist`.
-4. Put the new address in `site.meta.url` in `src/data/site.ts`, then push.
+1. In Vercel, import the GitHub repo of this project.
+2. Vercel detects Vite. Keep the defaults: build command `npm run build`, output directory `dist`.
+3. Put the new address in `site.meta.url` in `src/data/site.ts`, then push.
 
-### Custom domain (later)
+### Custom domain
 
-1. In Netlify, open Domain management and add the domain.
-2. Follow the DNS steps that Netlify shows.
-3. Set `site.meta.url` in `src/data/site.ts` to the new address, for example `https://example.com`.
-4. Push to `main`. Link previews and search results then use the new address.
-5. Check the bottom-right corner of the live site. If the "Powered by Netlify" badge still covers the back-to-top button, see `HANDOVER.md`, Next steps item 3(a).
+The site uses the domain mucse57.com. It was bought at Hostinger and is being connected to Vercel. The steps for any domain are the same.
+
+1. In Vercel, open the project, then Settings, then Domains. Add the domain, and add `www` as a redirect to it.
+2. At the DNS provider (for this site, Hostinger: hPanel, Domains, DNS / Nameservers), replace the root A record and the `www` CNAME with the exact values Vercel shows.
+3. Wait until Vercel shows "Valid Configuration" and the HTTPS certificate.
+4. Set `site.meta.url` in `src/data/site.ts` to the new address (`https://mucse57.com`), then push to `main`. Link previews, search results and the sitemap then use it.
+5. Paste the new address in the Facebook Sharing Debugger and click "Scrape Again".
+
+The steps for the switch, and the old address redirect, are in `HANDOVER.md`, Next steps item 1.
 
 ## How the page looks and moves
 
@@ -205,7 +210,8 @@ To change colours or fonts, see `src/index.css` and the design rules in `CLAUDE.
 ```
 assets/                       Original images. Never edit or delete. See assets/README.md.
 public/images/                Optimised WebP images, made by npm run images.
-public/_headers               Netlify caching and security headers.
+vercel.json                   Vercel headers (caching and security).
+public/_headers               The old Netlify headers. Kept only until the Netlify address redirects, then removed.
 scripts/optimize-images.mjs   Image pipeline.
 src/data/site.ts              All content.
 src/data/types.ts             Content types.
