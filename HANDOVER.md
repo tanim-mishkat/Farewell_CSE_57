@@ -23,7 +23,7 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 - Hosting: Netlify project `lastcommit`, connected to the GitHub repo. **Every push to `main` deploys automatically** (build `npm run build`, publish `dist/`). `public/_headers` sets caching and security headers.
 
 ## Last updated
-2026-12-04, by a collaborator session (Jahid Hasan, 57C). Live (`main`): fine-tune round 4 (`9ed6389`) plus docs. Waiting for the owner to merge, in this order: `feat/cultural-signup-sheet` (cultural sheet in the FAQ), then `fix/safe-fixes` (roadmap S1 to S8, built on the first branch), then `feat/add-to-calendar` (F1), then `feat/share-link` (F2); each branch is built on the one before. See **Next steps** item 2.
+2026-12-04, by a collaborator session (Jahid Hasan, 57C). Live (`main`): fine-tune round 4 (`9ed6389`) plus docs. Waiting for the owner to merge, in this order: `feat/cultural-signup-sheet` (cultural sheet in the FAQ), then `fix/safe-fixes` (roadmap S1 to S8, built on the first branch), then `feat/add-to-calendar` (F1), then `feat/share-link` (F2), then `feat/find-bus-stop` (F3); each branch is built on the one before. See **Next steps** item 2.
 
 ## Current status
 Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its own. The organisers may extend it: change `closesAt` (README "Extend or close registration"). The programme is on 9 January 2027.
@@ -121,7 +121,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
    | S8 | This file slimmed; history moved to `HISTORY.md`; who pushes made clear | `fix/safe-fixes` | done, PR open |
    | F1 | Add to calendar: an `.ics` file built from site.ts plus a Google Calendar link, in Schedule | `feat/add-to-calendar` | done, PR open |
    | F2 | Share button: the phone's share sheet, else copies the link, in the footer (no WhatsApp button: the share sheet already offers it) | `feat/share-link` | done, PR open |
-   | F3 | Find my bus stop: a stop picker in Venue that lists the buses for that stop, both ways | | to do |
+   | F3 | Find my bus stop: a stop picker in Venue that lists the buses for that stop, both ways (`BusStopFinder.tsx`, built from `buses`; times are each bus's start time) | `feat/find-bus-stop` | done, PR open |
    | F4 | Event-day schedule: on 9 January the Schedule marks "Now" and "Next" by itself | | to do |
    | F5 | Archive mode: after the event the site stays up as the batch's archive (collaborator, 2026-12-04). Registration, bus and countdown content give way to an archive; photos when the owner sends them | | to do |
    | F6 | Performance: Lighthouse mobile from 63 to 70 or more **without changing any animation** (collaborator: "no compromise with animation"). Candidates: lighter first load (code split), fewer images per poster row on phones, bento title sizes without container queries. Keep a step only if the A/B shows a gain | | to do |
