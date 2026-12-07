@@ -43,6 +43,7 @@ const sectionPhotoFiles: Partial<Record<string, Image>> = {
   A: sectionAB,
   B: sectionAB,
   C: img('section-c', [800, 1600, 2137], 2137, 1220, 'Group photo of CSE 57 Section C on campus.'),
+  E: img('section-e', [800, 1600, 2400], 2400, 1697, 'CSE 57 Section E (2022 to 2026), Department of CSE, Metropolitan University: a collage of the students.'),
   F: sectionFG,
   G: sectionFG,
 }
