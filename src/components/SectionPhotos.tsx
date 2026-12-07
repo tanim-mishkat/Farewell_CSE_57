@@ -14,6 +14,8 @@ const ARROW = 'grid size-11 place-items-center rounded-full border border-ink/40
 export function SectionPhotos() {
   const { lead, items } = site.sectionPhotos
   const [index, setIndex] = useState(0)
+  // After the first pick, photos load eagerly: a lazy image fully clipped by the wipe never loads, so the wipe would wait for ever.
+  const [picked, setPicked] = useState(false)
   const root = useRef<HTMLElement>(null)
   const startX = useRef<number | null>(null)
   const direction = useRef(1)
@@ -23,10 +25,12 @@ export function SectionPhotos() {
   const largest = item.image.widths.at(-1)
   const select = (i: number) => {
     direction.current = Math.sign(i - index) || 1
+    setPicked(true)
     setIndex(i)
   }
   const go = (step: number) => {
     direction.current = step
+    setPicked(true)
     setIndex((i) => (i + step + items.length) % items.length)
   }
 
@@ -123,8 +127,10 @@ export function SectionPhotos() {
             <div key={item.section} className="photo-wipe">
               <Picture
                 image={item.image}
+                eager={picked}
+                priority={false}
                 sizes="(min-width: 82rem) 77rem, 100vw"
-                className="pointer-events-none block aspect-[3/2] w-full object-cover"
+                className="pointer-events-none block aspect-[3/2] w-full object-contain"
               />
             </div>
             <figcaption className="photo-caption absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-night/85 to-transparent p-4 pt-16 text-white md:p-7 md:pt-24">

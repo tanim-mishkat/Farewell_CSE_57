@@ -73,7 +73,7 @@ Notes:
 These values are still placeholders or not final:
 
 1. Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
-2. Section photos: all seven sections use one sample image. See "Replace the section photos" below.
+2. Section photos: Sections A and B (one shared photo) and C have real photos; D, E, F and G still show the sample image. F and G will share one photo. See "Replace the section photos" below.
 3. Guests: the FAQ ("Who can join?" and the fee answer) says registration and the fee are for CSE Batch 57 students. The organisers have not confirmed this yet.
 
 After you edit:
@@ -134,16 +134,16 @@ Posters are 600 px wide. They are tall (3:4) or square.
 
 ### Replace the section photos
 
-The "Section by section" part of the page shows one sample image for all seven sections until real photos are added.
+The "Section by section" part of the page shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`; C has `photo-section-c.jpeg`) and the sample image for the rest. Photos are shown whole (letterboxed on night), so no one at the edge is cut off.
 
 The sample is `assets/photo-batch-57-collage.jpeg`, with outputs `batch-57-collage-800/1600/2400.webp`. The script crops it to 3:2 and makes 800, 1600 and 2400 px copies. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
 
 To use a real photo for each section:
 
-1. Add one file per section to `assets/`, for example `photo-section-a.jpeg` to `photo-section-g.jpeg`. Each should be at least 2400 px wide. The script crops it to 3:2.
-2. In `scripts/optimize-images.mjs`, add a line for each file, as the `sectionPhoto()` step does.
+1. Add the file to `assets/`, for example `photo-section-d.jpeg` (or `photo-section-fg.jpeg` for a shared photo). Larger is better; the script never enlarges.
+2. In `scripts/optimize-images.mjs`, add a line next to `section-c`. List only widths up to the photo's own width.
 3. Run `npm run images`.
-4. In `sectionPhotos.items` in `src/data/site.ts`, set each item's `image` and remove `note: 'Sample image'`.
+4. In `sectionPhotoFiles` in `src/data/site.ts`, add the section letter (both letters for a shared photo) with the same widths and the photo's width and height. The "Sample image" label goes away by itself.
 
 ### Add a committee photo
 
@@ -200,7 +200,7 @@ The old address https://lastcommit.netlify.app forwards every link to the same p
 - The ticker and poster rows pause when the mouse is over them. On phones, the numbers row pauses while you press and hold it. The kit row slides sideways as you scroll, on every screen size. The washes stop moving when their section is off screen.
 - There are no pause buttons.
 - People who turn on "reduce motion" on their phone or computer get a still page. Reduced motion stops all motion.
-- The intro shows once per browser session. A yellow screen with moving white lines shows the farewell sticker on a white card. A tap (or about 5 seconds) sends a sword slash across the middle, and the screen splits to show the page. Only a tap plays the swish sound, because browsers block sound until you tap. Escape skips the intro.
+- The intro shows once per browser session. A yellow screen with moving white lines shows The Last Commit poster on a white card. A tap (or about 5 seconds) sends a sword slash across the middle, and the screen splits to show the page. Only a tap plays the swish sound, because browsers block sound until you tap. Escape skips the intro.
 - The intro hint text is `intro.hint` in `src/data/site.ts`.
 
 To change colours or fonts, see `src/index.css` and the design rules in `CLAUDE.md`.

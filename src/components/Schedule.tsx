@@ -15,7 +15,8 @@ const times = scheduleTimes(
   site.event.startsAt,
 )
 
-const pill = 'rounded-full px-3 py-1 font-mono text-xs font-normal tracking-normal'
+// Trimmed to the cap height so the mono text sits in the vertical centre (leading-none where text-box is unsupported).
+const pill = 'inline-flex items-center rounded-full px-3 py-[0.4375rem] font-mono text-xs leading-none font-normal tracking-normal [text-box:trim-both_cap_alphabetic]'
 
 export function Schedule() {
   const { schedule } = site

@@ -164,11 +164,16 @@ async function main() {
   await webp(await load(kitSrc, { extract: { left: 800, top: 0, width: 800, height: 800 }, trim: true, pad: kitPad }), 'kit-keychain', [400, 520], { aspect: 4 / 5 })
   await webp(await frameMockup(), 'kit-photo-frame', [400, 800], { aspect: 4 / 5 })
 
-  // About sticker
+  // Card page sticker
   await webp(await load(src('art-farewell-party-sticker.jpeg'), { trim: true, pad: { top: 40, bottom: 40, left: 40, right: 40 } }), 'farewell-sticker', [360, 720, 1080])
+  // Intro and About poster: the artwork cut from its patterned square, with a margin
+  await webp(await load(src('poster-the-last-commit-2022-26.jpeg'), { extract: { left: 586, top: 654, width: 2945, height: 2708 } }), 'farewell-poster', [360, 720, 1080], { quality: 72 })
 
-  // Section group photos (one stand-in for now), cropped to 3:2
+  // Section group photos: the stand-in, cropped to 3:2
   await webp(await sectionPhoto(), 'batch-57-collage', [800, 1600, 2400], { aspect: 3 / 2, fit: 'cover' })
+  // Real section photos, kept whole so no one at the edge is cut off
+  await webp(await load(src('photo-section-ab.jpeg')), 'section-ab', [898])
+  await webp(await load(src('photo-section-c.jpeg')), 'section-c', [800, 1600, 2137], { quality: 78 })
 
   // Campus photos
   await webp(await load(src('photo-campus-building.jpeg')), 'campus-building', [800, 1600], { quality: 72 })

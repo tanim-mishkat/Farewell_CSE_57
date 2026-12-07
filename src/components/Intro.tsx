@@ -34,7 +34,7 @@ const Star = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
-/** The farewell sticker on a white card, as in About. */
+/** The farewell poster on a white card, as in About. */
 function Lockup({ sticker }: { sticker?: Ref<HTMLImageElement> }) {
   const image = site.images.sticker
   return (

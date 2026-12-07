@@ -143,5 +143,7 @@ export interface Site {
     campusNegative: Image
     campusBuilding: Image
     sticker: Image
+    /** The Batch 57 collage: the Photography card and the stand-in for sections without a photo. */
+    collage: Image
   }
 }

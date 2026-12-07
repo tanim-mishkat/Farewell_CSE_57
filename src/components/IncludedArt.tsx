@@ -119,7 +119,7 @@ export function TreatsArt({ className }: ArtProps) {
 
 /** Photography: the Batch 57 group collage. */
 export function PhotoArt({ className }: ArtProps) {
-  return <Picture image={{ ...site.sectionPhotos.items[0].image, alt: '' }} sizes="(min-width: 64rem) 22rem, 90vw" className={className} />
+  return <Picture image={{ ...site.images.collage, alt: '' }} sizes="(min-width: 64rem) 22rem, 90vw" className={className} />
 }
 
 /** Transport: the campus drawing with a university bus. */

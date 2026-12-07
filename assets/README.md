@@ -8,7 +8,8 @@ Names say what each file is. The prefix gives the group: `art-`, `banner-`, `bra
 | File | What it is | Used for |
 |---|---|---|
 | `art-campus-bus-drawing.jpeg` | Campus building and university bus drawing | Hero (in colour) |
-| `art-farewell-party-sticker.jpeg` | "Farewell Party, The Last Commit" sticker | Intro and About |
+| `art-farewell-party-sticker.jpeg` | "Farewell Party, The Last Commit" sticker | Photo card page (drawn on every card) |
+| `poster-the-last-commit-2022-26.jpeg` | Updated The Last Commit poster, 2022-26, square (owner, 2026-12-07; sent as `the_last_commit_poster.jpeg`) | Intro and About (`farewell-poster-*.webp`, cut from the patterned square) |
 | `art-cse57-campus-lockup.jpeg` | CSE 57 logo under the campus and bus | Photo frame kit mockup |
 | `art-cse57-campus-lockup-cap-left.jpeg` | Same, graduation cap on the left | Not used |
 | `art-cse57-campus-lockup-cap-top.jpeg` | Same, graduation cap on top | Not used |
@@ -18,7 +19,9 @@ Names say what each file is. The prefix gives the group: `art-`, `banner-`, `bra
 | `kit-tshirt.jpeg` | T-shirt, front and back (final print, with cap) | Kit |
 | `kit-tshirt-no-cap.jpeg` | Earlier T-shirt version without the cap | Not used |
 | `kit-bottle-and-keychain.jpeg` | Water bottle and keychain on one sheet | Kit (cut in two) |
-| `photo-batch-57-collage.jpeg` | Batch 57 collage | Section by section (sample for every section) |
+| `photo-batch-57-collage.jpeg` | Batch 57 collage | Section by section (sample for sections without a photo); Photography card; photo frame mockup |
+| `photo-section-ab.jpeg` | Group photo of Sections A and B, 898x473 (owner, 2026-12-07; sent as `a+b_section.jpeg`) | Section by section, A and B |
+| `photo-section-c.jpeg` | Group photo of Section C, 2137x1220 (owner, 2026-12-07; sent as `c_section.jpg.jpeg`) | Section by section, C |
 | `poster-*.jpeg` | Announcement posters, named by their message | Gallery |
 | `poster-rooster.jpeg` | Poster with a cartoon rooster | Not used (looks like a known character) |
 | `poster-coming-soon-copy.jpeg` | Exact copy of `poster-coming-soon.jpeg` | Not used |

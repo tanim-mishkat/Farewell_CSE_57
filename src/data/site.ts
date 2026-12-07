@@ -34,8 +34,15 @@ const img = (name: string, widths: number[], width: number, height: number, alt:
 })
 const poster = (name: string, alt: string, square = false) => img(name, [600], 600, square ? 600 : 800, alt)
 const member = (name: string, section: string, photo?: Image): Member => ({ name, section: `57${section}`, ...(photo && { photo }) })
-// Stand-in for every section until the real group photos arrive.
-const sectionPhoto = img('batch-57-collage', [800, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
+// Stand-in for each section until its real group photo arrives.
+const collage = img('batch-57-collage', [800, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
+// Real group photos. Sections A and B share one photo (F and G will too).
+const sectionAB = img('section-ab', [898], 898, 473, 'Group photo of CSE 57 Sections A and B on campus.')
+const sectionPhotoFiles: Partial<Record<string, Image>> = {
+  A: sectionAB,
+  B: sectionAB,
+  C: img('section-c', [800, 1600, 2137], 2137, 1220, 'Group photo of CSE 57 Section C on campus.'),
+}
 
 export const site = {
   meta: {
@@ -176,7 +183,10 @@ export const site = {
 
   sectionPhotos: {
     lead: 'Group photos of each section of Batch 57. Each real photo replaces the sample as it arrives.',
-    items: sections.map((section) => ({ section, image: sectionPhoto, note: 'Sample image' })),
+    items: sections.map((section) => {
+      const image = sectionPhotoFiles[section]
+      return image ? { section, image } : { section, image: collage, note: 'Sample image' }
+    }),
   },
 
   gallery: {
@@ -349,6 +359,7 @@ export const site = {
     },
     campusNegative: img('campus-drawing-negative', [1280, 2304], 2304, 733, ''),
     campusBuilding: img('campus-building', [800, 1600], 1600, 947, 'Metropolitan University campus building'),
-    sticker: img('farewell-sticker', [360, 720, 1080], 1080, 952, 'Farewell Party sticker: The Last Commit, 2022-26, Metropolitan University CSE 57.'),
+    sticker: img('farewell-poster', [360, 720, 1080], 1080, 993, 'Farewell Party poster: The Last Commit, 2022-26, Metropolitan University CSE 57.'),
+    collage,
   },
 } satisfies Site
