@@ -342,7 +342,7 @@ export const site = {
   credits: {
     title: 'Designed and developed by',
     people: [
-      { name: 'Tanimur Rahman Mishkat', url: 'https://www.facebook.com/muhammad.mishkat.45314' },
+      { name: 'Tanimur Rahman Mishkat', url: 'https://www.facebook.com/share/1VjBu96pS6/' },
       { name: 'Jahid Hasan', url: 'https://www.facebook.com/jahidjubaer17/' },
       { name: 'Tanoy Acharjee', url: 'https://www.facebook.com/tanoyacharjee.dhrubo' },
     ],
