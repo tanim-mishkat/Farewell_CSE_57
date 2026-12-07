@@ -22,7 +22,8 @@ Names say what each file is. The prefix gives the group: `art-`, `banner-`, `bra
 | `photo-batch-57-collage.jpeg` | Batch 57 collage | Section by section (sample for sections without a photo); Photography card; photo frame mockup |
 | `photo-section-ab.jpeg` | Group photo of Sections A and B, 898x473 (owner, 2026-12-07; sent as `a+b_section.jpeg`) | Section by section, A and B |
 | `photo-section-e.png` | Collage of Section E, 3508x2480 (owner, 2026-12-07; sent as `e_section.png`) | Section by section, E |
-| `photo-section-fg.jpeg` | Collage of Sections F and G, 6000x4000: two group photos and portraits (owner, 2026-12-07; sent as `f_section.jpg`) | Section by section, F and G |
+| `photo-section-fg-final.jpeg` | Final collage of Sections F and G, 12000x8000, 45 MB (owner, 2026-12-07; sent as `f+g_section_final.jpg`) | Section by section, F and G |
+| `photo-section-fg.jpeg` | Earlier F and G collage, 6000x4000 (sent as `f_section.jpg`) | Not used (replaced by the final one) |
 | `photo-section-c.jpeg` | Group photo of Section C, 2137x1220 (owner, 2026-12-07; sent as `c_section.jpg.jpeg`) | Section by section, C |
 | `poster-*.jpeg` | Announcement posters, named by their message | Gallery |
 | `poster-rooster.jpeg` | Poster with a cartoon rooster | Not used (looks like a known character) |

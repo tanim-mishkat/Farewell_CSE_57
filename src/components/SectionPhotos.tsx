@@ -1,6 +1,8 @@
-import { useId, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useId, useRef, useState, type PointerEvent } from 'react'
 import { site } from '../data/site'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
+import { useNearView } from '../hooks/useNearView'
+import { srcSetOf } from '../lib/image'
 import { onTabKey } from '../lib/interaction'
 import { cx } from '../lib/cx'
 import { ArrowIcon, ExternalIcon } from './icons'
@@ -8,6 +10,8 @@ import { Picture } from './Picture'
 import { SectionHeading } from './SectionHeading'
 
 const SWIPE = 50
+// The photo's real width: the shell content box (1.25rem, then 2.5rem side padding; 82rem max).
+const SIZES = '(min-width: 82rem) 77rem, (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 2.5rem)'
 const ARROW = 'grid size-11 place-items-center rounded-full border border-ink/40 transition-colors hover:border-ink hover:bg-ink hover:text-white'
 
 /** One group photo per section, picked with letter tabs. Swipe the photo to move between sections. */
@@ -23,6 +27,7 @@ export function SectionPhotos() {
   const id = useId()
   const item = items[index]
   const largest = item.image.widths.at(-1)
+  const near = useNearView(root)
   const select = (i: number) => {
     direction.current = Math.sign(i - index) || 1
     setPicked(true)
@@ -33,6 +38,27 @@ export function SectionPhotos() {
     setPicked(true)
     setIndex((i) => (i + step + items.length) % items.length)
   }
+
+  // Once the section is near, fetch and decode the other photos one at a time, so a tap finds them ready.
+  // Same srcset and sizes as the shown photo, so the browser picks the same file. Skipped when the reader saves data.
+  useEffect(() => {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    if (!near || saveData) return
+    const images = [...new Map(items.map(({ image }) => [image.src, image])).values()]
+    let live = true
+    ;(async () => {
+      for (const image of images) {
+        if (!live) return
+        const img = new Image()
+        img.sizes = SIZES
+        img.srcset = srcSetOf(image)
+        await img.decode().catch(() => undefined)
+      }
+    })()
+    return () => {
+      live = false
+    }
+  }, [near, items])
 
   // On each change the letter and the photo travel in from the side the reader is moving towards.
   // The photo is a new node (keyed), so the last section's photo never shows under the new caption.
@@ -129,7 +155,7 @@ export function SectionPhotos() {
                 image={item.image}
                 eager={picked}
                 priority={false}
-                sizes="(min-width: 82rem) 77rem, 100vw"
+                sizes={SIZES}
                 className="pointer-events-none block aspect-[3/2] w-full object-contain"
               />
             </div>

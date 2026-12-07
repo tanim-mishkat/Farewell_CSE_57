@@ -35,15 +35,15 @@ const img = (name: string, widths: number[], width: number, height: number, alt:
 const poster = (name: string, alt: string, square = false) => img(name, [600], 600, square ? 600 : 800, alt)
 const member = (name: string, section: string, photo?: Image): Member => ({ name, section: `57${section}`, ...(photo && { photo }) })
 // Stand-in for each section until its real group photo arrives.
-const collage = img('batch-57-collage', [800, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
+const collage = img('batch-57-collage', [800, 1200, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
 // Real group photos. Sections A and B share one photo, as do F and G.
 const sectionAB = img('section-ab', [898], 898, 473, 'Group photo of CSE 57 Sections A and B on campus.')
-const sectionFG = img('section-fg', [800, 1600, 2400], 2400, 1600, 'CSE 57 Sections F and G, Metropolitan University, Sylhet: two group photos and portraits of the students.')
+const sectionFG = img('section-fg', [800, 1200, 1600, 2400], 2400, 1600, 'CSE 57 Sections F and G, Metropolitan University, Sylhet: two group photos and portraits of the students.')
 const sectionPhotoFiles: Partial<Record<string, Image>> = {
   A: sectionAB,
   B: sectionAB,
-  C: img('section-c', [800, 1600, 2137], 2137, 1220, 'Group photo of CSE 57 Section C on campus.'),
-  E: img('section-e', [800, 1600, 2400], 2400, 1697, 'CSE 57 Section E (2022 to 2026), Department of CSE, Metropolitan University: a collage of the students.'),
+  C: img('section-c', [800, 1200, 1600, 2137], 2137, 1220, 'Group photo of CSE 57 Section C on campus.'),
+  E: img('section-e', [800, 1200, 1600, 2400], 2400, 1697, 'CSE 57 Section E (2022 to 2026), Department of CSE, Metropolitan University: a collage of the students.'),
   F: sectionFG,
   G: sectionFG,
 }

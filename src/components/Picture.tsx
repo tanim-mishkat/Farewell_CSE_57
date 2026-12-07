@@ -1,4 +1,5 @@
 import type { Image } from '../data/types'
+import { srcSetOf } from '../lib/image'
 
 interface Props {
   image: Image
@@ -11,7 +12,7 @@ interface Props {
 }
 
 export function Picture({ image, sizes, className, eager = false, priority = eager }: Props) {
-  const srcSet = image.widths.map((w) => `${image.src}-${w}.webp ${w}w`).join(', ')
+  const srcSet = srcSetOf(image)
   return (
     <img
       src={`${image.src}-${image.widths[0]}.webp`}
