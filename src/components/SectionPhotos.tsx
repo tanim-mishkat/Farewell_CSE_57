@@ -109,7 +109,7 @@ export function SectionPhotos() {
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <SectionHeading id="batch-title" kicker="ls ./sections">
-            Section by <span className="serif font-normal">section</span>
+            Gallery
           </SectionHeading>
           <p className="lead max-w-sm text-slate">{lead}</p>
         </div>

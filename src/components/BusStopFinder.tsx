@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { site } from '../data/site'
 import type { BusRoute } from '../data/types'
 import { ScrollTrigger } from '../lib/gsap'
-import { ArrowIcon, ClockIcon } from './icons'
+import { ClockIcon } from './icons'
 
 const { toCampus, fromCampus } = site.buses
 
@@ -32,7 +32,7 @@ function Buses({ routes, stop }: { routes: readonly BusRoute[]; stop: string }) 
   )
 }
 
-/** Pick a stop to see which buses stop there, both ways. */
+/** Pick a stop to see which buses stop there, both ways. Every stop is a pill (a styled radio), so nothing pops over the routes. */
 export function BusStopFinder() {
   const id = useId()
   const [stop, setStop] = useState('')
@@ -46,28 +46,22 @@ export function BusStopFinder() {
   }, [stop])
 
   return (
-    <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-      <div className="flex-none">
-        <label htmlFor={id} className="font-mono text-xs text-slate">
-          Find your stop
-        </label>
-        <div className="relative mt-2 w-full sm:w-72">
-          <select
-            id={id}
-            value={stop}
-            onChange={(e) => setStop(e.target.value)}
-            data-lenis-prevent
-            className="stop-select w-full appearance-none rounded-full bg-white py-3 pr-12 pl-5 font-display font-semibold text-ink"
-          >
-            <option value="">Choose a stop</option>
-            {stops.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-          <ArrowIcon width={16} height={16} className="stop-arrow pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 rotate-90" />
+    <div className="mt-8">
+      <fieldset>
+        <legend className="font-mono text-xs text-slate">Find your stop</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {stops.map((s) => (
+            <label
+              key={s}
+              className="cursor-pointer rounded-full bg-white px-4 py-2 font-display text-[0.9375rem] font-semibold text-ink transition-colors duration-200 select-none hover:bg-yellow has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+            >
+              <input type="radio" name={id} value={s} checked={stop === s} onChange={() => setStop(s)} className="sr-only" />
+              {s}
+            </label>
+          ))}
         </div>
-      </div>
-      <div aria-live="polite" aria-atomic="true" className="min-w-0 flex-1 sm:pt-7">
+      </fieldset>
+      <div aria-live="polite" aria-atomic="true" className={stop ? 'mt-4' : undefined}>
         {stop && (
           <>
             <p className="sr-only">Buses at {stop}</p>

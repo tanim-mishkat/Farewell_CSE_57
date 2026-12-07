@@ -220,7 +220,7 @@ export const site = {
 
   // From the organisers' committee list. Names and sections only; phone numbers are for section CRs.
   committee: {
-    lead: 'Batch 57 students organise the programme. These are the coordinators of each team.',
+    lead: 'Coordinators of each team, all from Batch 57.',
     teams: [
       { name: 'Treasurer', members: [member('Ahmed', 'E'), member('Subroto Chanda Shuvo', 'E')] },
       {
@@ -293,7 +293,7 @@ export const site = {
   card: {
     title: 'Make your photo card',
     lead: 'Add your photo, name and section, then share the card. The card changes as the programme gets closer.',
-    privacy: 'Your photo stays on your phone. Nothing is uploaded.',
+    privacy: 'Your photo stays on your phone. Nothing is uploaded or stored.',
     phases: {
       registering: { badge: { above: "I'm", big: 'going' }, line: `Registration closes ${formatDate(closesAt, { year: false })}` },
       countdown: { badge: { big: '{days}', below: 'days to go', belowOne: 'day to go' }, line: `See you on ${formatDate(startsAt, { year: false })}` },
@@ -327,7 +327,7 @@ export const site = {
     },
     {
       question: 'Is there transport?',
-      answer: 'Yes. University buses run to campus and back. See the proposed routes and times under Getting there.',
+      answer: 'Yes. University buses run to campus and back. See the proposed routes and times under Venue.',
     },
     {
       question: 'How can I perform in the cultural segment?',

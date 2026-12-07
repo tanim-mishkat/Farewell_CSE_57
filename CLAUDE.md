@@ -46,7 +46,7 @@ Never edit or delete the originals in `assets/`. Names are descriptive, with a g
 - Never invent facts. Use only what the organisers gave (see HANDOVER.md, "Source of truth"). If something is unknown, use a `{placeholder}` or leave the section out.
 - If a source contradicts itself (two numbers for one person), do not pick one: use a `{placeholder}`, add a row to "Waiting on organisers", and tell the owner.
 - Dates are ISO strings with `+06:00`, always shown in Asia/Dhaka time.
-- One home per fact. Each fact appears in one section only: date, time and venue in the hero; exact spot and buses in Venue; fee and deadline in Register (the Numbers band also shows the fee as a stat). The FAQ may answer anything. Deliberate echoes: the footer names the date and the sign-off row names the department, university and city; Venue names the campus. Do not repeat them anywhere else.
+- One home per fact. Each fact appears in one section only: date and venue in the hero (the hours are in the Schedule, owner 2026-12-08); exact spot and buses in Venue; fee and deadline in Register (the Numbers band also shows the fee as a stat). The FAQ may answer anything. Deliberate echoes: the footer names the date and the sign-off row names the department, university and city; Venue names the campus. Do not repeat them anywhere else.
 - The Facebook page is the only social channel. No group, no Instagram. The footer credits link to the three builders' personal Facebook profiles; that is attribution, not a channel.
 
 ## Design rules (short)

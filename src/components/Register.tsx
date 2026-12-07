@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { site } from '../data/site'
-import { formatDate, formatDeadline, formatFee } from '../lib/format'
+import { formatDeadline, formatFee } from '../lib/format'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { ExternalIcon } from './icons'
@@ -27,7 +27,7 @@ function ConfirmedList() {
 }
 
 export function Register({ open }: { open: boolean }) {
-  const { fee, opensAt, closesAt, formUrl, steps } = site.registration
+  const { fee, closesAt, formUrl, steps } = site.registration
   const deadline = formatDeadline(closesAt)
   const root = useRef<HTMLElement>(null)
   const near = useNearView(root)
@@ -71,9 +71,6 @@ export function Register({ open }: { open: boolean }) {
           </SectionHeading>
           <p className="lead mt-7 font-semibold">
             Pay {formatFee(fee)} by {deadline} (Bangladesh time).
-          </p>
-          <p className="mt-2 text-white/75">
-            Payment window: {formatDate(opensAt, { year: false })} to {formatDate(closesAt)}.
           </p>
 
           <ol className="steps mt-10 space-y-3">

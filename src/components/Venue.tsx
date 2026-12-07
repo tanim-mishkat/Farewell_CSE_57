@@ -90,8 +90,8 @@ export function Venue() {
       <div className="shell">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionHeading id="venue-title" kicker="cd ./venue">
-              Getting there
+            <SectionHeading id="venue-title" kicker="cd ./getting-there">
+              Venue
             </SectionHeading>
             <p className="mt-8 font-display text-3xl leading-tight font-bold tracking-[-0.03em] md:text-4xl">
               {event.venue}, {event.city}

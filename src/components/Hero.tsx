@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { site } from '../data/site'
-import { formatDate, formatTime } from '../lib/format'
+import { formatDate } from '../lib/format'
 import { gsap, MOTION, prefersReducedMotion, SplitText, useGSAP } from '../lib/gsap'
 import { Countdown } from './Countdown'
 import { WaveField } from './fx/WaveField'
@@ -99,10 +99,6 @@ export function Hero({ open, armed, ready }: { open: boolean; armed: boolean; re
 
         <p className="hero-fade mt-9 flex flex-col items-center gap-x-4 gap-y-1 text-lg font-medium text-ink/85 sm:flex-row sm:flex-wrap sm:justify-center md:mt-10 md:text-xl">
           <span>{formatDate(event.startsAt, { weekday: true })}</span>
-          <Dot />
-          <span>
-            {formatTime(event.startsAt)} to {formatTime(event.endsAt)}
-          </span>
           <Dot />
           <span>
             {event.venue}, {event.city}

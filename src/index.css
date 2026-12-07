@@ -437,55 +437,6 @@
   border-color: color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
 
-/* Venue stop finder: an on-brand option list where the browser allows it (Chromium); others keep the native picker. */
-@supports (appearance: base-select) {
-  .stop-select,
-  .stop-select::picker(select) {
-    appearance: base-select;
-  }
-  .stop-select::picker-icon,
-  .stop-select option::checkmark {
-    display: none;
-  }
-  .stop-select::picker(select) {
-    margin-block: 0.5rem;
-    padding: 0.375rem;
-    /* 100% is the room on the side it opens; the margins take 1rem. */
-    max-height: min(22rem, calc(100% - 1rem));
-    border: 1.5px solid var(--color-ink);
-    border-radius: 1.5rem;
-    background: var(--color-white);
-    color: var(--color-ink);
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--color-ink) 30%, transparent) transparent;
-  }
-  .stop-select option {
-    margin-block: 0.1875rem;
-    padding: 0.5625rem 1rem;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-  .stop-select option:is(:hover, :focus-visible) {
-    background: var(--color-sky);
-  }
-  /* Ring inside the pill, so it does not crowd the picker edge. */
-  .stop-select option:focus-visible {
-    outline-offset: -2px;
-  }
-  .stop-select option:checked {
-    background: var(--color-ink);
-    color: var(--color-white);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .stop-arrow {
-      transition: rotate 200ms var(--ease-out-expo);
-    }
-  }
-  .stop-select:open + .stop-arrow {
-    rotate: -90deg;
-  }
-}
-
 /* Segmented control (bus direction): one ink thumb slides between equal halves, like iOS. --seg is the active index. */
 .seg-thumb {
   position: absolute;

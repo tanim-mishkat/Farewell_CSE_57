@@ -1,6 +1,6 @@
 // Makes optimised copies of assets/ for the site. Run by hand: npm run images
 import sharp from 'sharp'
-import { mkdir, readdir, readFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const SRC = 'assets'
@@ -143,6 +143,29 @@ async function icons() {
     await sharp(square).resize(size, size).png().toFile(path.join('public', `${name}.png`))
     console.log(`${name}.png  ${size}x${size}`)
   }
+  // favicon.ico with 16, 32 and 48 px PNGs inside: the file Google and browsers fall back to (Google's minimum is 48 px).
+  const sizes = [16, 32, 48]
+  await writeFile(path.join('public', 'favicon.ico'), ico(await Promise.all(sizes.map((s) => sharp(square).resize(s, s).png().toBuffer())), sizes))
+  console.log('favicon.ico  16, 32, 48')
+}
+
+// An ICO file whose entries are PNGs: a 6-byte header, a 16-byte entry per image, then the images.
+function ico(pngs, sizes) {
+  const head = Buffer.alloc(6 + 16 * pngs.length)
+  head.writeUInt16LE(1, 2)
+  head.writeUInt16LE(pngs.length, 4)
+  let offset = head.length
+  pngs.forEach((png, i) => {
+    const at = 6 + 16 * i
+    head.writeUInt8(sizes[i] % 256, at)
+    head.writeUInt8(sizes[i] % 256, at + 1)
+    head.writeUInt16LE(1, at + 4)
+    head.writeUInt16LE(32, at + 6)
+    head.writeUInt32LE(png.length, at + 8)
+    head.writeUInt32LE(offset, at + 12)
+    offset += png.length
+  })
+  return Buffer.concat([head, ...pngs])
 }
 
 async function main() {
