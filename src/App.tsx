@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { site } from './data/site'
-import { gsapScrollClock, prefersReducedMotion } from './lib/gsap'
+import { gsapScrollClock, prefersReducedMotion, ScrollTrigger } from './lib/gsap'
 import { useBefore } from './hooks/useBefore'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { About } from './components/About'
@@ -47,6 +47,30 @@ export default function App() {
     html.classList.toggle('is-intro', phase !== 'done')
     // index.html painted the page yellow for the intro; keep it (it shows in the scrollbar gap) until the cover opens.
     html.classList.toggle('intro-boot', phase === 'intro' || phase === 'armed')
+  }, [phase])
+
+  // A shared link such as /#venue: the sections do not exist yet when the browser looks for the target,
+  // so jump once the page is free (after the intro) and the fonts and pinned sections have their final size.
+  useEffect(() => {
+    if (phase !== 'done' || !location.hash || window.scrollY > 10) return
+    let target: Element | null = null
+    try {
+      target = document.querySelector(decodeURIComponent(location.hash))
+    } catch {
+      return
+    }
+    if (!target) return
+    let live = true
+    document.fonts.ready.then(() =>
+      requestAnimationFrame(() => {
+        if (!live) return
+        ScrollTrigger.refresh()
+        target.scrollIntoView({ behavior: 'instant' })
+      }),
+    )
+    return () => {
+      live = false
+    }
   }, [phase])
 
   const finishIntro = () => {
