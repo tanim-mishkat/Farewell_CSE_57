@@ -73,8 +73,7 @@ Notes:
 These values are still placeholders or not final:
 
 1. Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
-2. Section photos: Sections A and B (one shared photo), C, E, and F and G (one shared photo) have real photos; D still shows the sample image. See "Replace the section photos" below.
-3. Guests: the FAQ ("Who can join?" and the fee answer) says registration and the fee are for CSE Batch 57 students. The organisers have not confirmed this yet.
+2. Guests: the FAQ ("Who can join?" and the fee answer) says registration and the fee are for CSE Batch 57 students. The organisers have not confirmed this yet.
 
 After you edit:
 
@@ -132,13 +131,13 @@ The photo frame image is a placeholder drawn by the script (`frameMockup`). To u
 
 Posters are 600 px wide. They are tall (3:4) or square.
 
-### Replace the section photos
+### Change a section photo
 
-The "Section by section" part of the page shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`, F and G share `photo-section-fg-final.jpeg`; C and E have `photo-section-c.jpeg` and `photo-section-e.png`) and the sample image for the rest. Photos are shown whole (letterboxed on night), so no one at the edge is cut off.
+The "Section by section" part of the page shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`, F and G share `photo-section-fg-final.jpeg`; C, D and E have `photo-section-c.jpeg`, `photo-section-d.jpeg` and `photo-section-e.png`) (2026-12-08: every section has its own photo). A section left out of `sectionPhotoFiles` falls back to the sample image. Photos are shown whole (letterboxed on night), so no one at the edge is cut off; to fill the frame, crop the photo to 3:2 in the script, as `section-d` does.
 
-The sample is `assets/photo-batch-57-collage.jpeg`, with outputs `batch-57-collage-800/1600/2400.webp`. The script crops it to 3:2 and makes 800, 1600 and 2400 px copies. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
+The sample is `assets/photo-batch-57-collage.jpeg`, with outputs `batch-57-collage-800/1200/1600/2400.webp`. The script crops it to 3:2. It is also the Photography card image and the photo in the frame mockup. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
 
-To use a real photo for each section:
+To add or replace a section's photo:
 
 1. Add the file to `assets/`, for example `photo-section-d.jpeg` (or `photo-section-fg.jpeg` for a shared photo). Larger is better; the script never enlarges.
 2. In `scripts/optimize-images.mjs`, add a line next to `section-c`. List only widths up to the photo's own width.

@@ -43,6 +43,7 @@ const sectionPhotoFiles: Partial<Record<string, Image>> = {
   A: sectionAB,
   B: sectionAB,
   C: img('section-c', [800, 1200, 1600, 2137], 2137, 1220, 'Group photo of CSE 57 Section C on campus.'),
+  D: img('section-d', [800, 1200, 1600, 2400], 2400, 1600, 'Group photo of CSE 57 Section D on campus, in front of a brick wall.'),
   E: img('section-e', [800, 1200, 1600, 2400], 2400, 1697, 'CSE 57 Section E (2022 to 2026), Department of CSE, Metropolitan University: a collage of the students.'),
   F: sectionFG,
   G: sectionFG,
@@ -186,7 +187,7 @@ export const site = {
   },
 
   sectionPhotos: {
-    lead: 'Group photos of each section of Batch 57. Each real photo replaces the sample as it arrives.',
+    lead: 'Group photos of each section of Batch 57.',
     items: sections.map((section) => {
       const image = sectionPhotoFiles[section]
       return image ? { section, image } : { section, image: collage, note: 'Sample image' }

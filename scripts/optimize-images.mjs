@@ -174,6 +174,8 @@ async function main() {
   // Real section photos, kept whole so no one at the edge is cut off. 1200 serves most phones; quality 72 keeps tab changes quick.
   await webp(await load(src('photo-section-ab.jpeg')), 'section-ab', [898])
   await webp(await load(src('photo-section-c.jpeg')), 'section-c', [800, 1200, 1600, 2137], { quality: 72 })
+  // Cropped to 3:2 (100 px off the top, 233 px of floor off the bottom) so it fills the frame.
+  await webp(await load(src('photo-section-d.jpeg'), { extract: { left: 0, top: 100, width: 4000, height: 2667 } }), 'section-d', [800, 1200, 1600, 2400], { quality: 72 })
   await webp(await sharp(await load(src('photo-section-e.png'))).flatten({ background: WHITE }).toBuffer(), 'section-e', [800, 1200, 1600, 2400], { quality: 72 })
   await webp(await load(src('photo-section-fg-final.jpeg')), 'section-fg', [800, 1200, 1600, 2400], { quality: 72 })
 
