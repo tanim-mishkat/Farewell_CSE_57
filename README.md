@@ -222,8 +222,9 @@ src/lib/                      Helpers: formatting, event phase, placeholders, GS
 src/hooks/                    React hooks: smooth scroll, lazy animation setup, on-screen pause,
                               deadline switch, clock, active section, magnetic buttons.
 src/index.css                 Style tokens and animations.
-vite.config.ts                Build config. Adds SEO and link-preview tags, event data for search,
-                              robots.txt and sitemap.xml.
+vite.config.ts                Build config. Adds SEO and link-preview tags, structured data, a
+                              no-JavaScript fact sheet, robots.txt, sitemap.xml and llms.txt
+                              (content built by src/lib/crawl.ts from site.ts).
 README.md                     This file.
 HANDOVER.md                   Current status and next steps.
 HISTORY.md                    What was done in each round, and the session log.

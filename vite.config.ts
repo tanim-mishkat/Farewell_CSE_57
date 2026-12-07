@@ -3,52 +3,17 @@ import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { site } from './src/data/site.ts'
-import { formatDate } from './src/lib/format.ts'
 import { ICS_FILE, icsFile, programme } from './src/lib/calendar.ts'
-
-// Event details for search engines (schema.org JSON-LD), from site.ts.
-function eventData(image: string) {
-  const { meta, event, registration } = site
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: `${event.name}, ${event.tagline}`,
-    description: meta.description,
-    url: `${meta.url}/`,
-    image: [image],
-    startDate: event.startsAt,
-    endDate: event.endsAt,
-    eventStatus: 'https://schema.org/EventScheduled',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    location: {
-      '@type': 'Place',
-      name: event.venue,
-      address: { '@type': 'PostalAddress', addressLocality: event.city, addressCountry: 'BD' },
-    },
-    organizer: { '@type': 'Organization', name: 'CSE Batch 57, Metropolitan University', url: `${meta.url}/` },
-    offers: {
-      '@type': 'Offer',
-      price: registration.fee,
-      priceCurrency: 'BDT',
-      url: `${meta.url}/#register`,
-      validFrom: registration.opensAt,
-      validThrough: registration.closesAt,
-      availability: 'https://schema.org/InStock',
-    },
-  }
-  // "<" escaped so no string can close the script tag.
-  return JSON.stringify(data).replaceAll('<', '\\u003c')
-}
+import { cardFallback, homeData, homeFallback, llmsTxt } from './src/lib/crawl.ts'
 
 // The pages of the site: the programme, and the photo card maker.
 const PAGES = ['/', '/card/']
 
-// Writes title, description, link-preview tags and event data into each page's HTML from site.ts,
-// and robots.txt and sitemap.xml into the build.
-// Crawlers (Facebook, Google) read the static HTML, so these cannot be added by React.
+// Writes title, description, link-preview tags, structured data and a no-JavaScript fallback into each page's HTML
+// from site.ts, and robots.txt, sitemap.xml and llms.txt into the build.
+// Crawlers (Facebook, Google, AI tools) read the static HTML, so these cannot be added by React.
 function siteMeta(): Plugin {
   const { title, description, url, siteName, locale, ogImage } = site.meta
-  const { event } = site
   const image = new URL(ogImage.path, url).href
   const meta = (key: 'name' | 'property', value: string, content: string): HtmlTagDescriptor => ({
     tag: 'meta',
@@ -66,6 +31,7 @@ function siteMeta(): Plugin {
       return [
       { tag: 'title', children: page.title, injectTo: 'head' },
       meta('name', 'description', page.description),
+      meta('name', 'robots', 'index, follow, max-image-preview:large'),
       { tag: 'link', attrs: { rel: 'canonical', href: `${url}${page.path}` }, injectTo: 'head' },
       meta('property', 'og:type', 'website'),
       meta('property', 'og:site_name', siteName),
@@ -81,12 +47,9 @@ function siteMeta(): Plugin {
       meta('name', 'twitter:title', page.title),
       meta('name', 'twitter:description', page.description),
       meta('name', 'twitter:image', image),
-      ...(isCard ? [] : [{ tag: 'script', attrs: { type: 'application/ld+json' }, children: eventData(image), injectTo: 'head' } as const]),
-      {
-        tag: 'noscript',
-        children: `${event.name}, ${event.tagline}, ${formatDate(event.startsAt)}. Please turn on JavaScript to see this page.`,
-        injectTo: 'body',
-      },
+      ...(isCard ? [] : [{ tag: 'script', attrs: { type: 'application/ld+json' }, children: homeData(image), injectTo: 'head' } as const]),
+      // Only shown without JavaScript; crawlers that do not run scripts read the facts here.
+      { tag: 'noscript', children: isCard ? cardFallback() : homeFallback(), injectTo: 'body' },
       ]
     },
     // The dev server has no build output, so it makes the calendar file on request.
@@ -97,7 +60,10 @@ function siteMeta(): Plugin {
       })
     },
     generateBundle() {
+      // Build day in Dhaka time, as YYYY-MM-DD.
+      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date())
       this.emitFile({ type: 'asset', fileName: ICS_FILE, source: icsFile(programme) })
+      this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llmsTxt() })
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *
 Allow: /
 
@@ -108,7 +74,7 @@ Sitemap: ${url}/sitemap.xml
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map((path) => `  <url><loc>${url}${path}</loc></url>`).join('\n')}
+${PAGES.map((path) => `  <url><loc>${url}${path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `,
       })
