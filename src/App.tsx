@@ -52,7 +52,9 @@ export default function App() {
   // A shared link such as /#venue: the sections do not exist yet when the browser looks for the target,
   // so jump once the page is free (after the intro) and the fonts and pinned sections have their final size.
   useEffect(() => {
-    if (phase !== 'done' || !location.hash || window.scrollY > 10) return
+    // A reload or Back restores the reader's own position; leave it.
+    const nav = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type
+    if (phase !== 'done' || !location.hash || nav === 'reload' || nav === 'back_forward' || window.scrollY > 10) return
     let target: Element | null = null
     try {
       target = document.querySelector(decodeURIComponent(location.hash))
@@ -63,7 +65,7 @@ export default function App() {
     let live = true
     document.fonts.ready.then(() =>
       requestAnimationFrame(() => {
-        if (!live) return
+        if (!live || window.scrollY > 10) return
         ScrollTrigger.refresh()
         target.scrollIntoView({ behavior: 'instant' })
       }),
