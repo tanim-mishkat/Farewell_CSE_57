@@ -73,7 +73,7 @@ Notes:
 These values are still placeholders or not final:
 
 1. Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
-2. Section photos: Sections A and B (one shared photo) and C have real photos; D, E, F and G still show the sample image. F and G will share one photo. See "Replace the section photos" below.
+2. Section photos: Sections A and B (one shared photo), C, and F and G (one shared photo) have real photos; D and E still show the sample image. See "Replace the section photos" below.
 3. Guests: the FAQ ("Who can join?" and the fee answer) says registration and the fee are for CSE Batch 57 students. The organisers have not confirmed this yet.
 
 After you edit:
@@ -134,7 +134,7 @@ Posters are 600 px wide. They are tall (3:4) or square.
 
 ### Replace the section photos
 
-The "Section by section" part of the page shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`; C has `photo-section-c.jpeg`) and the sample image for the rest. Photos are shown whole (letterboxed on night), so no one at the edge is cut off.
+The "Section by section" part of the page shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`, F and G share `photo-section-fg.jpeg`; C has `photo-section-c.jpeg`) and the sample image for the rest. Photos are shown whole (letterboxed on night), so no one at the edge is cut off.
 
 The sample is `assets/photo-batch-57-collage.jpeg`, with outputs `batch-57-collage-800/1600/2400.webp`. The script crops it to 3:2 and makes 800, 1600 and 2400 px copies. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
 

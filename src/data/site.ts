@@ -36,12 +36,15 @@ const poster = (name: string, alt: string, square = false) => img(name, [600], 6
 const member = (name: string, section: string, photo?: Image): Member => ({ name, section: `57${section}`, ...(photo && { photo }) })
 // Stand-in for each section until its real group photo arrives.
 const collage = img('batch-57-collage', [800, 1600, 2400], 2400, 1600, 'Collage of portrait photos of CSE Batch 57 students.')
-// Real group photos. Sections A and B share one photo (F and G will too).
+// Real group photos. Sections A and B share one photo, as do F and G.
 const sectionAB = img('section-ab', [898], 898, 473, 'Group photo of CSE 57 Sections A and B on campus.')
+const sectionFG = img('section-fg', [800, 1600, 2400], 2400, 1600, 'CSE 57 Sections F and G, Metropolitan University, Sylhet: two group photos and portraits of the students.')
 const sectionPhotoFiles: Partial<Record<string, Image>> = {
   A: sectionAB,
   B: sectionAB,
   C: img('section-c', [800, 1600, 2137], 2137, 1220, 'Group photo of CSE 57 Section C on campus.'),
+  F: sectionFG,
+  G: sectionFG,
 }
 
 export const site = {

@@ -174,6 +174,7 @@ async function main() {
   // Real section photos, kept whole so no one at the edge is cut off
   await webp(await load(src('photo-section-ab.jpeg')), 'section-ab', [898])
   await webp(await load(src('photo-section-c.jpeg')), 'section-c', [800, 1600, 2137], { quality: 78 })
+  await webp(await load(src('photo-section-fg.jpeg')), 'section-fg', [800, 1600, 2400])
 
   // Campus photos
   await webp(await load(src('photo-campus-building.jpeg')), 'campus-building', [800, 1600], { quality: 72 })

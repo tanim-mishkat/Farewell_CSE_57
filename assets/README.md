@@ -21,6 +21,7 @@ Names say what each file is. The prefix gives the group: `art-`, `banner-`, `bra
 | `kit-bottle-and-keychain.jpeg` | Water bottle and keychain on one sheet | Kit (cut in two) |
 | `photo-batch-57-collage.jpeg` | Batch 57 collage | Section by section (sample for sections without a photo); Photography card; photo frame mockup |
 | `photo-section-ab.jpeg` | Group photo of Sections A and B, 898x473 (owner, 2026-12-07; sent as `a+b_section.jpeg`) | Section by section, A and B |
+| `photo-section-fg.jpeg` | Collage of Sections F and G, 6000x4000: two group photos and portraits (owner, 2026-12-07; sent as `f_section.jpg`) | Section by section, F and G |
 | `photo-section-c.jpeg` | Group photo of Section C, 2137x1220 (owner, 2026-12-07; sent as `c_section.jpg.jpeg`) | Section by section, C |
 | `poster-*.jpeg` | Announcement posters, named by their message | Gallery |
 | `poster-rooster.jpeg` | Poster with a cartoon rooster | Not used (looks like a known character) |
