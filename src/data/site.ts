@@ -188,10 +188,14 @@ export const site = {
 
   sectionPhotos: {
     lead: 'Group photos of each section of Batch 57.',
-    items: sections.map((section) => {
+    // Sections that share one photo share one tab.
+    items: sections.reduce<{ sections: string[]; image: Image; note?: string }[]>((items, section) => {
       const image = sectionPhotoFiles[section]
-      return image ? { section, image } : { section, image: collage, note: 'Sample image' }
-    }),
+      const last = items.at(-1)
+      if (image && last?.image === image) last.sections.push(section)
+      else items.push(image ? { sections: [section], image } : { sections: [section], image: collage, note: 'Sample image' })
+      return items
+    }, []),
   },
 
   gallery: {

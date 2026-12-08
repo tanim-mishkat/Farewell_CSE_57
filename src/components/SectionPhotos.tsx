@@ -14,7 +14,11 @@ const SWIPE = 50
 const SIZES = '(min-width: 82rem) 77rem, (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 2.5rem)'
 const ARROW = 'grid size-11 place-items-center rounded-full border border-ink/40 transition-colors hover:border-ink hover:bg-ink hover:text-white'
 
-/** One group photo per section, picked with letter tabs. Swipe the photo to move between sections. */
+/** "Section C", "Sections A and B". */
+const nameOf = (sections: readonly string[]) =>
+  sections.length === 1 ? `Section ${sections[0]}` : `Sections ${sections.slice(0, -1).join(', ')} and ${sections.at(-1)}`
+
+/** One group photo per section (or per pair that shares one), picked with letter tabs. Swipe the photo to move between sections. */
 export function SectionPhotos() {
   const { lead, items } = site.sectionPhotos
   const [index, setIndex] = useState(0)
@@ -104,7 +108,7 @@ export function SectionPhotos() {
   return (
     <section id="gallery" ref={root} aria-labelledby="gallery-title" className="card-top isolate overflow-hidden bg-paper py-24 md:py-36">
       <span aria-hidden="true" className="section-letter pointer-events-none absolute top-12 right-[2vw] -z-10 text-[clamp(14rem,38vw,34rem)] select-none md:top-16">
-        {item.section}
+        {item.sections.join('')}
       </span>
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
@@ -114,27 +118,27 @@ export function SectionPhotos() {
           <p className="lead max-w-sm text-slate">{lead}</p>
         </div>
 
-        <div role="tablist" aria-label="Section" className="mt-12 grid grid-cols-7 gap-1.5 rounded-full bg-white p-1.5 md:mt-16 md:gap-2">
+        <div role="tablist" aria-label="Section" className="mt-12 grid grid-cols-5 gap-1.5 rounded-full bg-white p-1.5 md:mt-16 md:gap-2">
           {items.map((photo, i) => {
             const selected = i === index
             return (
               <button
-                key={photo.section}
+                key={photo.sections.join()}
                 type="button"
                 role="tab"
                 id={`${id}-tab-${i}`}
+                aria-label={nameOf(photo.sections)}
                 aria-selected={selected}
                 aria-controls={`${id}-panel`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => select(i)}
                 onKeyDown={(e) => onTabKey(e, i, items.length, select)}
                 className={cx(
-                  'h-11 rounded-full font-display text-lg font-semibold transition-colors duration-300 md:h-14 md:text-2xl',
+                  'h-11 rounded-full font-display text-base font-semibold transition-colors duration-300 md:h-14 md:text-2xl',
                   selected ? 'bg-ink text-white' : 'text-ink/70 hover:bg-sky hover:text-ink',
                 )}
               >
-                <span className="sr-only">Section </span>
-                {photo.section}
+                {photo.sections.join(' & ')}
               </button>
             )
           })}
@@ -150,7 +154,7 @@ export function SectionPhotos() {
             onPointerUp={onPointerUp}
             onPointerCancel={() => (startX.current = null)}
           >
-            <div key={item.section} className="photo-wipe">
+            <div key={item.sections.join()} className="photo-wipe">
               <Picture
                 image={item.image}
                 eager={picked}
@@ -160,7 +164,7 @@ export function SectionPhotos() {
               />
             </div>
             <figcaption className="photo-caption absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-night/85 to-transparent p-4 pt-16 text-white md:p-7 md:pt-24">
-              <span className="font-display text-2xl font-bold tracking-[-0.03em] md:text-4xl">Section {item.section}</span>
+              <span className="font-display text-2xl font-bold tracking-[-0.03em] md:text-4xl">{nameOf(item.sections)}</span>
               {item.note && <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-xs">{item.note}</span>}
             </figcaption>
           </figure>

@@ -116,7 +116,7 @@ export interface Site {
   }
   buses: { note: string; updatesUrl: string; toCampus: readonly BusRoute[]; fromCampus: readonly BusRoute[] }
   /** One group photo per section. note: small label on the photo, e.g. "Sample image". */
-  sectionPhotos: { lead: string; items: readonly { section: string; image: Image; note?: string }[] }
+  sectionPhotos: { lead: string; items: readonly { sections: readonly string[]; image: Image; note?: string }[] }
   gallery: { lead: string; banners: readonly Image[]; posters: readonly Image[] }
   committee: { lead: string; teams: readonly { name: string; members: readonly Member[] }[] }
   crs: readonly { section: string; name: string; phone: string }[]
