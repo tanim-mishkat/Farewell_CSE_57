@@ -190,7 +190,8 @@ The old address https://lastcommit.netlify.app forwards every link to the same p
 
 - Fonts: Mona Sans for titles and text, Instrument Serif italic for a few accent words, Geist Mono for the small `cd ./about` style labels.
 - Colours come from the posters and the CSE 57 logo. The page is dark navy. The ticker, numbers, schedule, gallery and footer sit on it directly. The hero is light blue. The other sections are coloured cards with rounded tops.
-- Venue, Committee and FAQ have soft colour washes that drift slowly. Committee is a blue card with a faint drawing of the campus at the bottom.
+- Venue, Committee and FAQ have soft colour washes that drift slowly. Committee ("Farewell organising committee") is a blue card with a faint drawing of the campus at the bottom: team tabs on phones and tablets, a wall of names with a team filter on computers, both in A to Z order.
+- Section CR names and phone numbers are only on the page `/cr-information/`; the home page links to it ("Find your section CR"). Until registration closes, the hero countdown counts to the deadline, then to the programme.
 - Key details have a yellow marker.
 - On a computer, the menu links sit in the header. On a phone, the menu button opens a full-screen menu. It has numbered links, and a Register button while registration is open.
 - A round yellow back-to-top button appears at the bottom right after the first screen.

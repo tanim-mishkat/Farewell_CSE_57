@@ -10,7 +10,7 @@ These steps work on any machine.
 3. Read this file, then `CLAUDE.md` (standing rules). Other AI agents read `AGENTS.md`, which points to the same files.
 4. Run `git log --oneline -5`, `git status` and `git branch -a`. Work in progress may sit on a branch that is waiting for the owner to merge (see **Next steps**, the roadmap).
 5. Read **Fine-tuning phase** before changing anything: the design and content are approved.
-6. Go to **Next steps** below. Item 1 says exactly where to resume.
+6. Go to **Next steps** below. Item 2 ("Resume here") says exactly where to resume and lists the open suggestions.
 7. Who pushes: only the owner pushes to `main` (a push deploys). Collaborators push a branch and open a pull request (`CONTRIBUTING.md`).
 8. Only if you use VS Code with Console Ninja: read the Console Ninja lesson in **Lessons learned** before you run Lighthouse.
 
@@ -50,7 +50,7 @@ Registration is open until 15 December 2026, 11:59 PM (Dhaka) and closes on its 
 **Key dates that change the site by themselves (no deploy):**
 | When (Dhaka) | What happens |
 |---|---|
-| 15 Dec 2026, 11:59 PM | Closed state: register steps, payments and form links hide; the confirmed-list link stays |
+| 15 Dec 2026, 11:59 PM | Closed state: register steps, payments and form links hide; the confirmed-list link stays. The hero countdown switches from "Registration closes in" (to `closesAt`) to "Starts in" (to the programme), and the hero keeps only its "What's included" button (see Next steps item 2(b)) |
 | 9 Jan 2027, 11:00 AM | Countdown changes to "Happening now" |
 | 9 Jan 2027, 7:30 PM | Countdown changes to "Thank you, CSE 57" |
 
@@ -125,7 +125,15 @@ The original source files (committee list PDF, programme plan screenshot, transp
    - `site.meta.url` is `https://mucse57.com`, so the canonical, Open Graph, robots.txt, sitemap.xml, event data, share link, calendar entry and the address on the photo cards all use it.
    - The root `netlify.toml` forwards every `https://lastcommit.netlify.app/*` link to the same path on mucse57.com (forced 301). It works only while the Netlify site stays connected to the repo: do not delete that Netlify site. `public/_headers` was deleted (the headers are in `vercel.json`).
    - The switch was done in two pushes (owner's choice), so link previews never pointed to an address that did not open yet.
-2. **Resume here:** the roadmap in item 3. Take the first row that is not done, one branch and one PR at a time (they all touch this file, so parallel PRs conflict). Base a new branch on the newest unmerged one, and say in the PR which one to merge first. Also expect fine-tune requests (follow **Fine-tuning phase**) and organiser content (**Waiting on organisers**). For any change: follow **How to verify a change**, update this file in the same commit, then the live check after the merge (verify step 4).
+2. **Resume here.** Nothing is in progress: `main` is live and in sync with GitHub (last commits `898bf1c` work, `3cca71c` docs, 2026-12-08). Expect fine-tune requests (follow **Fine-tuning phase**) and organiser content (**Waiting on organisers**). Registration closes on 15 December by itself.
+   Open suggestions from the owner's top-to-bottom UX audit (2026-12-08). They were offered and **not approved**: do one only after the owner says yes.
+   - (a) Back-to-top sits in the same bottom-right spot as the FAQ +/- buttons and the gallery "Next" arrow, so it can cover them. Fix: add `'#faq'` to `HIDE_OVER` in `BackToTop.tsx` (one line).
+   - (b) After registration closes, the hero's only button is "What's included", which nobody needs then. Suggestion: when `!open`, the second hero button goes to Schedule or Venue instead.
+   - (c) Section order: Gallery and Posters (about 2 screens) sit between Schedule (bus leave times) and Venue (bus routes). Suggestion: Hero, Ticker, About, Numbers, Included, Register, Schedule, Venue, Card, Gallery, Posters, Committee, FAQ, Footer (colours still alternate). Locked item: only if the owner asks.
+   - (d) The Facebook in-app browser may start a fresh session for each opened link, so the intro (`sessionStorage` key `tlc-intro-seen`) may replay for returning visitors. Check on a real Android phone inside Facebook; if it replays, remember "seen" for a day in `localStorage`.
+   - (e) Lighthouse was not run after the 2026-12-08 batches (UI fine-tunes, CR page, committee). Run the home page and `/cr-information/` as an A/B against the previous live build (verify step 3); accessibility must stay 100.
+   Below: the old resume note for collaborator work on the roadmap (item 3), which is now all live, on hold or dropped.
+   Roadmap work: Take the first row that is not done, one branch and one PR at a time (they all touch this file, so parallel PRs conflict). Base a new branch on the newest unmerged one, and say in the PR which one to merge first. Also expect fine-tune requests (follow **Fine-tuning phase**) and organiser content (**Waiting on organisers**). For any change: follow **How to verify a change**, update this file in the same commit, then the live check after the merge (verify step 4).
 3. **Roadmap.** Approved by the collaborator Jahid Hasan (57C) on 2026-12-04; the owner approves each item by merging its PR. Features may go live as soon as each is ready.
 
    | # | Item | Branch | Status |
@@ -165,6 +173,7 @@ The original source files (committee list PDF, programme plan screenshot, transp
 |---|---|---|
 | Final bus routes and times | `buses.toCampus`, `buses.fromCampus`; when final, change `buses.note` | proposed routes, labelled "These routes are proposed." |
 | What the to-campus times mean (does 10:20 AM mean the bus leaves its first stop?) | `buses.toCampus[].time`, or add a word to the card label | the time as given, no verb |
+| Payment reference for bank transfers (bKash and Nagad payers write `farewell` + last 3 ID digits + section; bank payers are told nothing) | `registration.steps` and the bank block in `PaymentMethods.tsx` (and the FAQ reference answer) | no reference line for bank transfers |
 | Real photo frame photo | add to `assets/`, change `frameMockup()` in `scripts/optimize-images.mjs`, run `npm run images`; drop `note: 'Sample image'` | drawn mockup labelled "Sample image" |
 
 ## Decisions
@@ -247,6 +256,11 @@ The original source files (committee list PDF, programme plan screenshot, transp
 | Smooth scroll on every page | Lenis on every page, including `/card/` and future pages. `useSmoothScroll(enabled = true, clock?)` is GSAP-free; the home page passes `gsapScrollClock`, and the card page calls `useSmoothScroll()` with no clock. Off under reduced motion | Owner, 2026-12-05: smooth scroll on all pages |
 | Bus direction tabs | Venue's "To campus" and "Return" tabs are a segmented control: one ink thumb (`.seg-thumb`) slides between two equal halves with `transform` only (500 ms, `cubic-bezier(0.32, 0.72, 0, 1)`), labels change colour on the same curve, and the thumb shrinks slightly while pressed. Still `role="tablist"` with arrow keys; off under reduced motion | Owner, 2026-12-05 |
 | Home card avatars | The two home sample cards show Open Peeps avatars in palette colours (DiceBear, style open-peeps, CC0, by Pablo Stanley), not the campus photo. They are illustrations, not photos of people | Owner, 2026-12-05: chose Open Peeps |
+| CR contacts page | Section CR names and phone numbers show only on `/cr-information/` (`noindex`, not in the sitemap, `llms.txt` or noscript). The home page links to it ("Find your section CR") from the Register Cash step, the FAQ lead and the footer, and never shows the numbers | Owner, 2026-12-08 |
+| Hero countdown target | Counts to the registration deadline ("Registration closes in") until `closesAt`, then to the programme ("Starts in"). A deliberate echo of the deadline outside Register | Owner, 2026-12-08 |
+| Menu | Included, Your card, Schedule, Gallery, Venue (Posters and FAQ removed; their sections and anchors stay). Desktop adds the Register button | Owner, 2026-12-08 |
+| Committee design process | Five prototypes were built and compared at 390 and 1440 px (team browser, credits list, swipe row, people wall, packed tiles). The owner picked the team browser below `lg` and the people wall from `lg`, with alphabetical order | Owner, 2026-12-08 |
+| Declined UI suggestions | From the 2026-12-08 live review the owner chose to leave: the CR phone links' 28 px height (inside 44 px cards), the 12 px mono labels, the kit pin, no sticky Register button on phones, and the gallery photo crop. Do not raise them again unless the owner asks | Owner, 2026-12-08 |
 
 ## Architecture
 **Page map** (order in `src/App.tsx`)
@@ -350,6 +364,9 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - The Chrome browser tool times out at about 45 s per script, and the tab id can change between calls. Keep each script short (load in one call, check in the next), and re-read the tab list when a call says the tab is gone.
 - `ScrollTrigger.refresh()` jumps every scroller to 0 while it measures, then back, in one task. State that an `onUpdate` writes from `self.scroll()` can be left at its top-of-page value: the header bar went clear after a stop pick or an FAQ open. Set it again in `onRefresh`, which runs after the scroll is restored.
 - Tailwind v4 wraps `hover:` in `@media (hover: hover)`, so it never applies on phones, while a plain `:hover` rule in `index.css` still applies after a tap. A utility that must beat such a rule uses `[&:hover]:`.
+- To let the owner choose between designs, build them side by side behind a temporary `?name=N` switch that swaps only the section body inside the shared section shell. Screenshot each at 390 and 1440 px and measure the section height in screens; after the pick, delete the losers and the switch in the same change (2026-12-08, committee).
+- Over the DevTools protocol, `Runtime.evaluate` returns no value when the expression throws (quoting mistakes in nested template strings are the usual cause). Wrap checks as `(() => { ... })()` and read `exceptionDetails` when the value is missing.
+- Vercel serves a folder's `index.html` for both `/name` and `/name/` without `cleanUrls`; `/card/` and `/cr-information/` rely on this (checked live 2026-12-08).
 
 ## How to verify a change
 1. `npm run lint` and `npm run build`: zero errors, zero warnings.
@@ -377,6 +394,7 @@ Shared: `SectionHeading.tsx` (kicker + line reveal), `MagneticLink.tsx`, `Pictur
 - The intro swish plays only after a tap (browser rule), and an iPhone with the silent switch on plays no Web Audio sound. Not yet heard on a real phone.
 - Every section has a real photo since 2026-12-08. The A and B photo is only 898 px wide, so it is soft on large screens; a larger copy would fix that.
 - No pause buttons: owner decision on 2026-12-03, overriding WCAG 2.2.2. Partial mitigations: mouse hover pauses the ticker and poster wall; press and hold pauses the numbers marquee; the poster wall, ticker and numbers row stop off screen; reduced motion stops all motion.
+- Back-to-top (bottom right) can cover the FAQ +/- buttons and the gallery "Next" arrow while those are on screen; a tap there jumps to the top. Offered fix in Next steps item 2(a), not approved yet.
 - On phones the CR cards on `/cr-information/` get tall: names wrap and the Copy button stacks under the number. Readable and tappable; polish only if the owner asks.
 - Reduced motion and a real phone have not been tested by the owner yet.
 - Netlify free-plan badge: gone. Vercel shows none, and the old Netlify address forwards to mucse57.com.
