@@ -102,13 +102,13 @@ export function SectionPhotos() {
   }
 
   return (
-    <section id="batch" ref={root} aria-labelledby="batch-title" className="card-top isolate overflow-hidden bg-paper py-24 md:py-36">
+    <section id="gallery" ref={root} aria-labelledby="gallery-title" className="card-top isolate overflow-hidden bg-paper py-24 md:py-36">
       <span aria-hidden="true" className="section-letter pointer-events-none absolute top-12 right-[2vw] -z-10 text-[clamp(14rem,38vw,34rem)] select-none md:top-16">
         {item.section}
       </span>
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <SectionHeading id="batch-title" kicker="ls ./sections">
+          <SectionHeading id="gallery-title" kicker="ls ./sections">
             Gallery
           </SectionHeading>
           <p className="lead max-w-sm text-slate">{lead}</p>

@@ -88,13 +88,13 @@ export function Gallery() {
   }
 
   return (
-    <section id="gallery" ref={root} aria-labelledby="gallery-title" className="on-dark overflow-hidden bg-night py-24 text-white md:py-36">
+    <section id="posters" ref={root} aria-labelledby="posters-title" className="on-dark overflow-hidden bg-night py-24 text-white md:py-36">
       <div className="shell flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div>
           <p className="kicker" aria-hidden="true">
             ls ./posters
           </p>
-          <h2 id="gallery-title" className="display-2 mt-5">
+          <h2 id="posters-title" className="display-2 mt-5">
             The poster <span className="serif font-normal">wall</span>
           </h2>
         </div>

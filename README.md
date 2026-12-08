@@ -133,7 +133,7 @@ Posters are 600 px wide. They are tall (3:4) or square.
 
 ### Change a section photo
 
-The "Gallery" section (section photos, menu label "Batch") shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`, F and G share `photo-section-fg-final.jpeg`; C, D and E have `photo-section-c.jpeg`, `photo-section-d.jpeg` and `photo-section-e.png`) (2026-12-08: every section has its own photo). A section left out of `sectionPhotoFiles` falls back to the sample image. Photos are shown whole (letterboxed on night), so no one at the edge is cut off; to fill the frame, crop the photo to 3:2 in the script, as `section-d` does.
+The "Gallery" section (section photos, `#gallery`, menu label "Gallery") shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`, F and G share `photo-section-fg-final.jpeg`; C, D and E have `photo-section-c.jpeg`, `photo-section-d.jpeg` and `photo-section-e.png`) (2026-12-08: every section has its own photo). A section left out of `sectionPhotoFiles` falls back to the sample image. Photos are shown whole (letterboxed on night), so no one at the edge is cut off; to fill the frame, crop the photo to 3:2 in the script, as `section-d` does.
 
 The sample is `assets/photo-batch-57-collage.jpeg`, with outputs `batch-57-collage-800/1200/1600/2400.webp`. The script crops it to 3:2. It is also the Photography card image and the photo in the frame mockup. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
 
