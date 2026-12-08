@@ -123,11 +123,11 @@ export function Hero({ open, armed, ready }: { open: boolean; armed: boolean; re
       </div>
 
       {/* The blend sits on the image itself: a moving wrapper would isolate it and show the white paper.
-          The drawing rises behind the buttons (negative margin, under the content) so it reads as the hero's backdrop. */}
+          On phones the drawing rises behind the buttons (negative margin, under the content); from lg it starts just below them. */}
       <Picture
         image={images.campus}
         sizes={images.campus.sizes}
-        className="hero-art pointer-events-none relative -z-[5] mx-auto -mt-20 block w-[150%] max-w-none -translate-x-[16.67%] mix-blend-multiply select-none sm:-mt-16 sm:w-full sm:max-w-[80rem] sm:translate-x-0 lg:-mt-28"
+        className="hero-art pointer-events-none relative -z-[5] mx-auto -mt-20 block w-[150%] max-w-none -translate-x-[16.67%] mix-blend-multiply select-none sm:-mt-16 sm:w-full sm:max-w-[80rem] sm:translate-x-0 lg:-mt-10"
       />
     </section>
   )

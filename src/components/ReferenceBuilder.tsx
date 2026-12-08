@@ -31,9 +31,9 @@ export function ReferenceBuilder() {
             className="mt-2 h-11 w-24 rounded-md border border-ink/30 px-3 font-display text-lg tracking-wider tabular-nums placeholder:text-slate/85 focus:border-blue"
           />
         </div>
-        <fieldset>
+        <fieldset className="max-w-sm min-w-0 flex-1 basis-60">
           <legend className="text-sm font-semibold">Section</legend>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-2 grid grid-cols-7 gap-1">
             {site.sections.map((s) => (
               <label key={s} className="relative">
                 <input
@@ -44,7 +44,7 @@ export function ReferenceBuilder() {
                   onChange={() => setSection(s)}
                   className="peer sr-only"
                 />
-                <span className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-ink/30 font-display font-semibold transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue hover:border-ink">
+                <span className="flex h-11 w-full cursor-pointer items-center justify-center rounded-md border border-ink/30 font-display font-semibold transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue hover:border-ink">
                   {s}
                 </span>
               </label>

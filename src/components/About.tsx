@@ -39,7 +39,7 @@ export function About() {
   )
 
   return (
-    <section id="about" ref={root} aria-labelledby="about-title" className="card-top on-yellow overflow-clip bg-yellow py-24 md:py-36">
+    <section id="about" ref={root} aria-labelledby="about-title" className="card-top on-yellow overflow-clip bg-yellow pt-24 pb-14 md:py-36">
       <div className="shell grid items-center gap-16 lg:grid-cols-12 lg:gap-x-16">
         <div className="lg:col-span-8">
           <p className="kicker" aria-hidden="true">

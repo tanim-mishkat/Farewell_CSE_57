@@ -207,7 +207,7 @@ export function Intro({ onArm, onReveal, onDone }: { onArm: () => void; onReveal
         <Lockup sticker={sticker} />
       </div>
 
-      <p className="intro-hint eyebrow absolute inset-x-0 bottom-[max(2.5rem,14svh)] text-center text-sm text-ink/75 opacity-0">
+      <p className="intro-hint eyebrow absolute inset-x-0 bottom-[max(2.5rem,14svh)] text-center text-[0.9375rem] text-ink opacity-0">
         <span className="intro-hint-pulse">{site.intro.hint}</span>
       </p>
 

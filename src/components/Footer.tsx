@@ -116,7 +116,6 @@ export function Footer({ open }: { open: boolean }) {
             ))}
           </ul>
 
-          {/* Room at the bottom for the back-to-top button (bottom 1rem / 1.5rem, 3rem tall). */}
           <div className="mt-[clamp(6rem,14vw,14rem)] flex flex-col gap-4 pt-8 pb-[calc(5rem+env(safe-area-inset-bottom))] md:flex-row md:items-center md:gap-8 md:pb-[5.5rem]">
             <div className="flex items-center gap-4">
               <Picture image={{ ...images.logoWhite, alt: '' }} sizes="120px" className="h-7 w-auto md:h-8" />

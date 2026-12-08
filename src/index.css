@@ -307,6 +307,9 @@
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
+    /* A taller tap area with no layout change: the margin cancels the padding on inline-flex links. */
+    padding-block: 0.625rem;
+    margin-block: -0.625rem;
     transition:
       color 200ms,
       text-decoration-color 200ms;
@@ -563,7 +566,7 @@
 }
 @keyframes hint-pulse {
   50% {
-    opacity: 0.45;
+    opacity: 0.75; /* ink on yellow stays above 4.5:1 */
   }
 }
 

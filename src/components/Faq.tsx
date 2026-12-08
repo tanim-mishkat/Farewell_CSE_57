@@ -44,7 +44,7 @@ function FaqItem({ question, answer, link, open, onToggle }: ItemProps) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link mt-3 inline-flex items-center gap-2"
+                className="link mt-0.5 inline-flex items-center gap-2"
               >
                 {link.label}
                 <ExternalIcon />

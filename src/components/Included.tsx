@@ -12,7 +12,7 @@ import { SectionHeading } from './SectionHeading'
 
 // The right margin (not a gap) keeps the spacing even; the last card drops it for the track padding.
 const CARD =
-  'relative mr-4 flex-none snap-start overflow-hidden rounded-[1.75rem] last:mr-0 md:mr-6 h-[clamp(15rem,52svh,24rem)] lg:h-[min(50svh,34rem)]'
+  'relative mr-4 flex-none snap-start overflow-hidden rounded-[1.75rem] last:mr-0 md:mr-6 h-[clamp(15rem,60svh,30rem)] lg:h-[min(50svh,34rem)]'
 
 function KitCard({ item, index }: { item: KitItem; index: number }) {
   const wide = index === 0
@@ -165,7 +165,7 @@ export function Included() {
                     ))}
                   </ul>
                   {group.title === 'Transport' && (
-                    <a href="#venue" className="link mt-5 inline-flex items-center gap-2">
+                    <a href="#venue" className="link mt-2.5 inline-flex items-center gap-2">
                       See the bus routes
                       <ArrowIcon />
                     </a>
