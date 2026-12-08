@@ -26,8 +26,7 @@ function Members({ team }: { team: Team }) {
   )
 }
 
-function TeamCard({ team }: { team: Team }) {
-  const compact = useMediaQuery(COMPACT)
+function TeamCard({ team, compact }: { team: Team; compact: boolean }) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const count = team.members.length
@@ -77,6 +76,7 @@ function TeamCard({ team }: { team: Team }) {
 
 export function Committee() {
   const { lead, teams } = site.committee
+  const compact = useMediaQuery(COMPACT)
 
   return (
     <section
@@ -97,7 +97,7 @@ export function Committee() {
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
           {teams.map((team) => (
-            <TeamCard key={team.name} team={team} />
+            <TeamCard key={team.name} team={team} compact={compact} />
           ))}
         </ul>
       </div>

@@ -127,7 +127,6 @@ export function SectionPhotos() {
                 type="button"
                 role="tab"
                 id={`${id}-tab-${i}`}
-                aria-label={nameOf(photo.sections)}
                 aria-selected={selected}
                 aria-controls={`${id}-panel`}
                 tabIndex={selected ? 0 : -1}
@@ -138,6 +137,7 @@ export function SectionPhotos() {
                   selected ? 'bg-ink text-white' : 'text-ink/70 hover:bg-sky hover:text-ink',
                 )}
               >
+                <span className="sr-only">{photo.sections.length > 1 ? 'Sections ' : 'Section '}</span>
                 {photo.sections.join(' & ')}
               </button>
             )
