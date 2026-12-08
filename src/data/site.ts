@@ -306,6 +306,12 @@ export const site = {
     },
   },
 
+  // The section CR page (/cr-information/). It is the only page with CR phone numbers.
+  crPage: {
+    title: 'Section CR contacts',
+    lead: 'Pay the fee in cash or ask a question through your section CR.',
+  },
+
   faq: [
     {
       question: 'Who can join?',

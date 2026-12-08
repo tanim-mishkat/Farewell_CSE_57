@@ -12,9 +12,7 @@ const LINKS = [
   { id: 'card', label: 'Your card' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'gallery', label: 'Gallery' },
-  { id: 'posters', label: 'Posters' },
   { id: 'venue', label: 'Venue' },
-  { id: 'faq', label: 'FAQ' },
 ] as const
 
 // Every section, so the indicator clears when none of the linked ones is in view.

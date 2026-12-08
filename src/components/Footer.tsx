@@ -5,8 +5,7 @@ import { gsap, MOTION, SplitText, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { isPlaceholder } from '../lib/placeholder'
 import { Avatar } from './Avatar'
-import { CrCards } from './CrCards'
-import { ExternalIcon, FacebookIcon } from './icons'
+import { ArrowIcon, ExternalIcon, FacebookIcon } from './icons'
 import { MagneticLink } from './MagneticLink'
 import { Picture } from './Picture'
 import { ShareButton } from './ShareButton'
@@ -77,10 +76,15 @@ export function Footer({ open }: { open: boolean }) {
             </p>
           </div>
 
-          <div id="contacts" className="md:col-span-7 md:col-start-6">
+          <div className="md:col-span-7 md:col-start-6">
             <h2 className={heading}>Section CRs</h2>
-            {open && <p className="mt-3 text-white/80">{registration.cashNote}</p>}
-            <CrCards />
+            {open && <p className="mt-4 text-white/80">{registration.cashNote}</p>}
+            <p className="mt-4">
+              <a href="/cr-information/" className="link inline-flex items-center gap-2">
+                Find your section CR
+                <ArrowIcon />
+              </a>
+            </p>
           </div>
         </div>
 

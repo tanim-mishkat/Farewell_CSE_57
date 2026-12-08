@@ -32,7 +32,7 @@ export function CrCards() {
               {cr.sections.join('')}
             </span>
             <div className="min-w-0">
-              <h3 className="font-mono text-xs text-periwinkle-light">{sectionLabel(cr.sections)}</h3>
+              <h2 className="font-mono text-xs text-periwinkle-light">{sectionLabel(cr.sections)}</h2>
               <p className="mt-1 font-display text-lg leading-snug font-semibold tracking-[-0.015em]">
                 <Value text={cr.name} />
               </p>

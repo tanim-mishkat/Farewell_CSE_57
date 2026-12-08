@@ -10,10 +10,11 @@ const UNITS = [
   ['seconds', 'second', 'seconds'],
 ] as const
 
-/** Counts down to the start, on the light hero. Then says the event is on, then thanks. */
+/** On the light hero: counts down to the registration deadline, then to the start. Then says the event is on, then thanks. */
 export function Countdown() {
   const now = useNow(1000)
   const { startsAt, endsAt } = site.event
+  const { closesAt } = site.registration
   const phase = getPhase(now, startsAt, endsAt)
 
   if (phase !== 'before') {
@@ -22,12 +23,13 @@ export function Countdown() {
     )
   }
 
-  const left = splitDuration(Date.parse(startsAt) - now)
+  const registering = now < Date.parse(closesAt)
+  const left = splitDuration(Date.parse(registering ? closesAt : startsAt) - now)
   const words = UNITS.map(([key, one, many]) => `${left[key]} ${left[key] === 1 ? one : many}`)
 
   return (
-    <div role="timer" aria-label="Time until the programme starts" className="flex flex-col items-center">
-      <p className="eyebrow text-ink/70">Starts in</p>
+    <div role="timer" aria-label={registering ? 'Time until registration closes' : 'Time until the programme starts'} className="flex flex-col items-center">
+      <p className="eyebrow text-ink/70">{registering ? 'Registration closes in' : 'Starts in'}</p>
       <p className="sr-only">{words.join(', ')}</p>
       <div aria-hidden="true" className="mt-4 flex divide-x divide-ink/15">
         {UNITS.map(([key, one, many]) => (

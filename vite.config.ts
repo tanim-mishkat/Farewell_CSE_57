@@ -4,9 +4,9 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { site } from './src/data/site.ts'
 import { ICS_FILE, icsFile, programme } from './src/lib/calendar.ts'
-import { cardFallback, homeData, homeFallback, llmsTxt } from './src/lib/crawl.ts'
+import { cardFallback, crFallback, homeData, homeFallback, llmsTxt } from './src/lib/crawl.ts'
 
-// The pages of the site: the programme, and the photo card maker.
+// The pages of the sitemap: the programme, and the photo card maker. The CR page is left out on purpose.
 const PAGES = ['/', '/card/']
 
 // Writes title, description, link-preview tags, structured data and a no-JavaScript fallback into each page's HTML
@@ -25,13 +25,17 @@ function siteMeta(): Plugin {
     name: 'site-meta',
     transformIndexHtml: (_html, ctx) => {
       const isCard = ctx.path.startsWith('/card/')
+      const isCr = ctx.path.startsWith('/cr-information/')
       const page = isCard
         ? { path: '/card/', title: `${site.card.title} | ${siteName}`, description: site.card.lead }
-        : { path: '/', title, description }
+        : isCr
+          ? { path: '/cr-information/', title: `${site.crPage.title} | ${siteName}`, description: site.crPage.lead }
+          : { path: '/', title, description }
       return [
       { tag: 'title', children: page.title, injectTo: 'head' },
       meta('name', 'description', page.description),
-      meta('name', 'robots', 'index, follow, max-image-preview:large'),
+      // The CR page lists personal phone numbers: kept out of search results and the sitemap.
+      meta('name', 'robots', isCr ? 'noindex, follow' : 'index, follow, max-image-preview:large'),
       { tag: 'link', attrs: { rel: 'canonical', href: `${url}${page.path}` }, injectTo: 'head' },
       meta('property', 'og:type', 'website'),
       meta('property', 'og:site_name', siteName),
@@ -47,9 +51,9 @@ function siteMeta(): Plugin {
       meta('name', 'twitter:title', page.title),
       meta('name', 'twitter:description', page.description),
       meta('name', 'twitter:image', image),
-      ...(isCard ? [] : [{ tag: 'script', attrs: { type: 'application/ld+json' }, children: homeData(image), injectTo: 'head' } as const]),
+      ...(isCard || isCr ? [] : [{ tag: 'script', attrs: { type: 'application/ld+json' }, children: homeData(image), injectTo: 'head' } as const]),
       // Only shown without JavaScript; crawlers that do not run scripts read the facts here.
-      { tag: 'noscript', children: isCard ? cardFallback() : homeFallback(), injectTo: 'body' },
+      { tag: 'noscript', children: isCard ? cardFallback() : isCr ? crFallback() : homeFallback(), injectTo: 'body' },
       ]
     },
     // The dev server has no build output, so it makes the calendar file on request.
@@ -89,6 +93,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('index.html', import.meta.url)),
         card: fileURLToPath(new URL('card/index.html', import.meta.url)),
+        cr: fileURLToPath(new URL('cr-information/index.html', import.meta.url)),
       },
     },
   },

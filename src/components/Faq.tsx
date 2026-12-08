@@ -70,7 +70,7 @@ export function Faq() {
           </SectionHeading>
           <p className="lead max-w-sm text-slate">
             Other questions? Ask your{' '}
-            <a href="#contacts" className="link">
+            <a href="/cr-information/" className="link">
               section CR
             </a>
             .

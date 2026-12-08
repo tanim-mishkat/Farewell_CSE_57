@@ -1,6 +1,7 @@
 import { site } from '../data/site'
 import { formatPhone } from '../lib/format'
 import { CopyButton } from './CopyButton'
+import { ArrowIcon } from './icons'
 
 export function PaymentMethods() {
   const { wallets, bank, registration } = site
@@ -50,11 +51,13 @@ export function PaymentMethods() {
       <div>
         <h3 className="h3">Cash</h3>
         <p className="mt-2">
-          {registration.cashNote} See the{' '}
-          <a href="#contacts" className="link">
-            CR contacts
+          {registration.cashNote}
+        </p>
+        <p className="mt-2">
+          <a href="/cr-information/" className="link inline-flex items-center gap-2">
+            Find your section CR
+            <ArrowIcon />
           </a>
-          .
         </p>
       </div>
     </div>

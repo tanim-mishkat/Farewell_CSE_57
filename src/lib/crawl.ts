@@ -37,7 +37,7 @@ export function homeFallback() {
     `<h2>About</h2>${site.about.paragraphs.map((p) => `<p>${esc(plain(p))}</p>`).join('')}`,
     `<h2>How to register</h2><p>Fee: ${esc(formatFee(registration.fee))}. Pay by ${esc(deadline)}.</p>`,
     `<ol>${registration.steps.map((s) => `<li>${esc(`${s.title}. ${plain(s.text)}`)}</li>`).join('')}</ol>`,
-    usable(registration.formUrl) ? `<p>${link(registration.formUrl, 'Open the registration form')}. Payment numbers and section CR contacts are in the Register section of ${link(`${home}#register`, 'the site')}.</p>` : '',
+    usable(registration.formUrl) ? `<p>${link(registration.formUrl, 'Open the registration form')}. Payment numbers are in the Register section of ${link(`${home}#register`, 'the site')}.</p>` : '',
     `<h2>What is included</h2>${list([...kit.items.map((k) => k.name), kit.extras, ...included.flatMap((g) => [...('highlight' in g && g.highlight ? [g.highlight] : []), ...g.items])])}`,
     `<h2>Schedule</h2>${list(schedule.items.map((i) => `${i.time}: ${i.title}${'detail' in i && i.detail ? ` (${i.detail})` : ''}`))}`,
     `<h2>University buses</h2><p>${esc(plain(buses.note))}</p><h3>To campus</h3>${list(buses.toCampus.map(route))}<h3>Return</h3>${list(buses.fromCampus.map(route))}`,
@@ -50,6 +50,10 @@ export function homeFallback() {
 /** The photo card page in plain HTML, for crawlers and visitors without JavaScript. */
 export const cardFallback = () =>
   card(`<h1>${esc(site.card.title)}</h1><p>${esc(site.card.lead)}</p><p>${esc(site.card.privacy)}</p><p>Turn on JavaScript to make your card. ${link(home, `${event.name}, ${event.tagline}`)}</p>`)
+
+/** The CR page in plain HTML. No names or phone numbers: the page is noindex. */
+export const crFallback = () =>
+  card(`<h1>${esc(site.crPage.title)}</h1><p>${esc(site.crPage.lead)}</p><p>Turn on JavaScript to see the contacts. ${link(home, `${event.name}, ${event.tagline}`)}</p>`)
 
 /** schema.org JSON-LD for the home page: the site (its name in Google), the event and the FAQ. */
 export function homeData(image: string) {

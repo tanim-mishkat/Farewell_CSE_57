@@ -52,7 +52,7 @@ All text, dates and links are in `src/data/site.ts`. You do not need to change a
 | Section photos | `sectionPhotos` |
 | Gallery posters and banners | `gallery` |
 | Committee | `committee.teams` |
-| Section CRs and phone numbers | `crs` |
+| Section CRs and phone numbers (shown only on `/cr-information/`) | `crs` |
 | FAQ | `faq` |
 | Cultural segment sign-up sheet | `culturalSheetUrl` |
 | Message sent with the footer share button | `share` |
@@ -218,6 +218,7 @@ src/components/               One component per section, plus Flow (washes), Ric
                               MobileMenu (phone menu) and BackToTop.
 src/components/fx/            The WebGL wave-line shader (hero and intro).
 card/index.html, src/card/     The photo card page (/card/): form, canvas drawing, its own entry.
+cr-information/index.html, src/cr/   The section CR page (/cr-information/, noindex): names and tap-to-call numbers.
 src/lib/                      Helpers: formatting, event phase, placeholders, GSAP setup, press-and-hold and tab keys, intro sound.
 src/hooks/                    React hooks: smooth scroll, lazy animation setup, on-screen pause,
                               deadline switch, clock, active section, magnetic buttons.

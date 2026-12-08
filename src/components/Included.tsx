@@ -5,7 +5,7 @@ import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import { useNearView } from '../hooks/useNearView'
 import { useOnScreen } from '../hooks/useOnScreen'
 import { cx } from '../lib/cx'
-import { ArrowIcon, BusIcon, CameraIcon, MusicIcon, UtensilsIcon } from './icons'
+import { BusIcon, CameraIcon, MusicIcon, UtensilsIcon } from './icons'
 import { BusArt, CakeArt, ConfettiArt, PhotoArt, TreatsArt } from './IncludedArt'
 import { Picture } from './Picture'
 import { SectionHeading } from './SectionHeading'
@@ -31,7 +31,7 @@ function KitCard({ item, index }: { item: KitItem; index: number }) {
   )
 }
 
-// Matched by title, like the Transport link below.
+// Matched by title.
 const ICONS: Record<string, typeof BusIcon> = { Food: UtensilsIcon, Celebration: MusicIcon, Photography: CameraIcon, Transport: BusIcon }
 
 // A drawing or photo for each card, matched by title too.
@@ -164,12 +164,6 @@ export function Included() {
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                  {group.title === 'Transport' && (
-                    <a href="#venue" className="link mt-2.5 inline-flex items-center gap-2">
-                      See the bus routes
-                      <ArrowIcon />
-                    </a>
-                  )}
                 </div>
               </article>
             )

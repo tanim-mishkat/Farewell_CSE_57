@@ -129,6 +129,8 @@ export interface Site {
     privacy: string
     phases: Record<CardPhase, { badge: CardBadge; line: string }>
   }
+  /** The section CR page. It lists personal phone numbers, so it is noindex and kept out of the sitemap. */
+  crPage: { title: string; lead: string }
   faq: readonly { question: string; answer: string; link?: Link }[]
   /** Footer sign-off line, above the university logo. */
   department: string
