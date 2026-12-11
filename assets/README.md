@@ -8,17 +8,20 @@ Names say what each file is. The prefix gives the group: `art-`, `banner-`, `bra
 | File | What it is | Used for |
 |---|---|---|
 | `art-campus-bus-drawing.jpeg` | Campus building and university bus drawing | Hero (in colour) |
-| `art-farewell-party-sticker.jpeg` | "Farewell Party, The Last Commit" sticker | Photo card page (drawn on every card) |
-| `poster-the-last-commit-2022-26.jpeg` | Updated The Last Commit poster, 2022-26, square (owner, 2026-12-07; sent as `the_last_commit_poster.jpeg`) | Intro and About (`farewell-poster-*.webp`, cut from the patterned square) |
+| `art-farewell-party-sticker.jpeg` | "Farewell Party, The Last Commit" sticker | Not used (replaced by The Last Commit sticker, 2026-12-11) |
+| `poster-the-last-commit-2022-26.jpeg` | Updated The Last Commit poster, 2022-26, square (owner, 2026-12-07; sent as `the_last_commit_poster.jpeg`) | Intro and About (`farewell-poster-*.webp`, cut from the patterned square); photo card sticker (`sticker-the-last-commit-*.webp`, the same cut with the pattern whitened); Gallery square |
 | `art-cse57-campus-lockup.jpeg` | CSE 57 logo under the campus and bus | Photo frame kit mockup |
 | `art-cse57-campus-lockup-cap-left.jpeg` | Same, graduation cap on the left | Not used |
 | `art-cse57-campus-lockup-cap-top.jpeg` | Same, graduation cap on top | Not used |
-| `banner-farewell-party-2022-26.jpeg` | Wide banner, 2022-26 | Gallery; link preview image (`og-image.jpg`) |
+| `banner-the-last-commit-2022-26.jpeg` | Wide banner, The Last Commit 2022-26, 1280x480 (owner, 2026-12-11; WhatsApp image of 2026-12-07) | Gallery; link preview image (`og-image.jpg`) |
+| `banner-farewell-party-2022-26.jpeg` | Earlier wide banner, Farewell Party 2022-26 | Not used (replaced, 2026-12-11) |
 | `banner-farewell-party-2027.jpeg` | Wide banner, 2027 | Gallery |
 | `brand-cse57-logo.jpeg` | CSE 57 logo | Header logo (ink); white logo in the phone menu and footer sign-off; favicons |
-| `kit-tshirt.jpeg` | T-shirt, front and back (final print, with cap) | Kit |
+| `kit-tshirt-the-last-commit.jpeg` | T-shirt, front (CSE 57 logo) and back (The Last Commit), 1280x640 (owner, 2026-12-11) | Kit |
+| `kit-bottle-and-keychain-the-last-commit.jpeg` | Two sides of the water bottle and of the keychain: CSE 57 logo and The Last Commit, 1280x640 (owner, 2026-12-11) | Kit (cut in two) |
+| `kit-tshirt.jpeg` | Earlier T-shirt, CSE 57 campus print on the back | Not used (replaced, 2026-12-11) |
 | `kit-tshirt-no-cap.jpeg` | Earlier T-shirt version without the cap | Not used |
-| `kit-bottle-and-keychain.jpeg` | Water bottle and keychain on one sheet | Kit (cut in two) |
+| `kit-bottle-and-keychain.jpeg` | Earlier water bottle and keychain, CSE 57 logo only | Not used (replaced, 2026-12-11) |
 | `photo-batch-57-collage.jpeg` | Batch 57 collage | Section by section (sample for sections without a photo); Photography card; photo frame mockup |
 | `photo-section-ab.jpeg` | Group photo of Sections A and B, 898x473 (owner, 2026-12-07; sent as `a+b_section.jpeg`) | Section by section, A and B |
 | `photo-section-d.jpeg` | Group photo of Section D, 4000x3000 (owner, 2026-12-08; sent as `d_section.jpeg`) | Section by section, D (cropped to 3:2 by the image script) |
@@ -27,6 +30,9 @@ Names say what each file is. The prefix gives the group: `art-`, `banner-`, `bra
 | `photo-section-fg.jpeg` | Earlier F and G collage, 6000x4000 (sent as `f_section.jpg`) | Not used (replaced by the final one) |
 | `photo-section-c.jpeg` | Group photo of Section C, 2137x1220 (owner, 2026-12-07; sent as `c_section.jpg.jpeg`) | Section by section, C |
 | `poster-*.jpeg` | Announcement posters, named by their message | Gallery |
+| `poster-the-last-commit-coming-soon.jpeg`, `poster-the-last-commit-register-now.jpeg`, `poster-the-last-commit-9-january.jpeg` | The Last Commit versions, 960x1280 (owner, 2026-12-11) | Gallery (they replace `poster-coming-soon`, `poster-9-january` and `poster-farewell-party-2022-26-square`, now not used; register now is new) |
+| `poster-*-lowres.jpeg` | WhatsApp copies (960x1280 or 1280x1280) of posters already here at full size, sent with the 2026-12-11 batch | Not used (the full-size originals are used) |
+| `poster-rooster-the-last-commit.jpeg` | The rooster poster, The Last Commit version | Not used (same reason as `poster-rooster.jpeg`) |
 | `poster-rooster.jpeg` | Poster with a cartoon rooster | Not used (looks like a known character) |
 | `poster-coming-soon-copy.jpeg` | Exact copy of `poster-coming-soon.jpeg` | Not used |
 

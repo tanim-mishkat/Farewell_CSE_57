@@ -60,7 +60,7 @@ export const site = {
       path: '/og-image.jpg',
       width: 1200,
       height: 630,
-      alt: 'Farewell Party, The Last Commit, CSE 57, with the campus building and a university bus.',
+      alt: 'The Last Commit, Farewell Party 2022-26, CSE 57, with the campus building and a university bus.',
     },
   },
 
@@ -124,9 +124,9 @@ export const site = {
 
   kit: {
     items: [
-      { name: 'Custom T-shirt, for signing', image: img('kit-tshirt', [700, 1200], 1200, 636, 'White CSE 57 T-shirt, front and back, with the logo and campus print.') },
-      { name: 'Water bottle', image: img('kit-bottle', [400, 520], 520, 650, 'White water bottle with the CSE 57 logo.') },
-      { name: 'Keychain', image: img('kit-keychain', [400, 520], 520, 650, 'Round keychain with the CSE 57 logo.') },
+      { name: 'Custom T-shirt, for signing', image: img('kit-tshirt-the-last-commit', [700, 960], 960, 509, 'White T-shirt, front and back: the CSE 57 logo on the front, The Last Commit print on the back.') },
+      { name: 'Water bottle', image: img('kit-bottle-the-last-commit', [400, 520], 520, 650, 'White water bottle, two sides: the CSE 57 logo and The Last Commit logo.') },
+      { name: 'Keychain', image: img('kit-keychain-the-last-commit', [400, 520], 520, 650, 'Round keychain, two sides: the CSE 57 logo and The Last Commit logo.') },
       { name: 'Photo frame', image: img('kit-photo-frame', [400, 800], 800, 1000, 'Photo frame holding a Batch 57 group photo.'), note: 'Sample image' },
     ],
     extras: 'Chocolates and other souvenirs',
@@ -201,14 +201,15 @@ export const site = {
   gallery: {
     lead: 'Posters from the farewell campaign.',
     banners: [
-      img('banner-farewell-party-2022-26', [800, 1600], 1600, 600, 'Banner: Farewell Party, The Last Commit, 2022-26, CSE 57, with the campus and a university bus.'),
+      img('banner-the-last-commit-2022-26', [800, 1280], 1280, 480, 'Banner: The Last Commit, Farewell Party 2022-26, CSE 57, with the campus and a university bus.'),
       img('banner-farewell-party-2027', [800, 1600], 1600, 600, 'Banner: Farewell Party 2027, CSE 57, with the campus and a university bus.'),
     ],
     posters: [
-      poster('poster-farewell-party-2022-26-square', 'Sticker: Farewell Party, The Last Commit, 2022-26, Metropolitan University CSE 57.', true),
-      poster('poster-coming-soon', 'Poster: Farewell Party, The Last Commit, coming soon.'),
+      poster('poster-the-last-commit-2022-26', 'Sticker: The Last Commit, Farewell Party 2022-26, Metropolitan University CSE 57.', true),
+      poster('poster-the-last-commit-coming-soon', 'Poster: The Last Commit, Farewell Party 2022-26, coming soon.'),
+      poster('poster-the-last-commit-register-now', 'Poster: The Last Commit, Farewell Party 2022-26. Register now.'),
       poster('poster-coming-soon-ribbon', 'Poster: Farewell Party, coming soon.'),
-      poster('poster-9-january', 'Poster: Farewell Party, The Last Commit, 9 January.'),
+      poster('poster-the-last-commit-9-january', 'Poster: The Last Commit, Farewell Party 2022-26, 9 January.'),
       poster('poster-registration-going-on', 'Poster: Attention please. Registration going on. Join us.'),
       poster('poster-warning-signs', 'Poster: two warning signs. Farewell mode on. Mental health off.'),
       poster('poster-time-to-move-on', 'Poster: farewell sign, time to move on.'),

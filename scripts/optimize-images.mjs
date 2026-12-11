@@ -33,6 +33,18 @@ async function webp(buf, name, widths, { aspect, fit = 'contain', quality = 80, 
   }
 }
 
+// Lifts a light grey background pattern to pure white (near-white, low-colour pixels only),
+// so the card's multiply blend drops it into the sky colour.
+async function whiten(buf, floor = 205) {
+  const { data, info } = await sharp(buf).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  for (let i = 0; i < data.length; i += 3) {
+    const lo = Math.min(data[i], data[i + 1], data[i + 2])
+    const hi = Math.max(data[i], data[i + 1], data[i + 2])
+    if (lo >= floor && hi - lo < 24) data[i] = data[i + 1] = data[i + 2] = 255
+  }
+  return sharp(data, { raw: info }).png().toBuffer()
+}
+
 // Placeholder photo frame: a drawn frame with the CSE57 lockup as the photo.
 async function frameMockup() {
   const [w, h] = [800, 1000]
@@ -179,18 +191,21 @@ async function main() {
   await webp(await whiteLogo(), 'logo-cse57-white', [320, 640])
   await webp(await muLogoEnglish(), 'mu-logo-english', [960, 1920, 2880])
 
-  // Kit
-  await webp(await load(src('kit-tshirt.jpeg'), { trim: true }), 'kit-tshirt', [700, 1200])
+  // Kit (The Last Commit mockups, 1280x640: each half shows both sides of the item)
+  await webp(await load(src('kit-tshirt-the-last-commit.jpeg'), { trim: true }), 'kit-tshirt-the-last-commit', [700, 960])
   const kitPad = { top: 60, bottom: 60, left: 60, right: 60 }
-  const kitSrc = src('kit-bottle-and-keychain.jpeg')
-  await webp(await load(kitSrc, { extract: { left: 0, top: 0, width: 800, height: 800 }, trim: true, pad: kitPad }), 'kit-bottle', [400, 520], { aspect: 4 / 5 })
-  await webp(await load(kitSrc, { extract: { left: 800, top: 0, width: 800, height: 800 }, trim: true, pad: kitPad }), 'kit-keychain', [400, 520], { aspect: 4 / 5 })
+  const kitSrc = src('kit-bottle-and-keychain-the-last-commit.jpeg')
+  await webp(await load(kitSrc, { extract: { left: 0, top: 0, width: 640, height: 640 }, trim: true, pad: kitPad }), 'kit-bottle-the-last-commit', [400, 520], { aspect: 4 / 5 })
+  await webp(await load(kitSrc, { extract: { left: 640, top: 0, width: 640, height: 640 }, trim: true, pad: kitPad }), 'kit-keychain-the-last-commit', [400, 520], { aspect: 4 / 5 })
   await webp(await frameMockup(), 'kit-photo-frame', [400, 800], { aspect: 4 / 5 })
 
-  // Card page sticker
-  await webp(await load(src('art-farewell-party-sticker.jpeg'), { trim: true, pad: { top: 40, bottom: 40, left: 40, right: 40 } }), 'farewell-sticker', [360, 720, 1080])
-  // Intro and About poster: the artwork cut from its patterned square, with a margin
-  await webp(await load(src('poster-the-last-commit-2022-26.jpeg'), { extract: { left: 586, top: 654, width: 2945, height: 2708 } }), 'farewell-poster', [360, 720, 1080], { quality: 72 })
+  // The Last Commit artwork, cut from its patterned square with a margin
+  const lastCommit = await load(src('poster-the-last-commit-2022-26.jpeg'), { extract: { left: 586, top: 654, width: 2945, height: 2708 } })
+  // Card page sticker: the pattern whitened away, then trimmed
+  const sticker = await sharp(await whiten(lastCommit)).trim({ background: WHITE, threshold: 24 }).extend({ top: 40, bottom: 40, left: 40, right: 40, background: WHITE }).toBuffer()
+  await webp(sticker, 'sticker-the-last-commit', [360, 720, 1080])
+  // Intro and About poster
+  await webp(lastCommit, 'farewell-poster', [360, 720, 1080], { quality: 72 })
 
   // Section group photos: the stand-in, cropped to 3:2
   await webp(await sectionPhoto(), 'batch-57-collage', [800, 1200, 1600, 2400], { aspect: 3 / 2, fit: 'cover' })
@@ -208,20 +223,20 @@ async function main() {
   // Sample card avatars (Open Peeps via DiceBear, CC0), rendered at 2x so the card frame stays sharp
   for (const n of [1, 2]) await webp(await sharp(src(`art-avatar-sample-${n}.svg`), { density: 144 }).png().toBuffer(), `avatar-sample-${n}`, [800])
 
-  // Gallery: banners, then posters. poster-rooster and poster-coming-soon-copy are left out on purpose.
-  for (const name of ['banner-farewell-party-2022-26', 'banner-farewell-party-2027']) {
-    await webp(await load(src(`${name}.jpeg`)), name, [800, 1600])
-  }
+  // Gallery: banners, then posters. The rooster posters, poster-coming-soon-copy and the -lowres copies are left out on purpose.
+  await webp(await load(src('banner-the-last-commit-2022-26.jpeg')), 'banner-the-last-commit-2022-26', [800, 1280])
+  await webp(await load(src('banner-farewell-party-2027.jpeg')), 'banner-farewell-party-2027', [800, 1600])
   const posters = [
-    'poster-farewell-party-2022-26-square',
+    'poster-the-last-commit-2022-26',
     'poster-note-to-self',
     'poster-breaking-news',
-    'poster-coming-soon',
+    'poster-the-last-commit-coming-soon',
+    'poster-the-last-commit-register-now',
     'poster-registration-going-on',
     'poster-curtain-reveal',
     'poster-warning-signs',
     'poster-time-to-move-on',
-    'poster-9-january',
+    'poster-the-last-commit-9-january',
     'poster-cse57-2027-square',
     'poster-cse57-campus-square',
     'poster-farewell-party-2027-square',
@@ -230,8 +245,8 @@ async function main() {
   ]
   for (const name of posters) await webp(await load(src(`${name}.jpeg`)), name, [600])
 
-  // Link preview image (JPEG for Facebook)
-  await sharp(src('banner-farewell-party-2022-26.jpeg'))
+  // Link preview image (JPEG for Facebook). The 1280x480 banner is scaled up slightly to fill 1200x630.
+  await sharp(src('banner-the-last-commit-2022-26.jpeg'))
     .resize(1200, 630, { fit: 'cover', position: 'right' })
     .jpeg({ quality: 85, mozjpeg: true })
     .toFile(path.join('public', 'og-image.jpg'))

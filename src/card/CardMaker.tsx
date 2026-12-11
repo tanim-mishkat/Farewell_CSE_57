@@ -70,6 +70,8 @@ function StepTitle({ n, done, children }: { n: number; done?: boolean; children:
 }
 
 const step = 'py-6 first:pt-0 last:pb-0'
+// The preview's width, from the card's aspect (--ar); the zoom row below matches it.
+const cardWidth = 'mx-auto w-[min(100%,calc(62dvh*var(--ar)))] lg:w-[min(100%,calc(78dvh*var(--ar)))]'
 const pill =
   'cm-pick flex min-h-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink/25 px-4 font-display font-semibold transition-colors duration-200 hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue'
 
@@ -241,12 +243,12 @@ export function CardMaker() {
         <p className="lead mt-5">{card.lead}</p>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-8">
-          <div className="on-yellow rounded-[2rem] bg-yellow p-5 sm:p-8 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:self-start">
+          <div
+            style={{ '--ar': width / height } as CSSProperties}
+            className="on-yellow rounded-[2rem] bg-yellow p-5 sm:p-8 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:self-start"
+          >
             {/* Sized from the card's aspect, so the wrapper hugs the canvas and the drag area lines up with the frame. */}
-            <div
-              style={{ '--ar': width / height } as CSSProperties}
-              className={`relative mx-auto w-[min(100%,calc(62dvh*var(--ar)))] lg:w-[min(100%,calc(78dvh*var(--ar)))] ${photo ? 'cm-pop' : 'cm-idle'}`}
-            >
+            <div className={`relative ${cardWidth} ${photo ? 'cm-pop' : 'cm-idle'}`}>
               <canvas
                 ref={canvasRef}
                 width={width}
@@ -275,7 +277,25 @@ export function CardMaker() {
                 className={`absolute ${photo ? 'cursor-grab touch-none active:cursor-grabbing' : 'cursor-pointer'}`}
               />
             </div>
-            <p className="mt-4 text-center text-sm font-semibold text-ink">{photo ? 'Drag the photo to move it.' : 'Tap the card to add your photo.'}</p>
+            {/* Right under the preview, so the photo can be zoomed while watching it. */}
+            <div className={`mt-3 flex items-center gap-3 ${cardWidth}`}>
+              <label htmlFor="card-zoom" className="font-display text-sm font-semibold text-ink">
+                Zoom
+              </label>
+              <input
+                id="card-zoom"
+                type="range"
+                min={1}
+                max={3}
+                step={0.01}
+                value={zoom}
+                disabled={!photo}
+                aria-valuetext={`${Math.round(zoom * 100)}%`}
+                onChange={(e) => setZoom(Number(e.target.value))}
+                className="h-11 min-w-0 flex-1 cursor-pointer accent-ink disabled:cursor-default disabled:opacity-40"
+              />
+            </div>
+            <p className="mt-2 text-center text-sm font-semibold text-ink">{photo ? 'Drag the photo to move it.' : 'Tap the card to add your photo.'}</p>
           </div>
 
           <form className="on-light divide-y divide-ink/10 rounded-[2rem] bg-white p-6 sm:p-8 lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:self-start" onSubmit={(e) => e.preventDefault()}>
@@ -345,23 +365,6 @@ export function CardMaker() {
                 ))}
               </div>
             </fieldset>
-
-            <div className={step}>
-              <label htmlFor="card-zoom" className="block">
-                <StepTitle n={5}>Zoom</StepTitle>
-              </label>
-              <input
-                id="card-zoom"
-                type="range"
-                min={1}
-                max={3}
-                step={0.01}
-                value={zoom}
-                disabled={!photo}
-                onChange={(e) => setZoom(Number(e.target.value))}
-                className="mt-4 block w-full accent-blue disabled:opacity-40"
-              />
-            </div>
           </form>
 
           <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2">

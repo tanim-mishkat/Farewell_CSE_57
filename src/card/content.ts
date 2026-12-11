@@ -4,7 +4,7 @@ import { formatDate } from '../lib/format'
 import { cardPhase } from '../lib/cardPhase'
 import type { CardContent } from './draw'
 
-const STICKER = '/images/farewell-sticker-720.webp'
+const STICKER = '/images/sticker-the-last-commit-720.webp'
 
 /** The words on the card at this moment (or for the given phase): badge, band line, footer. */
 export function cardWords(now: number, override?: CardPhase | null) {
