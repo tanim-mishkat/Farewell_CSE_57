@@ -9,14 +9,37 @@ import { Picture } from './Picture'
 // Row heights in rem, phone and desktop. Used to pick image sizes.
 const ROW = { base: 14, md: 22 }
 
+const widthOf = (images: readonly Image[]) => images.reduce((sum, image) => sum + image.width / image.height, 0)
+
+// Two rows of about equal width (each loops by half its track, so a short row shows a gap on wide screens).
+// The first banner opens row one, any others close row two; posters fill row one up to half the total width.
+function splitRows(banners: readonly Image[], posters: readonly Image[]) {
+  const half = widthOf([...banners, ...posters]) / 2
+  const first = banners.slice(0, 1)
+  let i = 0
+  while (i < posters.length && widthOf(first) + widthOf([posters[i]]) / 2 < half) first.push(posters[i++])
+  return [first, [...posters.slice(i), ...banners.slice(1)]]
+}
+
+// A row must outlast a wide screen: 2560 px over 22rem rows is about 7.3 image widths.
+const MIN_ROW = 8
+// Drift speed, as seconds per image width (the pace of the original 70 s loop).
+const SECONDS_PER_WIDTH = 8.5
+
+// Repeats a short row whole; the repeats are decorative (empty alt), so screen readers list each poster once.
+function fill(row: readonly Image[]) {
+  const times = row.length ? Math.ceil(MIN_ROW / widthOf(row)) : 1
+  return Array.from({ length: times }, (_, k) => (k ? row.map((image) => ({ ...image, alt: '' })) : row)).flat()
+}
+
 function Row({ images, copy, eager }: { images: readonly Image[]; copy: boolean; eager: boolean }) {
   return (
     <div aria-hidden={copy || undefined} className={cx('flex flex-none gap-4 pr-4 md:gap-6 md:pr-6', copy && 'loop-copy')}>
-      {images.map((image) => {
+      {images.map((image, i) => {
         const ratio = image.width / image.height
         return (
           <Picture
-            key={image.src}
+            key={i}
             image={image}
             eager={eager}
             priority={false}
@@ -35,11 +58,7 @@ export function Gallery() {
   const near = useNearView(root)
   const loops = useRef<gsap.core.Tween[]>([])
   const motion = useRef({ speed: 1, hovered: false, onScreen: false })
-  const half = Math.ceil(posters.length / 2)
-  const rows = [
-    [banners[0], ...posters.slice(0, half)],
-    [...posters.slice(half), banners[1]],
-  ]
+  const rows = splitRows(banners, posters).map(fill)
 
   const applySpeed = () => {
     const m = motion.current
@@ -56,7 +75,9 @@ export function Gallery() {
       mm.add(MOTION, () => {
         loops.current = gsap.utils
           .toArray<HTMLElement>('.loop-track')
-          .map((track, i) => gsap.fromTo(track, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: 70, ease: 'none', repeat: -1 }))
+          .map((track, i) =>
+            gsap.fromTo(track, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: widthOf(rows[i]) * SECONDS_PER_WIDTH, ease: 'none', repeat: -1 }),
+          )
         applySpeed()
         const speedTo = gsap.quickTo(motion.current, 'speed', { duration: 0.3, ease: 'power2.out', onUpdate: applySpeed })
         const settle = gsap.delayedCall(0.15, () => speedTo(1)).pause()

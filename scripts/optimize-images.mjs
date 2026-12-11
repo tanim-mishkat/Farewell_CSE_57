@@ -224,9 +224,8 @@ async function main() {
   // Sample card avatars (Open Peeps via DiceBear, CC0), rendered at 2x so the card frame stays sharp
   for (const n of [1, 2]) await webp(await sharp(src(`art-avatar-sample-${n}.svg`), { density: 144 }).png().toBuffer(), `avatar-sample-${n}`, [800])
 
-  // Gallery: banners, then posters. The rooster posters, poster-coming-soon-copy and the -lowres copies are left out on purpose.
+  // Gallery: banners, then posters. Left out on purpose: the rooster posters, poster-coming-soon-copy, the -lowres copies and the old Farewell Party art.
   await webp(await load(src('banner-the-last-commit-2022-26.jpeg')), 'banner-the-last-commit-2022-26', [800, 1280])
-  await webp(await load(src('banner-farewell-party-2027.jpeg')), 'banner-farewell-party-2027', [800, 1600])
   const posters = [
     'poster-the-last-commit-2022-26',
     'poster-note-to-self',
@@ -234,15 +233,10 @@ async function main() {
     'poster-the-last-commit-coming-soon',
     'poster-the-last-commit-register-now',
     'poster-registration-going-on',
-    'poster-curtain-reveal',
     'poster-warning-signs',
     'poster-time-to-move-on',
     'poster-the-last-commit-9-january',
-    'poster-cse57-2027-square',
     'poster-cse57-campus-square',
-    'poster-farewell-party-2027-square',
-    'poster-coming-soon-ribbon',
-    'poster-farewell-party-green',
   ]
   for (const name of posters) await webp(await load(src(`${name}.jpeg`)), name, [600])
 
