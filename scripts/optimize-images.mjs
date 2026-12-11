@@ -191,12 +191,13 @@ async function main() {
   await webp(await whiteLogo(), 'logo-cse57-white', [320, 640])
   await webp(await muLogoEnglish(), 'mu-logo-english', [960, 1920, 2880])
 
-  // Kit (The Last Commit mockups, 1280x640: each half shows both sides of the item)
+  // Kit (The Last Commit mockups, 1280x640). The bottle sheet is split at x 528, in the gap between
+  // the bottles (end at 473) and the keychains (start at 584), not at the middle, which cuts a keychain.
   await webp(await load(src('kit-tshirt-the-last-commit.jpeg'), { trim: true }), 'kit-tshirt-the-last-commit', [700, 960])
   const kitPad = { top: 60, bottom: 60, left: 60, right: 60 }
   const kitSrc = src('kit-bottle-and-keychain-the-last-commit.jpeg')
-  await webp(await load(kitSrc, { extract: { left: 0, top: 0, width: 640, height: 640 }, trim: true, pad: kitPad }), 'kit-bottle-the-last-commit', [400, 520], { aspect: 4 / 5 })
-  await webp(await load(kitSrc, { extract: { left: 640, top: 0, width: 640, height: 640 }, trim: true, pad: kitPad }), 'kit-keychain-the-last-commit', [400, 520], { aspect: 4 / 5 })
+  await webp(await load(kitSrc, { extract: { left: 0, top: 0, width: 528, height: 640 }, trim: true, pad: kitPad }), 'kit-bottle-two-sides', [400, 500], { aspect: 4 / 5 })
+  await webp(await load(kitSrc, { extract: { left: 528, top: 0, width: 752, height: 640 }, trim: true, pad: kitPad }), 'kit-keychain-two-sides', [400, 520], { aspect: 4 / 5 })
   await webp(await frameMockup(), 'kit-photo-frame', [400, 800], { aspect: 4 / 5 })
 
   // The Last Commit artwork, cut from its patterned square with a margin

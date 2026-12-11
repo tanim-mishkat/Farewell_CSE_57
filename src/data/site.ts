@@ -125,8 +125,8 @@ export const site = {
   kit: {
     items: [
       { name: 'Custom T-shirt, for signing', image: img('kit-tshirt-the-last-commit', [700, 960], 960, 509, 'White T-shirt, front and back: the CSE 57 logo on the front, The Last Commit print on the back.') },
-      { name: 'Water bottle', image: img('kit-bottle-the-last-commit', [400, 520], 520, 650, 'White water bottle, two sides: the CSE 57 logo and The Last Commit logo.') },
-      { name: 'Keychain', image: img('kit-keychain-the-last-commit', [400, 520], 520, 650, 'Round keychain, two sides: the CSE 57 logo and The Last Commit logo.') },
+      { name: 'Water bottle', image: img('kit-bottle-two-sides', [400, 500], 500, 625, 'White water bottle, two sides: the CSE 57 logo and The Last Commit logo.') },
+      { name: 'Keychain', image: img('kit-keychain-two-sides', [400, 520], 520, 650, 'Round keychain, two sides: the CSE 57 logo and The Last Commit logo.') },
       { name: 'Photo frame', image: img('kit-photo-frame', [400, 800], 800, 1000, 'Photo frame holding a Batch 57 group photo.'), note: 'Sample image' },
     ],
     extras: 'Chocolates and other souvenirs',
