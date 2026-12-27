@@ -6,7 +6,7 @@ It is a static site with no backend. The site shows the facts and links to the G
 
 Live site: https://mucse57.com
 
-Status: the design, content and section layout were approved on 3 December 2026. The latest polish round went live on 4 December 2026. Changes from here are small fixes, polish and organiser content as it arrives. `HANDOVER.md` has the full status and next steps.
+Status: the design, content and section layout were approved on 3 December 2026. Registration closed on 15 December 2026, and the programme is on 9 January 2027. Changes from here are small fixes, polish and organiser content as it arrives. `HANDOVER.md` has the full status and next steps.
 
 ## Run it on your computer
 
@@ -70,10 +70,9 @@ Notes:
 - The photo card (`/card/`) picks its words by date, in Dhaka time: `registering` until `closesAt`, then `countdown` (`{days}` becomes the days left), `today` on 9 January, and `after` once `endsAt` has passed. To see another phase's card before its day, open `/card/?phase=today` (or `registering`, `countdown`, `after`).
 - Each bus lists its stops in travel order. `'Campus'` is the last stop on a bus to campus, and the first stop on a return bus.
 
-These values are still placeholders or not final:
+This value is not final yet:
 
-1. Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
-2. Guests: the FAQ ("Who can join?" and the fee answer) says registration and the fee are for CSE Batch 57 students. The organisers have not confirmed this yet.
+- Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
 
 After you edit:
 
@@ -83,12 +82,14 @@ After you edit:
 
 ## Extend or close registration
 
-Change one line: `closesAt` near the top of `src/data/site.ts`.
+Registration closed on its own on 15 December 2026, 11:59 PM. Reopen it only if the organisers ask.
 
-To extend registration to 20 December 2026, 11:59 PM, use this line:
+Change one line: `closesAt` near the top of `src/data/site.ts`. A future time opens registration again, with the payment details and form links.
+
+For example, to accept registrations until 2 January 2027, 11:59 PM, use this line:
 
 ```ts
-const closesAt = '2026-12-20T23:59:59+06:00'
+const closesAt = '2027-01-02T23:59:59+06:00'
 ```
 
 To close registration now, set `closesAt` to a time that has already passed.
@@ -117,9 +118,11 @@ Each file name starts with a group prefix: `art-`, `banner-`, `brand-`, `kit-`, 
 
 1. Add the new original to `assets/`. Give it the right prefix, and list it in `assets/README.md`.
 2. In `scripts/optimize-images.mjs`, change the line for the old file so it points to the new file name.
-3. Run `npm run images`.
-4. If the size changed, update `width`, `height` and `alt` for that image in `src/data/site.ts`.
-5. Run `npm run dev` and check the page.
+3. On the same line, give the web copies a new name, and check that any `extract` crop fits the new image. The old name can show the old picture to people who visited before, because browsers keep images for a while.
+4. Run `npm run images`.
+5. In `src/data/site.ts`, update the name, and the `width`, `height` and `alt` if they changed.
+6. Delete the old copies from `public/images/`.
+7. Run `npm run dev` and check the page.
 
 The photo frame image is a placeholder drawn by the script (`frameMockup`). To use a real photo, replace that line in the script with the new file.
 
@@ -133,7 +136,7 @@ Posters are 600 px wide. They are tall (3:4) or square.
 
 ### Change a section photo
 
-The "Gallery" section (section photos, `#gallery`, menu label "Gallery") shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`, F and G share `photo-section-fg-final.jpeg`; C, D and E have `photo-section-c.jpeg`, `photo-section-d.jpeg` and `photo-section-e.png`) (2026-12-08: every section has its own photo). A section left out of `sectionPhotoFiles` falls back to the sample image. Photos are shown whole (letterboxed on night), so no one at the edge is cut off; to fill the frame, crop the photo to 3:2 in the script, as `batch-57-collage` does.
+The "Gallery" section (section photos, `#gallery`, menu label "Gallery") shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`, F and G share `photo-section-fg-final.jpeg`; C, D and E have `photo-section-c.jpeg`, `photo-section-d.jpeg` and `photo-section-e.png`). Every section has a real photo. A section left out of `sectionPhotoFiles` falls back to the sample image. Photos are shown whole (letterboxed on night), so no one at the edge is cut off; to fill the frame, crop the photo to 3:2 in the script, as `batch-57-collage` does.
 
 The sample is `assets/photo-batch-57-collage.jpeg`, with outputs `batch-57-collage-800/1200/1600/2400.webp`. The script crops it to 3:2. It is also the Photography card image and the photo in the frame mockup. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
 

@@ -43,12 +43,13 @@ Full rules are in `CLAUDE.md`. The main ones:
 - Reduced motion must stop all motion.
 - Do not add new dependencies or a backend.
 - Never edit or delete the originals in `assets/`.
-- Never push a past `closesAt` by mistake. A wrong `closesAt` on `main` closes registration on the live site.
+- Never change `closesAt` by mistake. Registration closed on 15 December 2026, and a future `closesAt` on `main` reopens it on the live site.
+- Replacing a file in `assets/` is not enough: the site shows the copies in `public/images/`. Follow "Change images" in `README.md`.
 - Keep alt text, keyboard support and visible focus.
 
 ## Using an AI coding agent
 
-- Tell your agent: "Read CLAUDE.md, then HANDOVER.md, before changing anything. Start at 'Start here' and 'Next steps' item 1 in HANDOVER.md."
+- Tell your agent: "Read CLAUDE.md, then HANDOVER.md, before changing anything. Start at 'Start here' and 'Next steps' item 2 (Resume here) in HANDOVER.md."
 - Claude Code reads `CLAUDE.md` by itself.
 - Other agents read `AGENTS.md`, which points to the same files.
 

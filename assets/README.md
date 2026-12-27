@@ -1,6 +1,6 @@
 # assets
 
-Original source images. Never edit or delete them. `npm run images` (`scripts/optimize-images.mjs`) makes the web copies in `public/images/`.
+Original source images. Never edit or delete them. `npm run images` (`scripts/optimize-images.mjs`) makes the web copies in `public/images/`. The site shows only those copies, so a new original here changes nothing until the script is updated and run (README "Change images").
 
 Names say what each file is. The prefix gives the group: `art-`, `banner-`, `brand-`, `kit-`, `photo-`, `poster-`. Keep this pattern for new files.
 
@@ -22,15 +22,15 @@ Names say what each file is. The prefix gives the group: `art-`, `banner-`, `bra
 | `kit-tshirt.jpeg` | Earlier T-shirt, CSE 57 campus print on the back | Not used (replaced, 2026-12-11) |
 | `kit-tshirt-no-cap.jpeg` | Earlier T-shirt version without the cap | Not used |
 | `kit-bottle-and-keychain.jpeg` | Earlier water bottle and keychain, CSE 57 logo only | Not used (replaced, 2026-12-11) |
-| `photo-batch-57-collage.jpeg` | Batch 57 collage | Section by section (sample for sections without a photo); Photography card; photo frame mockup |
-| `photo-section-ab.jpeg` | Group photo of Sections A and B, 898x473 (owner, 2026-12-07; sent as `a+b_section.jpeg`) | Section by section, A and B |
-| `photo-section-d.jpeg` | Group photo of Section D with a title band and logos, 3508x2480 (owner, 2026-12-27) | Section by section, D |
+| `photo-batch-57-collage.jpeg` | Batch 57 collage | Gallery (section photos) (sample for sections without a photo); Photography card; photo frame mockup |
+| `photo-section-ab.jpeg` | Group photo of Sections A and B, 898x473 (owner, 2026-12-07; sent as `a+b_section.jpeg`) | Gallery (section photos), A and B |
+| `photo-section-d.jpeg` | Group photo of Section D with a title band and logos, 3508x2480 (owner, 2026-12-27) | Gallery (section photos), D |
 | `photo-section-d-2.jpeg` | Earlier group photo of Section D, 4000x3000 (owner, 2026-12-08; sent as `d_section.jpeg`; named `photo-section-d.jpeg` until 2026-12-27) | Not used (replaced by the new one) |
-| `photo-section-e.png` | Collage of Section E, 3508x2480 (owner, 2026-12-07; sent as `e_section.png`) | Section by section, E |
-| `photo-section-fg-final.jpeg` | Final collage of Sections F and G, 12000x8000, 45 MB (owner, 2026-12-07; sent as `f+g_section_final.jpg`) | Section by section, F and G |
+| `photo-section-e.png` | Collage of Section E, 3508x2480 (owner, 2026-12-07; sent as `e_section.png`) | Gallery (section photos), E |
+| `photo-section-fg-final.jpeg` | Final collage of Sections F and G, 12000x8000, 45 MB (owner, 2026-12-07; sent as `f+g_section_final.jpg`) | Gallery (section photos), F and G |
 | `photo-section-fg.jpeg` | Earlier F and G collage, 6000x4000 (sent as `f_section.jpg`) | Not used (replaced by the final one) |
-| `photo-section-c.jpeg` | Group photo of Section C, 2137x1220 (owner, 2026-12-07; sent as `c_section.jpg.jpeg`) | Section by section, C |
-| `poster-*.jpeg` | Announcement posters, named by their message | Gallery |
+| `photo-section-c.jpeg` | Group photo of Section C, 2137x1220 (owner, 2026-12-07; sent as `c_section.jpg.jpeg`) | Gallery (section photos), C |
+| `poster-*.jpeg` | Announcement posters, named by their message | Posters (the poster wall) |
 | `poster-coming-soon-ribbon.jpeg`, `poster-curtain-reveal.jpeg`, `poster-cse57-2027-square.jpeg`, `poster-farewell-party-2027-square.jpeg`, `poster-farewell-party-green.jpeg` | Posters with the old Farewell Party logo | Not used (owner, 2026-12-11: removed from the gallery) |
 | `poster-the-last-commit-coming-soon.jpeg`, `poster-the-last-commit-register-now.jpeg`, `poster-the-last-commit-9-january.jpeg` | The Last Commit versions, 960x1280 (owner, 2026-12-11) | Gallery (they replace `poster-coming-soon`, `poster-9-january` and `poster-farewell-party-2022-26-square`, now not used; register now is new) |
 | `poster-*-lowres.jpeg` | WhatsApp copies (960x1280 or 1280x1280) of posters already here at full size, sent with the 2026-12-11 batch | Not used (the full-size originals are used) |
