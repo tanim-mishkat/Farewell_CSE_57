@@ -133,7 +133,7 @@ Posters are 600 px wide. They are tall (3:4) or square.
 
 ### Change a section photo
 
-The "Gallery" section (section photos, `#gallery`, menu label "Gallery") shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`, F and G share `photo-section-fg-final.jpeg`; C, D and E have `photo-section-c.jpeg`, `photo-section-d.jpeg` and `photo-section-e.png`) (2026-12-08: every section has its own photo). A section left out of `sectionPhotoFiles` falls back to the sample image. Photos are shown whole (letterboxed on night), so no one at the edge is cut off; to fill the frame, crop the photo to 3:2 in the script, as `section-d` does.
+The "Gallery" section (section photos, `#gallery`, menu label "Gallery") shows a real group photo where one exists (A and B share `photo-section-ab.jpeg`, F and G share `photo-section-fg-final.jpeg`; C, D and E have `photo-section-c.jpeg`, `photo-section-d.jpeg` and `photo-section-e.png`) (2026-12-08: every section has its own photo). A section left out of `sectionPhotoFiles` falls back to the sample image. Photos are shown whole (letterboxed on night), so no one at the edge is cut off; to fill the frame, crop the photo to 3:2 in the script, as `batch-57-collage` does.
 
 The sample is `assets/photo-batch-57-collage.jpeg`, with outputs `batch-57-collage-800/1200/1600/2400.webp`. The script crops it to 3:2. It is also the Photography card image and the photo in the frame mockup. If that file is ever missing, the script draws a plain navy stand-in with the text "Section group photo".
 
@@ -143,6 +143,8 @@ To add or replace a section's photo:
 2. In `scripts/optimize-images.mjs`, add a line next to `section-c`. List only widths up to the photo's own width.
 3. Run `npm run images`.
 4. In `sectionPhotoFiles` in `src/data/site.ts`, add the section letter (both letters for a shared photo) with the same widths and the photo's width and height. The "Sample image" label goes away by itself.
+
+Replacing a file in `assets/` alone changes nothing on the site: the page shows the copies in `public/images/`, so steps 2 to 4 are needed too. When you replace a photo, give its web copies a new name in both files (for example `section-d-2022-26`) and delete the old copies, so browsers do not show the old photo from their cache.
 
 ### Add a committee photo
 
