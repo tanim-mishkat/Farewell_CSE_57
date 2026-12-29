@@ -25,6 +25,8 @@ It is a static one-page site. It shows the facts and links to the organisers' Go
 ## Last updated
 2026-12-29 (latest, owner request): the university's bus sheet replaces the proposed routes. Each bus card in Venue now also shows the driver, a tap-to-call number and the number plate, and Bus 03 is marked "Teachers' bus" (card and stop finder). The card look is unchanged. Checked in headless Chrome at 360, 375, 768, 1080 and 1440: no overflow, no console messages, call links 44 px tall, every number compared with the sheet. Driver phones are not in `llms.txt` or the `<noscript>` text.
 
+2026-12-29 (later, owner request): the picker in Venue has "Teachers' bus" as its first choice, above the stops. It shows the time, stops, driver and call number of Bus 03. The label is now "Find your bus" and the closed box reads "Stop or teachers' bus". The choice is built from `riders` in `site.ts`. In the answer, "Teachers' bus" sits beside the bus pill, because inside it the pill broke into two lines on 360 px phones.
+
 Earlier entries (2026-12-05 to 2026-12-27) are in `HISTORY.md`, "Earlier status notes". Keep only the latest work here.
 
 ## Current status
