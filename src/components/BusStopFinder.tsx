@@ -20,6 +20,7 @@ function Buses({ routes, stop }: { routes: readonly BusRoute[]; stop: string }) 
         {found.map((r) => (
           <li key={r.name} className="inline-flex items-center gap-2.5 rounded-full bg-sky py-1 pr-1 pl-3.5">
             <span className="font-mono text-xs tracking-[0.14em] uppercase">{r.name}</span>
+            {r.riders && <span className="text-sm font-semibold">{r.riders}</span>}
             <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-sm font-semibold whitespace-nowrap text-white tabular-nums">
               <ClockIcon width={15} height={15} />
               <span className="sr-only">starts at </span>

@@ -1,6 +1,6 @@
 // All editable content for the site lives in this file.
 // Values written as {Like this} are placeholders. Replace the whole string, braces included.
-import type { Image, Member, Site } from './types.ts'
+import type { Bus, Image, Member, Site } from './types.ts'
 import { formatDate, formatDeadline, formatFee, formatTime } from '../lib/format.ts'
 
 // Key facts. Dates are Bangladesh time (+06:00).
@@ -24,6 +24,12 @@ const reference = { prefix: 'farewell', exampleDigits: '190', exampleSection: 'E
 
 const sectionRange = `${sections[0]} to ${sections.at(-1)}`
 const exampleReference = `${reference.prefix}${reference.exampleDigits}${reference.exampleSection}`
+
+// University buses: MU bus number, number plate and driver, the same on the way in and back.
+const bus02: Bus = { name: 'Bus 02', plate: '11-0018', driver: { name: 'Firoz', phone: '01703427771' } }
+const bus03: Bus = { name: 'Bus 03', riders: "Teachers' bus", plate: '11-0900', driver: { name: 'Sujon', phone: '01717358168' } }
+const bus05: Bus = { name: 'Bus 05', plate: '11-0967', driver: { name: 'Monir', phone: '01713684920' } }
+const bus06: Bus = { name: 'Bus 06', plate: '11-1054', driver: { name: 'Farid', phone: '01797129674' } }
 
 const img = (name: string, widths: number[], width: number, height: number, alt: string): Image => ({
   src: `/images/${name}`,
@@ -169,20 +175,21 @@ export const site = {
     ],
   },
 
-  // Proposed transport plan. Stop names follow the organisers' document.
+  // The university's transport sheet (2026-12-29). Bus 03 also follows the teachers' invitation. Each group is in time order.
   buses: {
-    note: 'These routes are **proposed**. Stops and times may change.',
+    note: 'Each time is **when the bus leaves its first stop**.',
     updatesUrl: facebookPage,
     toCampus: [
-      { name: 'Bus 01', time: '10:20 AM', stops: ['Temukhi', 'Madina Market', 'Amberkhana', 'Shahidghah', 'Tilagor', 'Campus'] },
-      { name: 'Bus 02', time: '10:20 AM', stops: ['Humayun Rashid Chattar', 'Uposhohor', 'Niorpool', 'Shibganj', 'Tilagor', 'Campus'] },
-      { name: 'Bus 03', time: '10:20 AM', stops: ['Kazir Bazar', 'Rikabibazar', 'Chouhatta', 'Niorpool', 'Shibganj', 'Tilagor', 'Campus'] },
-      { name: 'Bus 04', time: '2:00 PM', stops: ['Pathantula', 'Rikabibazar', 'Chouhatta', 'Niorpool', 'Shahidghah', 'Tilagor', 'Campus'] },
+      { ...bus02, time: '10:20 AM', stops: ['Kazir Bazar', 'Rikabibazar', 'Niorpool', 'Shibganj', 'Tilagor', 'Campus'] },
+      { ...bus05, time: '10:20 AM', stops: ['Humayun Rashid Chattar', 'Niorpool', 'Shibganj', 'Tilagor', 'Campus'] },
+      { ...bus06, time: '10:20 AM', stops: ['Temukhi', 'Madina Market', 'Shubidbazar', 'Amberkhana', 'Shahi Eidgah', 'Tilagor', 'Campus'] },
+      { ...bus03, time: '12:45 PM', stops: ['Pathantula', 'Shubidbazar', 'Rikabibazar', 'Kumarpara', 'Shahi Eidgah', 'Tilagor', 'Campus'] },
     ],
+    // The sheet gives Bus 05 and 06 one route for both ways, so their return stops are the same route reversed.
     fromCampus: [
-      { name: 'Bus 01', time: '5:00 PM', stops: ['Campus', 'Tilagor', 'Shahidghah', 'Niorpool', 'Chouhatta', 'Rikabibazar', 'Subidbazar', 'Pathantula', 'Madina Market'] },
-      { name: 'Bus 02', time: '7:45 PM', stops: ['Campus', 'Tilagor', 'Shahidghah', 'Amberkhana', 'Subidbazar', 'Pathantula', 'Madina Market', 'Temukhi'] },
-      { name: 'Bus 03', time: '7:45 PM', stops: ['Campus', 'Tilagor', 'Shibganj', 'Niorpool', 'Uposhohor', 'Humayun Rashid Chattar'] },
+      { ...bus02, time: '5:00 PM', stops: ['Campus', 'Shahi Eidgah', 'Kumarpara', 'Rikabibazar', 'Shubidbazar', 'Temukhi'] },
+      { ...bus05, time: '7:45 PM', stops: ['Campus', 'Tilagor', 'Shibganj', 'Niorpool', 'Humayun Rashid Chattar'] },
+      { ...bus06, time: '7:45 PM', stops: ['Campus', 'Tilagor', 'Shahi Eidgah', 'Amberkhana', 'Shubidbazar', 'Madina Market', 'Temukhi'] },
     ],
   },
 
@@ -332,7 +339,7 @@ export const site = {
     },
     {
       question: 'Is there transport?',
-      answer: 'Yes. University buses run to campus and back. See the proposed routes and times under Venue.',
+      answer: 'Yes. University buses run to campus and back. See the routes, times and driver numbers under Venue.',
     },
     {
       question: 'How can I perform in the cultural segment?',

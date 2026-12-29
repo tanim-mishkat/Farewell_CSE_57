@@ -47,7 +47,8 @@ All text, dates and links are in `src/data/site.ts`. You do not need to change a
 | Exact spot on campus | `spot` |
 | Programme schedule | `schedule.items` |
 | Add-to-calendar entry (title, place, note) | `schedule.calendar` (date and time come from `event`) |
-| Bus routes | `buses` |
+| Bus routes and times | `buses` |
+| Bus drivers, their phone numbers and number plates | `bus02`, `bus03`, `bus05`, `bus06` (near the top) |
 | Farewell kit items and pictures | `kit` |
 | Section photos | `sectionPhotos` |
 | Gallery posters and banners | `gallery` |
@@ -69,10 +70,6 @@ Notes:
 - To mark a key detail, wrap it in double asterisks, for example `**Everyone is welcome.**`. The page shows it with a yellow marker. Use one or two per paragraph. Use it only in About paragraphs, Register steps, the confirmed list note, the bus note and FAQ answers. Do not use it in headings, the schedule, the kit list, the ticker or `about` statement.
 - The photo card (`/card/`) picks its words by date, in Dhaka time: `registering` until `closesAt`, then `countdown` (`{days}` becomes the days left), `today` on 9 January, and `after` once `endsAt` has passed. To see another phase's card before its day, open `/card/?phase=today` (or `registering`, `countdown`, `after`).
 - Each bus lists its stops in travel order. `'Campus'` is the last stop on a bus to campus, and the first stop on a return bus.
-
-This value is not final yet:
-
-- Bus routes: `buses.toCampus` and `buses.fromCampus` are proposed. When they are final, update them and change `buses.note`.
 
 After you edit:
 

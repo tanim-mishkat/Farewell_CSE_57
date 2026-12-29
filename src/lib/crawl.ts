@@ -24,7 +24,8 @@ const card = (html: string) =>
 const when = `${formatDate(event.startsAt, { weekday: true })}, ${formatTime(event.startsAt)} to ${formatTime(event.endsAt)}`
 const where = `${event.spot}, ${event.venue}, ${event.city}`
 const deadline = `${formatDeadline(registration.closesAt)} (Bangladesh time)`
-const route = (r: BusRoute) => `${r.name}, ${r.time}: ${r.stops.join(', ')}`
+// No driver names or numbers here: personal phone numbers stay out of crawler text.
+const route = (r: BusRoute) => `${r.name}${r.riders ? ` (${r.riders})` : ''}, ${r.time}: ${r.stops.join(', ')}`
 const faqAnswer = (item: (typeof faq)[number]) => plain(item.answer) + (item.link && usable(item.link.url) ? ` ${item.link.label}: ${item.link.url}` : '')
 
 /** The page's facts as plain HTML inside <noscript>, for crawlers and visitors without JavaScript. */

@@ -197,6 +197,10 @@ What was built in each round, the commit list and the session log. Moved out of 
 - 2026-12-27: Docs pass for handoff: closed registration state, next steps before 9 January, open suggestions (f) and (g), image replacement steps, stale counts and names fixed; older status notes moved here from HANDOVER.md.
 
 ## Earlier status notes (moved from HANDOVER.md, 2026-12-27)
+
+2026-12-27 (owner request, pushed and live-checked as `d34a673`, bundle `main-Dy_EK9GW.js`): the new Section D photo (`6bbaba2` replaced the original in `assets/`) now shows on the site. The web copies had not been regenerated, and the script's old 4000 px crop did not fit the new 3508x2480 file. The crop is removed, so the photo shows whole with its title band, like Section E. New names `section-d-2022-26-*`, so no stale cache; the old `section-d-*` copies are deleted.
+
+2026-12-27 (later): the owner saw the art missing from the sample cards in the home photo card section, then said it was back. No code changed. See **Known issues** (sample cards) and **Next steps** item 2(f). Then this docs pass.
 Word for word, newest first. Section names such as "Decisions", "Known issues" and "Next steps" mean the ones in HANDOVER.md. "Latest" and "later" are as written on the day.
 
 2026-12-11 (latest, owner request, pushed and live-checked as `9d7ff11`, bundle `main-BARDIhXr.js`): the six gallery posters with the old Farewell Party logo are removed (see Decisions, Gallery). With fewer posters the two rows were shorter than a wide screen, so the rows are now balanced by width and a short row repeats (decorative copies) to cover screens up to 2560 px, at the same drift speed. Checked at 375, 1440 and 2560: no gaps, 11 images announced once, speed 44 px/s desktop and 28 px/s phone as before.

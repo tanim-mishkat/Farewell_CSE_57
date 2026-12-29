@@ -7,14 +7,15 @@ import { onTabKey } from '../lib/interaction'
 import { isPlaceholder } from '../lib/placeholder'
 import { cx } from '../lib/cx'
 import { BusStopFinder } from './BusStopFinder'
-import { ArrowIcon, ClockIcon, ExternalIcon, PinIcon } from './icons'
+import { ArrowIcon, ClockIcon, ExternalIcon, PhoneIcon, PinIcon } from './icons'
 import { Flow } from './Flow'
 import { MagneticLink } from './MagneticLink'
+import { Phone } from './Phone'
 import { Picture } from './Picture'
 import { Rich } from './Rich'
 import { SectionHeading } from './SectionHeading'
 
-/** One bus: time, where it starts and ends, then every stop on a line. Campus is marked in yellow. */
+/** One bus: time, where it starts and ends, every stop on a line, then the driver and number plate. Campus is marked in yellow. */
 function RouteCard({ route, index, toCampus }: { route: BusRoute; index: number; toCampus: boolean }) {
   const first = route.stops[0]
   const last = route.stops.at(-1)
@@ -27,7 +28,10 @@ function RouteCard({ route, index, toCampus }: { route: BusRoute; index: number;
       className="rise-in flex w-[82vw] max-w-[22rem] flex-none snap-start flex-col rounded-[1.5rem] bg-white p-6 md:w-auto md:max-w-none"
     >
       <div className="flex items-center justify-between gap-4">
-        <p className="font-mono text-xs tracking-[0.14em] text-slate uppercase">{route.name}</p>
+        <div>
+          <p className="font-mono text-xs tracking-[0.14em] text-slate uppercase">{route.name}</p>
+          {route.riders && <p className="mt-0.5 text-sm leading-tight font-semibold">{route.riders}</p>}
+        </div>
         <p className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-sm font-semibold whitespace-nowrap text-white tabular-nums">
           <ClockIcon width={15} height={15} />
           {route.time}
@@ -56,6 +60,22 @@ function RouteCard({ route, index, toCampus }: { route: BusRoute; index: number;
           )
         })}
       </ol>
+      <div className="mt-auto pt-5">
+        <dl className="flex flex-wrap justify-between gap-x-4 gap-y-2 border-t border-ink/10 pt-4">
+          <div>
+            <dt className="font-mono text-xs text-slate">Driver</dt>
+            <dd className="mt-0.5 font-semibold">{route.driver.name}</dd>
+          </div>
+          <div>
+            <dt className="font-mono text-xs text-slate">Number plate</dt>
+            <dd className="mt-0.5 font-semibold tabular-nums">{route.plate}</dd>
+          </div>
+        </dl>
+        <p className="mt-1 flex items-center gap-2.5 font-mono text-lg">
+          <PhoneIcon width={16} height={16} className="flex-none text-blue" />
+          <Phone number={route.driver.phone} className="inline-flex min-h-11 items-center" />
+        </p>
+      </div>
     </li>
   )
 }

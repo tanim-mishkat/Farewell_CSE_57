@@ -32,8 +32,15 @@ export interface KitItem {
   note?: string
 }
 
-export interface BusRoute {
+export interface Bus {
   name: string
+  /** Who the bus is for, when it is not for everyone, e.g. "Teachers' bus". */
+  riders?: string
+  plate: string
+  driver: { name: string; phone: string }
+}
+
+export interface BusRoute extends Bus {
   time: string
   /** In travel order, campus included as the first or last stop. */
   stops: readonly string[]
