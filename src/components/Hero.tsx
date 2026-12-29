@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { site } from '../data/site'
+import { cx } from '../lib/cx'
 import { formatDate } from '../lib/format'
 import { gsap, MOTION, prefersReducedMotion, SplitText, useGSAP } from '../lib/gsap'
 import { Countdown } from './Countdown'
@@ -116,7 +117,8 @@ export function Hero({ open, armed, ready }: { open: boolean; armed: boolean; re
               <span className="hidden sm:inline">How to register</span>
             </MagneticLink>
           )}
-          <MagneticLink href="#included" className="btn btn-outline w-full bg-sky px-8 [&:hover]:bg-ink sm:w-auto">
+          {/* Alone once registration closes, so it becomes the filled main button. */}
+          <MagneticLink href="#included" className={cx('btn w-full px-8 sm:w-auto', open ? 'btn-outline bg-sky [&:hover]:bg-ink' : 'btn-yellow')}>
             What's included
           </MagneticLink>
         </div>
